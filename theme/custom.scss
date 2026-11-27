@@ -1,60 +1,73 @@
 /*-- scss:defaults --*/
 
-// Palette: white paper, soft ink and painted (not screen) primaries
+// "Decomposed charts" theme (2026-11): pure white page, navy ink, four
+// overprinting inks (cobalt, vermilion, sun, mint) used for shapes only.
+// Floating shape clouds live in heroes and the closing call to action
+// (theme/main.js); cards carry one big faded figure behind the text.
+// Motion is limited to the clouds and buttons: cards and figures stay still.
 $paper: #FFFFFF;
-$paper-2: #F5F4F1;
-$ink: #1C1B19;
-$ink-2: #4A4741;
-$ink-3: #6B675F;
-$line: #E3E1DC;
+$paper-2: #F4F6F9;
+$ink: #0E2235;
+$ink-2: #46586B;
+$ink-3: #66778A;
+$line: #DCE3EA;
 
-$blue: #1F45A0;
-$blue-deep: #17357C;
-$red: #C23B2A;
-$red-text: #A63222;
-$yellow: #E9B93A;
+$cobalt: #2747D9;
+$verm: #F2553D;
+$verm-text: #C8371F;
+$sun: #FFC62E;
+$mint: #2BB59A;
 
-$accent: $blue;
-$accent-text: $blue;
+// Older names kept so nothing referring to them breaks
+$blue: $cobalt;
+$red: $verm;
+$yellow: $sun;
+$accent: $cobalt;
 
-// Line weights: structural rules and Mondrian "grout"
-$rule: 2px;
-$grout: 4px;
+$card-radius: 24px;
+$border: 1.5px;
+$ease: cubic-bezier(.65, 0, .35, 1);
 
 $primary: $ink;
 $secondary: $ink-2;
 $success: #1F7A45;
-$danger: $red-text;
+$danger: $verm-text;
 
 // Typography
 $font-family-sans-serif: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-$headings-font-family: $font-family-sans-serif;
-$font-family-monospace: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+$font-family-monospace: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 $font-size-base: 1.0625rem;
-$headings-font-weight: 500;
+$headings-font-weight: 700;
 $headings-color: $ink;
 
 $body-bg: $paper;
 $body-color: $ink;
-$link-color: $blue;
+$link-color: $cobalt;
 $link-hover-color: $ink;
 
 $navbar-bg: $paper;
 $navbar-fg: $ink;
-$navbar-hl: $blue;
+$navbar-hl: $cobalt;
 
 $footer-bg: $ink;
-$footer-fg: #A3A3A3;
+$footer-fg: #A9B6C4;
 
-$border-radius: 0;
-$border-radius-sm: 0;
-$border-radius-lg: 0;
+$border-radius: 12px;
+$border-radius-sm: 8px;
+$border-radius-lg: 16px;
 
-$code-color: $blue-deep;
+$code-color: $cobalt;
 
 /*-- scss:rules --*/
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+// The layered shadow: three offset ink copies behind a button
+@mixin layered($d: 3px) {
+  transform: translate(-$d, $d);
+  box-shadow: $d (-$d) 0 $sun, ($d * 2) (-$d * 2) 0 $verm, ($d * 3) (-$d * 3) 0 $cobalt;
+}
 
 // ============================================
 // Base
@@ -68,10 +81,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: $paper;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 h1, h2, h3, h4, .h1, .h2, .h3 {
-  letter-spacing: -0.01em;
+  font-family: $headings-font-family;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h2, .h2 {
@@ -85,7 +101,7 @@ h2, .h2 {
 }
 
 ::selection {
-  background: rgba($yellow, 0.7);
+  background: rgba($sun, 0.6);
 }
 
 .wrap {
@@ -99,23 +115,24 @@ h2, .h2 {
 }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
   font-family: $font-family-monospace;
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: $ink-2;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 
+  // Two overprinting dots instead of a bullet
   &::before {
     content: '';
-    display: inline-block;
-    width: 0.6em;
-    height: 0.6em;
-    background: $blue;
-    margin-right: 0.6em;
-    vertical-align: 0.02em;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    background: $cobalt;
+    box-shadow: 0.3em -0.2em 0 rgba($sun, 0.8);
   }
 }
 
@@ -124,116 +141,102 @@ h2, .h2 {
 }
 
 // ============================================
-// Colour chips: one colour per service
-// (01 Konsultacija = yellow, 02 Projektas = red, 03 Partnerystė = blue)
+// Number chips: filled discs with one offset copy behind
+// (01 Konsultacija = sun, 02 Projektas = vermilion, 03 Partnerystė = cobalt)
 // ============================================
 .chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: $rule solid $ink;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: $paper;
+  border: $border solid $ink;
   font-family: $font-family-monospace;
   font-size: 0.8rem;
   font-weight: 500;
+  color: $ink;
   flex-shrink: 0;
 }
 
-.chip-yellow { background: $yellow; color: $ink; }
-.chip-red { background: $red; color: white; }
-.chip-blue { background: $blue; color: white; }
-.chip-ink { background: $ink; color: white; }
+.chip-yellow { background: $sun; border-color: $sun; box-shadow: 5px -5px 0 rgba($verm, 0.35); }
+.chip-red { background: $verm; border-color: $verm; color: white; box-shadow: 5px -5px 0 rgba($sun, 0.5); }
+.chip-blue { background: $cobalt; border-color: $cobalt; color: white; box-shadow: 5px -5px 0 rgba($mint, 0.45); }
+.chip-ink { background: $ink; border-color: $ink; color: white; box-shadow: 5px -5px 0 rgba($cobalt, 0.35); }
 
 .sq {
   display: inline-block;
   width: 0.7em;
   height: 0.7em;
-  border: 1px solid $ink;
+  border-radius: 50%;
   vertical-align: -0.02em;
 
-  &.sq-yellow { background: $yellow; }
-  &.sq-red { background: $red; }
-  &.sq-blue { background: $blue; }
+  &.sq-yellow { background: $sun; }
+  &.sq-red { background: $verm; }
+  &.sq-blue { background: $cobalt; }
 }
 
 // ============================================
-// Buttons
+// Buttons: pills. Hover is the only motion they have:
+// the layered shadow slides out behind them.
 // ============================================
 %btn {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.95rem 1.5rem;
-  font-family: $headings-font-family;
+  min-height: 3.1rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-family: $font-family-sans-serif;
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0;
   text-decoration: none;
-  border: $rule solid $ink;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  border: $border solid $ink;
+  transition: transform 0.45s $ease, box-shadow 0.45s $ease, background 0.25s, color 0.25s;
   cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    @include layered;
+  }
 }
 
-.btn-ink {
+// Primary: solid ink
+.btn-ink,
+.btn-blue {
   @extend %btn;
   background: $ink;
   color: white !important;
-
-  &:hover {
-    background: $blue;
-    border-color: $blue;
-  }
 }
 
-// Primary action — same blue as the navbar "Susisiekti"
-.btn-blue {
+// Secondary: outline that fills with ink
+.btn-line,
+.btn-yellow {
   @extend %btn;
-  background: $blue;
-  border-color: $blue;
-  color: white !important;
-
-  &:hover {
-    background: $yellow;
-    border-color: $ink;
-    color: $ink !important;
-  }
-}
-
-.btn-line {
-  @extend %btn;
-  background: transparent;
+  background: $paper;
   color: $ink !important;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background: $ink;
     color: white !important;
   }
 }
 
-.btn-yellow {
-  @extend %btn;
-  background: $yellow;
-  border-color: $ink;
-  color: $ink !important;
-
-  &:hover {
-    background: $paper;
-  }
-}
-
 .text-link {
-  font-family: $headings-font-family;
+  font-family: $font-family-sans-serif;
   font-size: 1rem;
   font-weight: 600;
   color: $ink;
   text-decoration: none;
-  border-bottom: $rule solid $ink;
+  border-bottom: $border solid $ink;
   padding-bottom: 2px;
 
   &:hover {
-    color: $blue;
-    border-color: $blue;
+    color: $cobalt;
+    border-color: $cobalt;
   }
 }
 
@@ -241,7 +244,7 @@ h2, .h2 {
 // Navbar
 // ============================================
 .navbar {
-  border-bottom: $rule solid $ink;
+  border-bottom: 1px solid $line;
   padding: 0;
   min-height: 64px;
 
@@ -251,7 +254,6 @@ h2, .h2 {
     padding-right: 0;
   }
 
-  // Same gutter formula as .hero-copy, so the logo lines up with the hero text
   > .navbar-container {
     padding: 0 max(2rem, calc((100vw - 1200px) / 2 + 2rem));
 
@@ -269,57 +271,94 @@ h2, .h2 {
   }
 
   .navbar-brand {
-    margin-left: 0;
-    padding-left: 0;
-  }
-
-  .navbar-brand {
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    margin-left: 0;
+    padding-left: 0;
 
     img {
-      height: 28px;
-      max-height: 28px;
+      height: 30px;
+      max-height: 30px;
     }
   }
 
   .navbar-title {
     font-family: $headings-font-family;
-    font-weight: 600;
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
     color: $ink;
   }
 
   .nav-link {
-    font-family: $headings-font-family;
+    font-family: $font-family-sans-serif;
     font-size: 0.98rem;
     font-weight: 500;
-    color: $ink !important;
-    padding: 0.5rem 1.1rem !important;
+    color: $ink-2 !important;
+    padding: 0.5rem 1rem !important;
 
     &:hover,
     &.active {
-      color: $blue !important;
-    }
-  }
-
-  // "Susisiekti" as a solid blue block
-  a.nav-link[href$="kontaktai.html"] {
-    background: $blue;
-    color: white !important;
-    padding: 0.7rem 1.4rem !important;
-    margin-left: 0.5rem;
-
-    &:hover {
-      background: $yellow;
       color: $ink !important;
     }
 
     &.active {
-      background: $ink;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+      text-decoration-color: $sun;
+    }
+  }
+
+  // "Susisiekti" as an ink pill
+  a.nav-link[href$="kontaktai.html"] {
+    background: $ink;
+    color: white !important;
+    border-radius: 999px;
+    padding: 0.6rem 1.3rem !important;
+    margin-left: 0.5rem;
+    text-decoration: none;
+    transition: transform 0.45s $ease, box-shadow 0.45s $ease;
+
+    &:hover,
+    &:focus-visible,
+    &.active {
+      @include layered;
       color: white !important;
+    }
+  }
+
+  // "Nemokami įrankiai" dropdown
+  .dropdown-toggle::after {
+    vertical-align: 0.15em;
+    border-top-width: 0.32em;
+    border-left-width: 0.32em;
+    border-right-width: 0.32em;
+  }
+
+  .dropdown-menu {
+    padding: 0.4rem;
+    border: $border solid $ink;
+    border-radius: 16px;
+    background: $paper;
+    box-shadow: 4px -4px 0 rgba($sun, 0.9);
+    min-width: 13rem;
+  }
+
+  .dropdown-item {
+    border-radius: 10px;
+    padding: 0.55rem 0.9rem;
+    font-family: $font-family-sans-serif;
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: $ink;
+
+    &:hover,
+    &:focus,
+    &.active {
+      background: $paper-2;
+      color: $ink;
     }
   }
 
@@ -341,41 +380,61 @@ h2, .h2 {
 }
 
 // ============================================
-// Hero
+// Shape clouds (canvas drawn by theme/main.js)
+// ============================================
+.has-cloud {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  > .wrap,
+  > .hero-copy {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.shape-cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+// ============================================
+// Hero: centred copy inside a cloud of shapes and chart parts
 // ============================================
 .s-hero {
-  padding: 0;
-  border-bottom: $grout solid $ink;
+  display: grid;
+  place-items: center;
+  min-height: clamp(560px, calc(100vh - 64px), 860px);
+  min-height: clamp(560px, calc(100svh - 64px), 860px);
+  padding: 4rem 0 5rem;
+  border-bottom: 1px solid $line;
 
-  // Fill the first screen (viewport minus the 64px navbar); the figure takes
-  // whatever height the copy leaves
-  @media (min-width: 901px) {
-    display: flex;
-    flex-direction: column;
-    min-height: clamp(560px, calc(100vh - 64px), 900px);
-    min-height: clamp(560px, calc(100svh - 64px), 900px);
+  @media (max-width: 900px) {
+    min-height: 0;
+    padding: 9rem 0 10rem;
   }
 
-  // One column: the message first, the figure underneath it
   .hero-copy {
-    width: 100%;
-    padding-top: clamp(2rem, 6vh, 4.5rem);
-    padding-bottom: clamp(1.5rem, 4vh, 3rem);
+    max-width: 50rem;
+    text-align: center;
   }
 
   h1 {
-    font-size: clamp(2.5rem, min(5.6vw, 9.5vh), 5rem);
-    font-weight: 400;
-    line-height: 1.03;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-    max-width: 19ch;
-    margin: 0 0 clamp(1rem, 3vh, 1.75rem);
+    font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 0 auto 1.6rem;
     color: $ink;
 
     em {
       font-style: normal;
-      color: $blue;
+      color: $cobalt;
     }
   }
 
@@ -384,13 +443,14 @@ h2, .h2 {
     line-height: 1.55;
     color: $ink-2;
     max-width: 38rem;
-    margin-bottom: clamp(1.25rem, 3.5vh, 2rem);
+    margin: 0 auto 2rem;
     text-wrap: pretty;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 0.9rem 1.5rem;
   }
@@ -401,24 +461,80 @@ h2, .h2 {
     color: $ink-2;
   }
 
-  // Who is behind the site: a name, and a photo once there is one
+  // Who is behind the site, above the headline so it is seen on every screen
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 0.6rem;
+    margin: 0 auto 1.6rem;
+    padding: 0.45rem 1.1rem 0.45rem 0.9rem;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: rgba($paper, 0.92);
+    font-size: 0.98rem;
+    line-height: 1.3;
+    color: $ink-2;
+    white-space: nowrap;
+
+    @media (max-width: 576px) {
+      font-size: 0.88rem;
+      gap: 0.45rem;
+      padding: 0.4rem 0.85rem 0.4rem 0.75rem;
+    }
+
+    @media (max-width: 380px) {
+      font-size: 0.8rem;
+    }
+
+    // Two overprinting dots, as on the eyebrows
+    &::before {
+      content: '';
+      width: 0.7em;
+      height: 0.7em;
+      border-radius: 50%;
+      background: $cobalt;
+      box-shadow: 0.3em -0.2em 0 rgba($sun, 0.8);
+      margin-right: 0.15rem;
+    }
+
+    img {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    a {
+      color: $ink;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover { color: $cobalt; }
+    }
+  }
+
+  // Credentials under the call to action
   .hero-by {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 1rem;
-    max-width: 46rem;
-    margin: clamp(1.5rem, 4.5vh, 2.75rem) 0 0;
-    padding-top: 1.1rem;
-    border-top: 1px solid $line;
-    font-size: 0.98rem;
+    max-width: 40rem;
+    margin: 2.5rem auto 0;
+    padding: 0.9rem 1.2rem;
+    border-radius: 18px;
+    background: rgba($paper, 0.9);
+    font-size: 0.95rem;
     line-height: 1.5;
     color: $ink-2;
+    text-align: left;
 
     img {
       width: 56px;
       height: 56px;
       object-fit: cover;
-      border: $rule solid $ink;
+      border-radius: 50%;
       flex-shrink: 0;
     }
 
@@ -429,203 +545,38 @@ h2, .h2 {
       border-bottom: 1px solid $ink;
 
       &:hover {
-        color: $blue;
-        border-color: $blue;
+        color: $cobalt;
+        border-color: $cobalt;
       }
     }
   }
 }
 
-// Mondrian composition: black grout via grid gap
-.mondrian {
-  display: grid;
-  gap: $grout;
-  background: $ink;
-  margin: 0;
+// ============================================
+// Figures: overlapping inks, big and faded behind card text
+// ============================================
+.glyph {
+  display: block;
+  overflow: visible;
+  isolation: isolate;
 
-  > * {
-    background: $paper;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .m-yellow { background: $yellow; }
-  .m-red { background: $red; }
-  .m-blue { background: $blue; }
-  .m-ink { background: $ink; }
+  .mx { mix-blend-mode: multiply; }
 }
 
-// Homepage hero figure: one full-width strip under the copy. Four known
-// distributions, then the visitor's unknown one.
-.hero-figure {
-  border-top: $grout solid $ink;
-  grid-template-columns: 1.5fr 1fr 0.8fr 1fr 1.5fr;
-  flex: 1 1 auto;
-  min-height: 180px;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1.3fr 1fr 1fr;
-    height: 170px;
-
-    .h-uniform,
-    .m-yours { display: none; }
-    .fx { display: none; }
-  }
-
-  // Phones: two known shapes on top, the visitor's own underneath
-  @media (max-width: 576px) {
-    grid-template-columns: 1.3fr 1fr;
-    grid-template-rows: 120px 120px;
-    height: auto;
-
-    .h-bimodal { display: none; }
-    .m-yours {
-      display: block;
-      grid-column: 1 / -1;
-    }
-  }
-}
-
-// Histogram cells: solid bars rise straight out of the grout
-.m-hist {
-  --label: 2.4rem;
+%figure-card {
   position: relative;
-  margin: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: $paper;
+  border: $border solid $ink;
+  border-radius: $card-radius;
 
-  figcaption {
+  > .glyph {
     position: absolute;
-    top: 0.85rem;
-    left: 1rem;
-    right: 1rem;
-    white-space: nowrap;
-    overflow: hidden;
-    font-family: $font-family-monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: $ink-2;
-
-    .fx {
-      margin-left: 0.4em;
-      text-transform: none;
-      color: $ink-3;
-    }
-  }
-
-  svg {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: calc(100% - var(--label));
-    display: block;
-  }
-
-  .bars rect {
-    fill: currentColor;
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    transform: scaleY(0);
-    animation: bar-rise 0.7s cubic-bezier(.2, .7, .2, 1) forwards;
-    animation-delay: calc(var(--d, 0s) + var(--i) * 30ms);
-  }
-
-  .seps {
-    fill: none;
-    stroke: $paper;
-    stroke-width: 2px;
-    vector-effect: non-scaling-stroke;
-  }
-
-  @media (max-width: 576px) {
-    --label: 2rem;
-
-    figcaption { top: 0.6rem; left: 0.75rem; font-size: 0.62rem; }
-    .seps { stroke-width: 1.5px; }
-  }
-}
-
-.h-normal { color: $blue; --d: 0.1s; }
-.h-uniform { color: $yellow; --d: 0.5s; }
-.h-expo { color: $red; --d: 0.75s; }
-.h-bimodal { color: $ink; --d: 1s; }
-
-@keyframes bar-rise {
-  to { transform: scaleY(1); }
-}
-
-// Hovering the "jūsų" cell replays the four histograms. Alternating between two
-// identical keyframes restarts the animation; delays are shortened for a snappier replay.
-@keyframes bar-rise-again {
-  to { transform: scaleY(1); }
-}
-
-.hero-figure.replay-a .m-hist .bars rect,
-.hero-figure.replay-b .m-hist .bars rect {
-  animation-delay: calc(var(--d, 0s) * 0.4 + var(--i) * 20ms);
-}
-.hero-figure.replay-a .m-hist .bars rect { animation-name: bar-rise-again; }
-.hero-figure.replay-b .m-hist .bars rect { animation-name: bar-rise; }
-
-// The fifth cell: the visitor's data, an unknown distribution that keeps reshuffling
-.m-yours {
-  position: relative;
-  margin: 0;
-  cursor: pointer;
-
-  figcaption {
-    position: absolute;
-    top: 0.85rem;
-    left: 1rem;
-    right: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    white-space: nowrap;
-    font-family: $headings-font-family;
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: $ink;
-
-    .fx {
-      font-family: $font-family-monospace;
-      font-size: 0.7rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: $ink-3;
-    }
-  }
-
-  .yours-bars {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(100% - 2.9rem);
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-  }
-
-  i {
-    flex: 1;
-    height: calc(var(--h) * 1%);
-    border: 1.5px dashed $ink-3;
-    border-bottom: 0;
-    transform-origin: 50% 100%;
-    transform: scaleY(0);
-    animation: bar-rise 0.7s cubic-bezier(.2, .7, .2, 1) forwards;
-    animation-delay: calc(1.3s + var(--i, 0) * 30ms);
-    transition: height 0.9s cubic-bezier(.45, 0, .2, 1), border-color 0.2s;
-  }
-
-  &:hover i { border-color: $ink; }
-
-  @media (max-width: 576px) {
-    figcaption { top: 0.6rem; left: 0.75rem; font-size: 0.85rem; }
-    .yours-bars { height: calc(100% - 2.2rem); gap: 2px; }
-    i { border-width: 1px; }
+    z-index: -1;
+    opacity: 0.34;
+    pointer-events: none;
+    transform: rotate(-6deg);
   }
 }
 
@@ -638,29 +589,35 @@ h2, .h2 {
 #quarto-content {
   > .s-hero,
   > .wrap { padding-top: 0; }
+  > .s-hero { padding-top: 4rem; }
   > .band { padding-top: 6rem; }
   > .cta-band { padding-top: 7rem; }
   > .page-hero { padding-top: 5.5rem; }
   > .about-hero { padding-top: 0; }
 
+  @media (max-width: 900px) {
+    > .s-hero { padding-top: 9rem; }
+  }
+
   @media (max-width: 768px) {
     > .band { padding-top: 4rem; }
-    > .cta-band { padding-top: 4.5rem; }
+    > .cta-band { padding-top: 5rem; }
     > .page-hero { padding-top: 3.5rem; }
   }
 }
 
 .band {
   padding: 6rem 0;
-  border-bottom: $rule solid $ink;
+  border-bottom: 1px solid $line;
 
   @media (max-width: 768px) {
     padding: 4rem 0;
   }
 }
 
+// Alternate bands stay white: the page canvas is always pure white
 .band-alt {
-  background: $paper-2;
+  background: $paper;
 }
 
 .section-head {
@@ -671,10 +628,10 @@ h2, .h2 {
   margin-bottom: 3.5rem;
 
   h2 {
-    font-size: clamp(2rem, 3.6vw, 3rem);
-    font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -0.018em;
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
     margin: 0;
     padding: 0;
     border: 0;
@@ -693,109 +650,128 @@ h2, .h2 {
   }
 }
 
+.sec-head {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+
+  h2 {
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  p {
+    color: $ink-2;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
 // ============================================
-// Three service tiers
+// Three service tiers: cards with one faded figure each.
+// The whole card is the "Plačiau" link; hovering lights up that button only.
 // ============================================
 .tiers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: $rule solid $ink;
-  border-bottom: $rule solid $ink;
+  gap: 20px;
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     grid-template-columns: 1fr;
   }
 }
 
 .tier {
-  position: relative;
+  @extend %figure-card;
   display: flex;
   flex-direction: column;
-  padding: 2.25rem 2rem 2rem;
-  border-left: $rule solid $ink;
-  transition: background 0.2s ease;
+  padding: 2rem 1.75rem 1.75rem;
+  min-height: 30rem;
 
-  &:first-child {
-    border-left: 0;
-    padding-left: 0;
+  // Figure sits in the empty bottom-right corner, behind the price
+  > .glyph {
+    width: 420px;
+    right: -140px;
+    bottom: -70px;
   }
 
-  // Colour bar along the top, revealed on hover
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 0;
-    transition: height 0.2s ease;
-  }
+  @media (max-width: 960px) {
+    min-height: 0;
 
-  &.tier-yellow::before { background: $yellow; }
-  &.tier-red::before { background: $red; }
-  &.tier-blue::before { background: $blue; }
-
-  &:hover::before {
-    height: 8px;
-  }
-
-  @media (max-width: 900px) {
-    border-left: 0;
-    border-top: $rule solid $ink;
-    padding-left: 0;
-    padding-right: 0;
-
-    &:first-child {
-      border-top: 0;
+    > .glyph {
+      width: 360px;
+      right: -110px;
+      bottom: -60px;
     }
   }
 
-  .chip {
-    margin-bottom: 2.25rem;
-  }
-
   h3 {
-    font-size: 1.9rem;
-    font-weight: 500;
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
     margin: 0 0 0.75rem;
   }
 
   .tier-when {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     line-height: 1.5;
-    color: $ink-2;
-    margin-bottom: 1.75rem;
-    min-height: 3.3em;
+    color: $ink;
+    margin-bottom: 1.5rem;
+    max-width: 22rem;
+  }
+
+  .dash-list {
+    margin-bottom: 2rem;
   }
 
   .tier-price {
     margin-top: auto;
-    padding-top: 1.5rem;
-    border-top: 1px solid $ink;
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    font-family: $font-family-monospace;
-    font-size: 0.85rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    font-size: 0.98rem;
+    color: $ink-2;
 
     strong {
-      font-weight: 500;
+      font-weight: 600;
       color: $ink;
     }
 
     a {
-      font-family: $headings-font-family;
-      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.6rem;
+      padding: 0 1.1rem;
+      border-radius: 999px;
+      border: $border solid $ink;
+      background: $paper;
       font-weight: 600;
       color: $ink;
       text-decoration: none;
       white-space: nowrap;
+      transition: transform 0.45s $ease, box-shadow 0.45s $ease, background 0.25s, color 0.25s;
 
-      &:hover {
-        color: $blue;
+      // Stretch the link over the whole card
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: $card-radius;
       }
     }
+  }
+
+  &:hover .tier-price a,
+  &:focus-within .tier-price a {
+    background: $ink;
+    color: white;
+    @include layered;
   }
 }
 
@@ -806,22 +782,18 @@ h2, .h2 {
 
   li {
     position: relative;
-    padding: 0.55rem 0 0.55rem 1.5rem;
-    border-bottom: 1px solid $line;
+    padding: 0.5rem 0 0.5rem 1.4rem;
     font-size: 0.98rem;
     line-height: 1.45;
-
-    &:last-child {
-      border-bottom: 0;
-    }
 
     &::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 1.05em;
-      width: 0.6em;
-      height: 2px;
+      top: 0.95em;
+      width: 0.55em;
+      height: 0.55em;
+      border-radius: 50%;
       background: $ink;
     }
   }
@@ -835,14 +807,12 @@ h2, .h2 {
 }
 
 // ============================================
-// Audience
+// Audience / two halves (Apie)
 // ============================================
 .audience {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: $grout;
-  background: $ink;
-  border: $grout solid $ink;
+  gap: 20px;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -850,11 +820,16 @@ h2, .h2 {
 }
 
 .aud {
-  position: relative;
-  background: $paper;
+  @extend %figure-card;
   padding: 2.5rem;
   display: flex;
   flex-direction: column;
+
+  > .glyph {
+    width: 380px;
+    right: -120px;
+    bottom: -90px;
+  }
 
   @media (max-width: 576px) {
     padding: 1.75rem 1.25rem;
@@ -862,7 +837,8 @@ h2, .h2 {
 
   h3 {
     font-size: 2rem;
-    font-weight: 500;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     margin: 0 0 1rem;
     max-width: 18em;
   }
@@ -887,28 +863,26 @@ h2, .h2 {
 }
 
 .aud-primary {
-  background: $blue;
+  background: $ink;
+  border-color: $ink;
   color: white;
+
+  > .glyph {
+    opacity: 0.5;
+    .mx { mix-blend-mode: screen; }
+  }
 
   .eyebrow,
   > p {
     color: rgba(white, 0.85);
   }
 
-  .eyebrow::before {
-    background: $yellow;
-  }
-
   h3 {
     color: white;
   }
 
-  .dash-list li {
-    border-color: rgba(white, 0.25);
-
-    &::before {
-      background: $yellow;
-    }
+  .dash-list li::before {
+    background: $sun;
   }
 }
 
@@ -931,16 +905,16 @@ h2, .h2 {
 }
 
 .step {
-  border-top: $rule solid $ink;
-  padding-top: 1.25rem;
+  padding-top: 0.25rem;
 
   .chip {
     margin-bottom: 1.5rem;
   }
 
   h3 {
-    font-size: 1.35rem;
-    font-weight: 500;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     margin-bottom: 0.6rem;
   }
 
@@ -954,46 +928,29 @@ h2, .h2 {
 
 .tools {
   margin-top: 4rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid $line;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2.5rem;
+  gap: 0.5rem;
   font-family: $font-family-monospace;
   font-size: 0.85rem;
-  color: $ink-2;
+  color: $ink;
+
+  span {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid $line;
+    border-radius: 999px;
+  }
 
   span:first-child {
+    border-color: transparent;
+    padding-left: 0;
     color: $ink-3;
   }
 }
 
 // ============================================
-// Home page sections: plain heading, sample report figures, free tools
+// Home page: sample report figures, free tools
 // ============================================
-.sec-head {
-  max-width: 44rem;
-  margin-bottom: 3rem;
-
-  h2 {
-    font-size: clamp(2rem, 3.6vw, 3rem);
-    font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -0.018em;
-    margin: 0 0 1rem;
-    padding: 0;
-    border: 0;
-  }
-
-  p {
-    color: $ink-2;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin: 0;
-  }
-}
-
-// Two real figures from the sample report; column widths give them equal height
 .home-sample {
   display: grid;
   grid-template-columns: 1.68fr 1fr;
@@ -1011,7 +968,9 @@ h2, .h2 {
   a {
     display: block;
     background: white;
-    border: $rule solid $ink;
+    border: $border solid $ink;
+    border-radius: 18px;
+    overflow: hidden;
   }
 
   img {
@@ -1021,7 +980,7 @@ h2, .h2 {
   }
 
   figcaption {
-    margin-top: 0.6rem;
+    margin-top: 0.7rem;
     font-size: 0.9rem;
     color: $ink-2;
   }
@@ -1035,13 +994,10 @@ h2, .h2 {
   margin: 2.25rem 0 0;
 }
 
-// The two free tools sit directly under the demo video
 .tool-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: $grout;
-  background: $ink;
-  border: $grout solid $ink;
+  gap: 20px;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
@@ -1049,26 +1005,36 @@ h2, .h2 {
 }
 
 .tool {
+  @extend %figure-card;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  background: $paper;
   padding: 2rem 2.25rem 2.25rem;
+  min-height: 17rem;
+
+  > .glyph {
+    width: 380px;
+    right: -100px;
+    bottom: -80px;
+    transform: none; // bars stand straight up
+  }
 
   @media (max-width: 576px) {
     padding: 1.5rem 1.25rem 1.75rem;
   }
 
   h3 {
-    font-size: 1.7rem;
-    font-weight: 500;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     margin: 0 0 0.6rem;
   }
 
   p {
-    color: $ink-2;
+    color: $ink;
     line-height: 1.6;
     margin: 0 0 1.5rem;
+    max-width: 26rem;
   }
 
   a {
@@ -1082,28 +1048,26 @@ h2, .h2 {
   color: $ink-2;
 }
 
-// Demo video above the free tools on the homepage
 .demo-video {
-  margin: 0;
-  border: $grout solid $ink;
-  border-bottom: 0;
-  background: $ink;
+  margin: 0 0 20px;
 
   video {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: $paper;
+    background: $paper-2;
+    border: $border solid $ink;
+    border-radius: $card-radius;
   }
 
   figcaption {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.6rem 1rem;
+    padding: 0.7rem 0.25rem 0;
     font-family: $font-family-monospace;
     font-size: 0.75rem;
-    color: rgba(white, 0.85);
+    color: $ink-2;
 
     @media (max-width: 576px) {
       flex-direction: column;
@@ -1113,7 +1077,7 @@ h2, .h2 {
 }
 
 // ============================================
-// Blog listing (home + Straipsniai)
+// Listings (home, Straipsniai, Pavyzdžiai)
 // ============================================
 .band .quarto-listing,
 .band #blog-listing {
@@ -1122,30 +1086,25 @@ h2, .h2 {
 
 .quarto-grid-item.card {
   background: $paper;
-  border: $rule solid $ink;
-  border-radius: 0;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 $blue;
-  }
+  border: $border solid $ink;
+  border-radius: 20px;
+  overflow: hidden;
 
   .card-img-top {
-    border-bottom: $rule solid $ink;
+    border-bottom: 1px solid $line;
     background: white;
   }
 
-  // Posts without a preview image get the curve motif
+  // Posts without a preview image: a few shapes and an empty axis
   .listing-item-img-placeholder {
-    background: $paper-2 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 640 360%27%3E%3Cline x1=%2740%27 y1=%27290%27 x2=%27600%27 y2=%27290%27 stroke=%27%231C1B19%27 stroke-width=%271.5%27/%3E%3Cpath d=%27M40,289.6 C190,289 230,90 320,90 S450,289 600,289.6%27 fill=%27none%27 stroke=%27%231C1B19%27 stroke-width=%272%27/%3E%3Cline x1=%27320%27 y1=%2790%27 x2=%27320%27 y2=%27290%27 stroke=%27%23C23B2A%27 stroke-width=%272%27 stroke-dasharray=%274 5%27/%3E%3C/svg%3E") center / 70% auto no-repeat;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Cg style='mix-blend-mode:multiply'%3E%3Ccircle cx='300' cy='170' r='80' fill='%23FFC62E' style='mix-blend-mode:multiply'/%3E%3Crect x='330' y='110' width='120' height='120' rx='10' fill='%23F2553D' style='mix-blend-mode:multiply'/%3E%3Cpath d='M230 250 L290 150 L350 250 Z' fill='%232BB59A' style='mix-blend-mode:multiply'/%3E%3C/g%3E%3Cpath d='M170 70 V280 H480' fill='none' stroke='%230E2235' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 70% auto no-repeat;
   }
 
   .card-title {
     font-family: $headings-font-family;
-    font-weight: 500;
-    font-size: 1.3rem;
-    letter-spacing: -0.005em;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
     color: $ink;
   }
 
@@ -1163,11 +1122,18 @@ h2, .h2 {
   }
 
   .listing-category {
-    border-radius: 0;
+    border-radius: 999px;
     border-color: $line;
     color: $ink-2;
     font-family: $font-family-monospace;
     text-transform: lowercase;
+  }
+
+  &:hover .card-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: $sun;
   }
 }
 
@@ -1176,103 +1142,91 @@ h2, .h2 {
 }
 
 // ============================================
-// CTA band
+// Closing call to action: centred copy in a sparser cloud
 // ============================================
 .cta-band {
-  background: $ink;
-  color: white;
+  background: $paper;
+  color: $ink;
   padding: 7rem 0;
-  border-bottom: $grout solid $ink;
+  border-bottom: 1px solid $line;
+  text-align: center;
 
   @media (max-width: 768px) {
-    padding: 4.5rem 0;
+    padding: 5rem 0;
   }
 
   .cta-grid {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 3rem;
-    align-items: center;
-
-    @media (max-width: 900px) {
-      grid-template-columns: 1fr;
-    }
+    display: block;
   }
 
   .eyebrow {
-    color: rgba(white, 0.85);
-
-    &::before {
-      background: $yellow;
-    }
+    justify-content: center;
   }
 
   h2 {
-    color: white;
-    font-size: clamp(2.25rem, 5vw, 4rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.022em;
+    color: $ink;
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
     max-width: 14em;
-    margin-bottom: 1.5rem;
+    margin: 0 auto 1.4rem;
   }
 
   p {
-    color: rgba(white, 0.88);
+    color: $ink-2;
     font-size: 1.15rem;
     max-width: 34rem;
     line-height: 1.6;
-    margin-bottom: 2.5rem;
+    margin: 0 auto 2.25rem;
   }
 
   .cta-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: 1.5rem 2rem;
+    gap: 1.25rem 2rem;
+  }
+
+  // The closing action is always the primary, solid button
+  .btn-yellow {
+    background: $ink;
+    color: white !important;
   }
 
   .cta-mail {
     font-family: $font-family-monospace;
     font-size: 0.9rem;
-    color: white;
+    color: $ink;
     text-decoration: none;
-    border-bottom: $rule solid rgba(white, 0.5);
+    border-bottom: $border solid $ink;
 
     &:hover {
-      border-color: $yellow;
+      color: $cobalt;
+      border-color: $cobalt;
     }
   }
 
-  // Small composition beside the call to action
+  // The old Mondrian composition beside the copy is retired
   .cta-art {
-    width: 280px;
-    height: 280px;
-    border: $grout solid $ink;
-    grid-template-columns: 1.5fr 1fr;
-    grid-template-rows: 1fr 1.7fr;
-
-    > :nth-child(1) { grid-row: 1 / 3; }
-
-    @media (max-width: 900px) {
-      display: none;
-    }
+    display: none;
   }
 }
 
 // ============================================
-// Inner page hero (Paslaugos, Kontaktai)
+// Inner page hero (Paslaugos, Kontaktai, Pavyzdžiai, 404)
 // ============================================
 .page-hero {
-  padding: 5.5rem 0 4rem;
-  border-bottom: $grout solid $ink;
+  padding: 5.5rem 0 4.5rem;
+  border-bottom: 1px solid $line;
 
   h1 {
-    font-size: clamp(2.5rem, 5.4vw, 4.4rem);
-    font-weight: 400;
-    line-height: 1.04;
-    letter-spacing: -0.022em;
-    max-width: 13em;
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    max-width: 12em;
     margin: 0 0 1.5rem;
   }
 
@@ -1296,7 +1250,7 @@ h2, .h2 {
 // Apie
 // ============================================
 .about-hero {
-  border-bottom: $grout solid $ink;
+  border-bottom: 1px solid $line;
 
   .about-hero-grid {
     display: grid;
@@ -1315,15 +1269,15 @@ h2, .h2 {
   }
 
   h1 {
-    font-size: clamp(2.4rem, 4.6vw, 4rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.022em;
+    font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
     margin: 0 0 1.5rem;
 
     em {
       font-style: normal;
-      color: $blue;
+      color: $cobalt;
     }
   }
 
@@ -1338,21 +1292,27 @@ h2, .h2 {
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 1.5rem;
   }
 }
 
-// Stands in for the headshot until there is one
+// Stands in for the headshot until there is one: a card with the figure and two numbers
 .about-portrait {
-  border: $grout solid $ink;
+  @extend %figure-card;
   min-height: 420px;
-  grid-template-columns: 1fr 1.3fr;
-  grid-template-rows: 1.2fr 0.5fr 1fr 0.7fr;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding: 2rem;
 
-  > :nth-child(1) { grid-row: 1 / 3; }
-  > :nth-child(3) { grid-column: 2; grid-row: 2 / 4; }
-  > :nth-child(4) { grid-column: 1; grid-row: 3 / 5; }
+  > .glyph {
+    width: 560px;
+    right: -150px;
+    top: -60px;
+    opacity: 0.5;
+  }
 
   @media (max-width: 900px) {
     min-height: 300px;
@@ -1362,20 +1322,19 @@ h2, .h2 {
 .about-stat {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 1rem 1.1rem;
 
   strong {
-    font-size: clamp(2rem, 3.4vw, 2.9rem);
-    font-weight: 500;
+    font-family: $headings-font-family;
+    font-size: clamp(2.4rem, 3.8vw, 3.2rem);
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
   }
 
   span {
     margin-top: 0.4rem;
     font-family: $font-family-monospace;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     color: $ink-2;
   }
 }
@@ -1417,7 +1376,7 @@ h2, .h2 {
   }
 
   .aud-primary & li {
-    border-color: rgba(white, 0.25);
+    border-color: rgba(white, 0.2);
   }
 }
 
@@ -1425,7 +1384,7 @@ h2, .h2 {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: $rule solid $ink;
+  border-top: 1px solid $ink;
 
   li {
     display: grid;
@@ -1446,9 +1405,11 @@ h2, .h2 {
   }
 
   .pub-title {
-    font-size: 1.15rem;
-    font-weight: 500;
-    line-height: 1.4;
+    font-family: $headings-font-family;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
     margin: 0 0 0.4rem;
   }
 
@@ -1487,8 +1448,9 @@ h2, .h2 {
 }
 
 .btn-big {
-  font-size: 1.15rem;
-  padding: 1.15rem 1.9rem;
+  font-size: 1.1rem;
+  min-height: 3.5rem;
+  padding: 0 1.9rem;
 }
 
 .sample-meta {
@@ -1497,18 +1459,13 @@ h2, .h2 {
   color: $ink-2;
 }
 
-// The report's own figure stands in for a cover, framed like a Mondrian panel
 .sample-cover {
   position: relative;
   display: block;
-  border: $grout solid $ink;
-  border-left-width: 14px;
-  border-left-color: $yellow;
+  border: $border solid $ink;
+  border-radius: $card-radius;
   background: white;
-  padding: 1rem;
-  transition: transform 0.15s ease;
-
-  &:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 $ink; }
+  padding: 1.25rem;
 
   img {
     display: block;
@@ -1519,34 +1476,35 @@ h2, .h2 {
 
 .sample-cover-tag {
   position: absolute;
-  right: -$grout;
-  bottom: -$grout;
+  right: 1rem;
+  bottom: 1rem;
   background: $ink;
   color: white;
+  border-radius: 999px;
   font-size: 0.72rem;
-  padding: 0.35rem 0.7rem;
+  padding: 0.35rem 0.8rem;
 }
 
 .sample-figure {
   margin: 0 0 3rem;
-  border: $grout solid $ink;
-  background: $ink;
 
   img {
     display: block;
     width: 100%;
     height: auto;
     background: white;
+    border: $border solid $ink;
+    border-radius: 18px;
   }
 
   figcaption {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.6rem 1rem;
+    padding: 0.7rem 0.25rem 0;
     font-family: $font-family-monospace;
     font-size: 0.75rem;
-    color: rgba(white, 0.85);
+    color: $ink-2;
 
     @media (max-width: 576px) {
       flex-direction: column;
@@ -1579,14 +1537,14 @@ h2, .h2 {
 }
 
 // ============================================
-// Service detail blocks
+// Service detail blocks (Paslaugos)
 // ============================================
 .service-block {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: 3rem 5rem;
   padding: 5rem 0;
-  border-bottom: $rule solid $ink;
+  border-bottom: 1px solid $line;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -1608,9 +1566,10 @@ h2, .h2 {
   }
 
   h2 {
-    font-size: clamp(2.25rem, 4vw, 3.25rem);
-    font-weight: 400;
-    letter-spacing: -0.018em;
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
     margin: 0 0 1rem;
   }
 
@@ -1622,9 +1581,9 @@ h2, .h2 {
   }
 
   .price-box {
-    border-top: $rule solid $ink;
-    border-bottom: $rule solid $ink;
-    padding: 1rem 0;
+    border: $border solid $ink;
+    border-radius: 18px;
+    padding: 1rem 1.25rem;
     margin-bottom: 2rem;
     font-family: $font-family-monospace;
     font-size: 0.85rem;
@@ -1633,10 +1592,10 @@ h2, .h2 {
     strong {
       display: block;
       font-family: $headings-font-family;
-      font-size: 1.6rem;
-      font-weight: 500;
+      font-size: 1.7rem;
+      font-weight: 800;
       color: $ink;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.03em;
     }
   }
 }
@@ -1646,7 +1605,7 @@ h2, .h2 {
     font-family: $font-family-monospace;
     font-size: 0.8rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: $ink-2;
     margin: 0 0 1rem;
@@ -1665,9 +1624,7 @@ h2, .h2 {
   .offer-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: $rule;
-    background: $ink;
-    border: $rule solid $ink;
+    gap: 14px;
     margin-bottom: 2.75rem;
 
     @media (max-width: 576px) {
@@ -1677,11 +1634,14 @@ h2, .h2 {
 
   .offer {
     background: $paper;
-    padding: 1.5rem;
+    border: $border solid $ink;
+    border-radius: 18px;
+    padding: 1.4rem 1.5rem;
 
     h4 {
-      font-size: 1.15rem;
-      font-weight: 500;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin: 0 0 0.5rem;
     }
 
@@ -1697,7 +1657,7 @@ h2, .h2 {
       margin-top: 0.9rem;
       font-family: $font-family-monospace;
       font-size: 0.8rem;
-      color: $blue;
+      color: $cobalt;
     }
   }
 }
@@ -1706,10 +1666,10 @@ h2, .h2 {
 // FAQ
 // ============================================
 .faq {
-  border-top: $rule solid $ink;
+  border-top: 1px solid $ink;
 
   details {
-    border-bottom: 1px solid $ink;
+    border-bottom: 1px solid $line;
 
     summary {
       display: flex;
@@ -1718,8 +1678,9 @@ h2, .h2 {
       gap: 1rem;
       padding: 1.4rem 0;
       font-family: $headings-font-family;
-      font-size: 1.25rem;
-      font-weight: 500;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       cursor: pointer;
       list-style: none;
 
@@ -1729,9 +1690,21 @@ h2, .h2 {
 
       &::after {
         content: '+';
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        border: $border solid $ink;
         font-family: $font-family-monospace;
-        font-size: 1.25rem;
-        color: $blue;
+        font-size: 1rem;
+        transition: background 0.25s, color 0.25s;
+      }
+
+      &:hover::after {
+        background: $ink;
+        color: white;
       }
     }
 
@@ -1776,9 +1749,9 @@ h2, .h2 {
     align-items: baseline;
     gap: 1rem;
     font-family: $headings-font-family;
-    font-size: 1.6rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     margin-bottom: 1.5rem;
     float: none;
 
@@ -1786,7 +1759,8 @@ h2, .h2 {
       font-family: $font-family-monospace;
       font-size: 0.8rem;
       font-weight: 500;
-      color: $blue;
+      letter-spacing: 0;
+      color: $ink-3;
     }
   }
 }
@@ -1794,9 +1768,7 @@ h2, .h2 {
 .topic-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: $rule;
-  background: $ink;
-  border: $rule solid $ink;
+  gap: 14px;
 
   @media (max-width: 700px) {
     grid-template-columns: 1fr;
@@ -1808,10 +1780,12 @@ h2, .h2 {
   display: flex;
   flex-direction: column;
   background: $paper;
+  border: $border solid $line;
+  border-radius: 20px;
   padding: 1.4rem;
   margin: 0;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 
   input {
     position: absolute;
@@ -1825,9 +1799,9 @@ h2, .h2 {
 
   .topic-title {
     font-family: $headings-font-family;
-    font-size: 1.35rem;
-    font-weight: 500;
-    letter-spacing: -0.005em;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     margin-bottom: 0.4rem;
   }
 
@@ -1842,33 +1816,35 @@ h2, .h2 {
     position: absolute;
     top: 1.4rem;
     right: 1.4rem;
-    width: 16px;
-    height: 16px;
-    border: $rule solid $ink;
+    width: 18px;
+    height: 18px;
+    border: $border solid $ink;
     border-radius: 50%;
     background: white;
   }
 
   &:hover {
-    background: $paper-2;
+    border-color: $ink;
   }
 
   &:has(input:checked) {
-    background: $blue;
+    background: $ink;
+    border-color: $ink;
     color: white;
 
     .topic-desc {
-      color: rgba(white, 0.85);
+      color: rgba(white, 0.8);
     }
 
     &::after {
-      background: $yellow;
+      background: $sun;
+      border-color: $sun;
     }
   }
 
   &:has(input:focus-visible) {
-    outline: 3px solid $yellow;
-    outline-offset: -6px;
+    outline: 2px solid $cobalt;
+    outline-offset: 3px;
   }
 }
 
@@ -1885,7 +1861,7 @@ h2, .h2 {
   }
 
   input {
-    accent-color: $blue;
+    accent-color: $ink;
   }
 }
 
@@ -1912,41 +1888,38 @@ h2, .h2 {
     font-family: $font-family-monospace;
     font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: $ink-2;
   }
 
   input,
   textarea {
     width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: $rule solid $ink;
-    border-radius: 0;
-    padding: 0.6rem 0;
+    background: $paper;
+    border: $border solid $line;
+    border-radius: 14px;
+    padding: 0.75rem 0.9rem;
     font-size: 1.05rem;
     color: $ink;
+    transition: border-color 0.2s;
 
     &::placeholder {
       color: $ink-3;
     }
 
+    &:hover {
+      border-color: $ink-3;
+    }
+
     &:focus {
       outline: none;
-      border-bottom-color: $blue;
+      border-color: $ink;
     }
   }
 
   textarea {
     resize: vertical;
-    min-height: 140px;
-    border: $rule solid $ink;
-    padding: 0.75rem;
-
-    &:focus {
-      border-color: $blue;
-    }
+    min-height: 150px;
   }
 }
 
@@ -1966,7 +1939,8 @@ h2, .h2 {
 .form-message {
   margin-top: 1.5rem;
   padding: 1rem 1.25rem;
-  border: $rule solid $ink;
+  border: $border solid $ink;
+  border-radius: 14px;
   font-size: 0.98rem;
 
   &.form-message-success {
@@ -1982,14 +1956,14 @@ h2, .h2 {
 
 .contact-aside {
   .aside-block {
-    border-top: $rule solid $ink;
+    border-top: 1px solid $line;
     padding: 1.25rem 0 2rem;
 
     h3 {
       font-family: $font-family-monospace;
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: $ink-2;
       margin-bottom: 0.75rem;
@@ -2004,22 +1978,22 @@ h2, .h2 {
     a.big {
       font-family: $headings-font-family;
       font-size: 1.5rem;
-      font-weight: 500;
+      font-weight: 700;
       color: $ink;
       text-decoration: none;
-      letter-spacing: -0.005em;
-      border-bottom: $rule solid $ink;
+      letter-spacing: -0.02em;
+      border-bottom: $border solid $ink;
 
       &:hover {
-        color: $blue;
-        border-color: $blue;
+        color: $cobalt;
+        border-color: $cobalt;
       }
     }
   }
 }
 
 // ============================================
-// Article pages (posts, Apie, Straipsniai)
+// Article pages (posts, Straipsniai)
 // ============================================
 // Blog posts: a centred reading column instead of the full 1200px grid
 .post main.content {
@@ -2030,33 +2004,57 @@ h2, .h2 {
 
 #title-block-header {
   .title {
-    font-weight: 500;
-    letter-spacing: -0.018em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
   .quarto-categories .quarto-category {
-    border-radius: 0;
+    border-radius: 999px;
     font-family: $font-family-monospace;
     font-size: 0.72rem;
     text-transform: lowercase;
   }
 }
 
+main.content {
+  h2 { font-weight: 800; letter-spacing: -0.03em; }
+  h3 { font-weight: 700; }
+}
+
 .callout {
-  border-radius: 0 !important;
+  border-radius: 14px !important;
 }
 
 // Closing call to action appended to posts by posts/_post-cta.lua
 .post-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin: 4rem 0 1rem;
   padding: 2rem 2rem 2rem 2.25rem;
-  border: $grout solid $ink;
-  border-left: 14px solid $yellow;
+  border: $border solid $ink;
+  border-radius: $card-radius;
+
+  // Faded figure behind the text, like the service cards
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -70px;
+    bottom: -70px;
+    width: 300px;
+    height: 180px;
+    opacity: 0.34;
+    transform: rotate(-6deg);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Ccircle cx='78' cy='66' r='34' fill='%23FFC62E' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='112' cy='62' r='30' fill='%23F2553D' style='mix-blend-mode:multiply'/%3E%3Crect x='84' y='22' width='44' height='44' rx='4' fill='%232747D9' style='mix-blend-mode:multiply'/%3E%3Cpath d='M60 100 L84 60 L108 100 Z' fill='%232BB59A' style='mix-blend-mode:multiply'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 
   .post-cta-title {
-    font-size: 1.5rem;
-    font-weight: 500;
-    letter-spacing: -0.012em;
+    font-family: $headings-font-family;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     margin-bottom: 0.75rem;
   }
 
@@ -2071,9 +2069,9 @@ h2, .h2 {
 
 div.sourceCode,
 pre.sourceCode {
-  border-radius: 0;
+  border-radius: 14px;
   border: 1px solid $line;
-  background: #FAFAFA;
+  background: $paper-2;
 }
 
 table {
@@ -2087,11 +2085,11 @@ table {
   border-top: 0;
 
   a {
-    color: #D4D4D4;
+    color: #D5DEE8;
     text-decoration: none;
 
     &:hover {
-      color: $yellow;
+      color: $sun;
     }
   }
 }
@@ -2101,14 +2099,9 @@ table {
     scroll-behavior: auto;
   }
 
-  .m-hist .bars rect,
-  .m-yours i {
-    animation: none;
-    transform: none;
+  .btn-ink, .btn-blue, .btn-line, .btn-yellow,
+  .tier-price a,
+  .navbar a.nav-link[href$="kontaktai.html"] {
     transition: none;
-  }
-
-  .quarto-grid-item.card:hover {
-    transform: none;
   }
 }

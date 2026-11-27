@@ -33,7 +33,7 @@
 
 /* other quarto variables */
 :root {
-  --quarto-font-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --quarto-font-monospace: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 pre > code.sourceCode > span {

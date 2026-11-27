@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { track } from "../analytics";
 import { EN, L } from "../i18n";
+import { Cloud } from "./Cloud";
 import { ANALIZE_URL, CONTACT_EMAIL, GUIDE_URL, SERVICES_URL, SITE_URL, contactUrl } from "../site";
 
 /** Outbound link: always a new tab (so the inputs aren't lost), optionally tracked. */
@@ -84,10 +85,11 @@ const CTA_POINTS: Record<string, string[]> = L(
   },
 );
 
-/** Mondrian-style call to action: the free number → a calculation that survives review. */
+/** Closing call to action in a sparse shape cloud: the free number → a calculation that survives review. */
 export function CtaPanel({ tab }: { tab: string }) {
   return (
     <section className="cta-panel" aria-labelledby="cta-title">
+      <Cloud density={0.6} seed={41} />
       <div className="cta-body">
         <span className="eyebrow">{L("Kai skaičiaus nepakanka", "When a number is not enough")}</span>
         <h2 id="cta-title">{L("Skaičiavimą turės apginti prieš recenzentą ar komitetą?", "Will the calculation have to stand up to a reviewer or a committee?")}</h2>
@@ -110,11 +112,6 @@ export function CtaPanel({ tab }: { tab: string }) {
             {CONTACT_EMAIL}
           </a>
         </div>
-      </div>
-      <div className="cta-art" aria-hidden="true">
-        <span className="art-blue" />
-        <span className="art-yellow" />
-        <span className="art-red" />
       </div>
     </section>
   );

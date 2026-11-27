@@ -83,7 +83,7 @@ export function App() {
 
       <main>
         <h1 className="title">{L("Kiek tiriamųjų jums iš tikrųjų reikia?", "How many participants do you really need?")}</h1>
-        <p className="choose-lead" id="choose-lead">
+        <p className="sr-only" id="choose-lead">
           {L("Ką planuojate? Pasirinkite vieną iš trijų:", "What are you planning? Pick one of three:")}
         </p>
         <nav className="choose" role="tablist" aria-labelledby="choose-lead">
@@ -92,7 +92,6 @@ export function App() {
               <TabArt tab={t.id} />
               <b>{t.title}</b>
               <span>{t.sub}</span>
-              <i>{tab === t.id ? L("✓ Pasirinkta", "✓ Selected") : L("Rinktis →", "Choose →")}</i>
             </button>
           ))}
         </nav>

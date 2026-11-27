@@ -7,7 +7,7 @@ page-layout: custom
 section-divs: false
 ---
 
-<!-- Nuotraukos dar nėra: .about-portrait laikinai yra Mondriano blokas. Atsiradus nuotraukai, įdėkite <img> į .about-portrait ir images/paulius.jpg į image: -->
+<!-- Nuotraukos dar nėra: .about-portrait laikinai yra kortelė su figūra ir skaičiais. Atsiradus nuotraukai, įdėkite <img> į .about-portrait ir images/paulius.jpg į image: -->
 
 ```{=html}
 <section class="about-hero">
@@ -21,13 +21,10 @@ section-divs: false
         <a href="https://www.linkedin.com/in/pauliusalaburda/" class="text-link">LinkedIn ↗</a>
       </div>
     </div>
-    <div class="mondrian about-portrait" aria-hidden="true">
-      <div class="m-blue"></div>
+    <div class="about-portrait" aria-hidden="true">
+      <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><path class="mx" d="M40 96 A44 44 0 0 1 128 96 Z" fill="#FFC62E"/><rect class="mx" x="70" y="40" width="96" height="24" rx="12" fill="#F2553D"/><path class="mx" d="M108 24 h22 v22 h22 v22 h-22 v22 h-22 v-22 h-22 v-22 h22 Z" fill="#2747D9"/><circle class="mx" cx="62" cy="40" r="18" fill="#2BB59A"/></svg>
       <div class="about-stat"><strong>2015</strong><span>dirbu su statistika</span></div>
-      <div class="m-yellow"></div>
       <div class="about-stat"><strong>200+</strong><span>projektų</span></div>
-      <div class="m-red"></div>
-      <div></div>
     </div>
   </div>
 </section>
@@ -44,6 +41,7 @@ section-divs: false
 
     <div class="audience about-halves">
       <div class="aud">
+        <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><circle class="mx" cx="132" cy="58" r="46" fill="#2747D9"/><circle class="mx" cx="96" cy="74" r="32" fill="#FFC62E"/><circle class="mx" cx="70" cy="88" r="20" fill="#2BB59A"/></svg>
         <span class="eyebrow">Medicina ir mokslas</span>
         <h3>Metodologija, kuri atlaiko recenzentus.</h3>
         <ol class="about-timeline">
@@ -53,6 +51,7 @@ section-divs: false
         </ol>
       </div>
       <div class="aud aud-primary">
+        <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><rect class="mx" x="56" y="44" width="56" height="56" rx="6" fill="#FFC62E"/><rect class="mx" x="72" y="30" width="56" height="56" rx="6" fill="#F2553D"/><rect class="mx" x="88" y="16" width="56" height="56" rx="6" fill="#2747D9"/><circle class="mx" cx="140" cy="88" r="16" fill="#2BB59A"/></svg>
         <span class="eyebrow">Duomenys versle</span>
         <h3>Analitika, kuria remiasi sprendimai.</h3>
         <ol class="about-timeline">
@@ -152,9 +151,6 @@ section-divs: false
         <a href="kontaktai.html" class="btn-yellow">Aptarkime projektą →</a>
         <a href="mailto:info@statistikas.lt" class="cta-mail">info@statistikas.lt</a>
       </div>
-    </div>
-    <div class="mondrian cta-art" aria-hidden="true">
-      <div class="m-blue"></div><div class="m-yellow"></div><div class="m-red"></div>
     </div>
   </div>
 </section>

@@ -20,8 +20,8 @@ import { CONTACT_EMAIL } from "../site";
 import { buildMethodsParagraph, buildReferences } from "./methods";
 
 // Site ink tones (hex without #, as docx expects).
-const INK_2 = "4A4741";
-const INK_3 = "6B675F";
+const INK_2 = "46586B";
+const INK_3 = "66778A";
 
 /** Rasterise an SVG string to PNG bytes via an offscreen canvas (2× for clarity). */
 function svgToPng(svg: string, scale = 2): Promise<Uint8Array> {

@@ -1,7 +1,7 @@
-import { useState } from "react";
 import type { ReactNode } from "react";
 import { ARTICLES_URL, CONTACT_EMAIL, SERVICES_URL, SITE_URL, contactUrl } from "../site";
 import { track } from "../analytics";
+import { Cloud } from "./Cloud";
 
 /** Outbound link: always a new tab (so the analysis isn't lost), optionally tracked. */
 export function OutLink({
@@ -46,99 +46,11 @@ export function ContactLink({
   );
 }
 
-const INTRO_KEY = "analize-intro-collapsed";
-
-function readCollapsed(): boolean {
-  try {
-    return localStorage.getItem(INTRO_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-// Silent screen recording of the tool (scripts/record-analize.mjs), served from public/demo/.
-const DEMO = `${import.meta.env.BASE_URL}demo/analize`;
-
-function DemoVideo() {
-  // Loop quietly for most visitors; with reduced motion, wait for a click instead.
-  const still =
-    typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  return (
-    <video
-      className="intro-video"
-      poster={`${DEMO}-poster.jpg`}
-      autoPlay={!still}
-      muted
-      loop
-      playsInline
-      controls={still}
-      preload="metadata"
-      title="Spustelėkite, kad matytumėte per visą ekraną"
-      onClick={(e) => e.currentTarget.requestFullscreen?.().catch(() => {})}
-      aria-label="Vaizdo įrašas: kaip įrankyje atlikti t testą ir atsisiųsti ataskaitą į Word"
-    >
-      <source src={`${DEMO}.webm`} type="video/webm" />
-      <source src={`${DEMO}.mp4`} type="video/mp4" />
-    </video>
-  );
-}
-
-/** Compact, collapsible intro with the value proposition, three steps and a demo video. */
-export function IntroPanel() {
-  const [collapsed, setCollapsed] = useState(readCollapsed);
-  const toggle = () => {
-    const next = !collapsed;
-    setCollapsed(next);
-    try {
-      localStorage.setItem(INTRO_KEY, next ? "1" : "0");
-    } catch {
-      /* storage unavailable — the panel still works for this visit */
-    }
-  };
-  return (
-    <section className="intro" aria-label="Apie įrankį">
-      <div className="intro-head">
-        <span className="eyebrow">Nemokama statistinė analizė</span>
-        <button className="link-btn" onClick={toggle} aria-expanded={!collapsed}>
-          {collapsed ? "Rodyti instrukciją ▸" : "Sutraukti ▾"}
-        </button>
-      </div>
-      {!collapsed && (
-        <div className="intro-body">
-          <div>
-            <p className="intro-lead">
-              Gaukite lenteles, diagramas ir rezultatų aprašymą be programų diegimo – viskas vyksta
-              jūsų naršyklėje.
-            </p>
-            <ol className="intro-steps">
-              <li>
-                <span className="step-num">1</span>
-                <span>Įkelkite CSV ar Excel failą</span>
-              </li>
-              <li>
-                <span className="step-num">2</span>
-                <span>Pasirinkite testą ir kintamuosius</span>
-              </li>
-              <li>
-                <span className="step-num">3</span>
-                <span>Atsisiųskite ataskaitą į Word</span>
-              </li>
-            </ol>
-            <p className="intro-privacy">
-              Duomenys apdorojami tik jūsų naršyklėje ir niekur nesiunčiami.
-            </p>
-          </div>
-          <DemoVideo />
-        </div>
-      )}
-    </section>
-  );
-}
-
-/** Mondrian-style call to action shown after the analysis blocks. */
+/** Closing call to action in a sparse shape cloud, shown after the analysis blocks. */
 export function CtaPanel() {
   return (
     <section className="cta-panel" aria-labelledby="cta-title">
+      <Cloud density={0.6} seed={41} />
       <div className="cta-body">
         <span className="eyebrow">Statistikos konsultacijos</span>
         <h2 id="cta-title">Reikia daugiau nei kelių testų?</h2>
@@ -160,19 +72,18 @@ export function CtaPanel() {
           </a>
         </div>
       </div>
-      <div className="cta-art" aria-hidden="true">
-        <span className="art-blue" />
-        <span className="art-yellow" />
-        <span className="art-red" />
-      </div>
     </section>
   );
 }
 
-/** Dismissible (non-blocking) banner shown once a Word report has been downloaded. */
+/** Dismissible (non-blocking) banner shown once a Word report has been downloaded:
+ *  the one moment in the working area that gets a small shape cloud. */
 export function ExportToast({ onClose }: { onClose: () => void }) {
   return (
     <div className="export-toast" role="status">
+      <span className="toast-cloud" aria-hidden="true">
+        <Cloud density={0.35} seed={53} />
+      </span>
       <div>
         <strong>Ataskaita atsisiųsta.</strong> Norite, kad statistikas peržiūrėtų rezultatus prieš
         pateikiant?{" "}

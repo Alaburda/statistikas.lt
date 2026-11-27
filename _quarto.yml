@@ -54,8 +54,12 @@ website:
         href: pavyzdziai.qmd
       - text: "Straipsniai"
         href: straipsniai.qmd
-      - text: "Nemokama analizė"
-        href: analize/index.html
+      - text: "Nemokami įrankiai"
+        menu:
+          - text: "Imties skaičiuoklė"
+            href: imtis/index.html
+          - text: "Nemokama analizė"
+            href: analize/index.html
       - text: "Apie"
         href: about.qmd
     right:
@@ -75,6 +79,8 @@ website:
         href: pavyzdziai.qmd
       - text: "Straipsniai"
         href: straipsniai.qmd
+      - text: "Imties skaičiuoklė"
+        href: imtis/index.html
       - text: "Nemokama analizė"
         href: analize/index.html
       - text: "Apie"

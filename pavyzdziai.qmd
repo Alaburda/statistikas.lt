@@ -48,9 +48,6 @@ listing:
         <a href="mailto:info@statistikas.lt" class="cta-mail">info@statistikas.lt</a>
       </div>
     </div>
-    <div class="mondrian cta-art" aria-hidden="true">
-      <div class="m-blue"></div><div class="m-yellow"></div><div class="m-red"></div>
-    </div>
   </div>
 </section>
 ```

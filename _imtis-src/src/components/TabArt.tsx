@@ -1,71 +1,50 @@
-// Line drawings behind the three study cards. They use currentColor, so they turn
-// white on the selected (blue) card, and stay faint so the text reads first.
+// Faded figures behind the three study cards, in the site's figure style: two to
+// four overprinting shapes, the service shape largest. Surveys are circles (a
+// sample from a population), comparisons two circles of different groups, and
+// bioequivalence the clinical plus.
 
 import type { Tab } from "../url";
 
 const common = {
-  viewBox: "0 0 120 120",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2.4,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
+  viewBox: "0 0 200 120",
   "aria-hidden": true,
   focusable: false,
   className: "choose-art",
 };
 
-/** A clipboard with a questionnaire: tick boxes and answer lines. */
-function Clipboard() {
+/** Sample size: a population and the samples drawn from it. */
+function Survey() {
   return (
     <svg {...common}>
-      <rect x="20" y="16" width="80" height="98" rx="7" />
-      <path d="M46 16v-4a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v4" />
-      <rect x="42" y="12" width="36" height="12" rx="3" />
-      <rect x="32" y="38" width="10" height="10" rx="1.5" />
-      <path d="M52 41h34M52 46h22" />
-      <rect x="32" y="60" width="10" height="10" rx="1.5" />
-      <path d="M34 65l3 3 6-8" />
-      <path d="M52 63h34M52 68h26" />
-      <rect x="32" y="82" width="10" height="10" rx="1.5" />
-      <path d="M52 85h34M52 90h18" />
+      <circle className="mx" cx="132" cy="58" r="46" fill="#2747D9" />
+      <circle className="mx" cx="96" cy="74" r="32" fill="#FFC62E" />
+      <circle className="mx" cx="70" cy="88" r="20" fill="#2BB59A" />
     </svg>
   );
 }
 
-/** Two flasks filled to different levels: a control and a treatment group. */
-function Flasks() {
+/** Two groups that overlap, and the difference between them. */
+function Groups() {
   return (
     <svg {...common}>
-      <path d="M26 18h18M30 18v26L13 84q-3 8 6 8h32q9 0 6-8L40 44V18" />
-      <path d="M20 72h30" />
-      <circle cx="30" cy="80" r="2" />
-      <circle cx="38" cy="84" r="1.5" />
-      <path d="M72 18h18M76 18v26L59 84q-3 8 6 8h32q9 0 6-8L86 44V18" />
-      <path d="M71 58h20" />
-      <circle cx="78" cy="70" r="2" />
-      <circle cx="86" cy="78" r="1.5" />
-      <circle cx="74" cy="84" r="1.5" />
-      <path d="M22 106h76" />
+      <circle className="mx" cx="84" cy="66" r="42" fill="#FFC62E" />
+      <circle className="mx" cx="130" cy="60" r="42" fill="#F2553D" />
+      <rect className="mx" x="96" y="12" width="22" height="22" rx="4" fill="#2747D9" />
     </svg>
   );
 }
 
-/** Two concentration–time curves (test and reference) and a capsule. */
-function PkCurves() {
+/** Clinical plus, a capsule and a dose. */
+function Clinical() {
   return (
     <svg {...common}>
-      <path d="M14 14v92h96" />
-      <path d="M14 104C22 40 32 30 42 34S70 80 108 98" />
-      <path d="M14 104C24 48 34 38 46 42S74 84 108 100" strokeDasharray="5 5" />
-      <g transform="rotate(-35 88 30)">
-        <rect x="72" y="22" width="32" height="16" rx="8" />
-        <path d="M88 22v16" />
-      </g>
+      <path className="mx" d="M108 14 h26 v26 h26 v26 h-26 v26 h-26 v-26 h-26 v-26 h26 Z" fill="#2747D9" />
+      <rect className="mx" x="56" y="58" width="84" height="26" rx="13" fill="#F2553D" />
+      <circle className="mx" cx="82" cy="40" r="20" fill="#2BB59A" />
     </svg>
   );
 }
 
 export function TabArt({ tab }: { tab: Tab }) {
-  return tab === "apklausa" ? <Clipboard /> : tab === "grupes" ? <Flasks /> : <PkCurves />;
+  return tab === "apklausa" ? <Survey /> : tab === "grupes" ? <Groups /> : <Clinical />;
 }

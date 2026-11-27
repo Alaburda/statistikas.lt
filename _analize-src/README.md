@@ -49,10 +49,11 @@ lost. Contact links go to `/kontaktai.html?tema=konsultacija&saltinis=analize-<s
 | Where | Source / location | Notes |
 |-------|-------------------|-------|
 | Header "Klausti statistiko" button | `topbar` | secondary yellow button |
-| Intro panel (3 steps + privacy line) | – | collapsible, remembered in `localStorage` |
+| Start screen: upload or sample | – | `StartScreen.tsx`; deep links (`?demo=`) and project files skip it |
+| Walkthrough (7 steps) | – | `Tour.tsx`; starts with the sample, replay via "Kaip naudotis?" in the header |
 | Per test: "Plačiau: {title} →" | `guide` | shown when the test definition has `guide` |
 | Per test: assumption hint | `prielaidos` | shown when any assumption check is warn/fail |
-| CTA panel after the block list | `cta` | Mondrian blocks, price anchor |
+| CTA panel after the block list | `cta` | Closing band with a shape cloud, price anchor |
 | Toast after Word export | `eksportas` | dismissible, non-blocking |
 | Word document footer paragraph | – | contact e-mail + app URL |
 | Page footer | `footer` | Statistikas.lt · Paslaugos · Straipsniai · Susisiekti |
@@ -67,7 +68,8 @@ is a no-op when gtag is absent. Events:
 |-------|--------|
 | `analize_upload` | `file_type` (csv/xlsx/sav), `rows`, `cols` |
 | `analize_sav_import` | `rows`, `cols` |
-| `analize_demo` | – |
+| `analize_demo` | `dataset` |
+| `analize_tour` | `step` (start / replay / finish / skip) |
 | `analize_deep_link` | `dataset`, `test_id` |
 | `analize_prep_step` | `step_type` (reverse/recode/compute/filter), `from` (prielaidos when added by a remedy) |
 | `analize_wizard_used` | `result_test_id` |
@@ -85,8 +87,13 @@ Never send dataset contents, file names or variable names.
 ## Look and Word output
 
 Plots use the site palette ([`src/theme.ts`](src/theme.ts)); there is no theme
-picker. The UI follows the statistikas.lt Mondrian identity (square corners, 2px
-ink rules, Instrument Sans + IBM Plex Mono) — see [`src/styles.css`](src/styles.css).
+picker. The UI follows the statistikas.lt "decomposed charts" identity (brand book in
+`_brand/index.html`): navy ink on white, cobalt/vermilion/sun/mint for shapes and data,
+pill buttons, outlined 24px cards, Bricolage Grotesque + Instrument Sans + Geist Mono.
+The tool opens straight on the work (no hero); only the closing call to action and the
+card shown after a Word export carry the site's shape cloud
+([`src/components/Cloud.tsx`](src/components/Cloud.tsx), same file in `_imtis-src`).
+See [`src/styles.css`](src/styles.css).
 Word tables are publication-style (APA / booktabs): horizontal rules only above
 and below the header and at the foot of the table, no shading, no vertical lines.
 

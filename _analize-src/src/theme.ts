@@ -7,11 +7,11 @@ export interface PlotTheme {
   plotBg: string;
 }
 
-/** The site palette (statistikas.lt Mondrian primaries). */
+/** The site palette: cobalt, vermilion, sun, mint, then navy and grey (statistikas.lt, 2026-11). */
 export const PLOT_THEME: PlotTheme = {
-  palette: ["#1F45A0", "#C23B2A", "#E9B93A", "#4A4741", "#1F7A45", "#2A8C94"],
-  axis: "#4A4741",
-  grid: "#E3E1DC",
-  text: "#1C1B19",
+  palette: ["#2747D9", "#F2553D", "#FFC62E", "#2BB59A", "#0E2235", "#66778A"],
+  axis: "#46586B",
+  grid: "#DCE3EA",
+  text: "#0E2235",
   plotBg: "#ffffff",
 };

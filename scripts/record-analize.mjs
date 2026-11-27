@@ -33,7 +33,7 @@ const context = await browser.newContext({
   locale: "lt-LT",
 });
 const page = await context.newPage();
-// Start with the intro panel open, regardless of what a previous visit stored.
+// Start on the start screen, regardless of what a previous visit stored.
 await page.addInitScript(() => {
   try { localStorage.clear(); } catch {}
 });
@@ -43,13 +43,13 @@ await page.goto(URL_, { waitUntil: "networkidle" });
 await page.addStyleTag({
   content: `
   #rec-cursor { position: fixed; z-index: 99999; width: 22px; height: 22px; margin: -11px 0 0 -11px;
-    border: 3px solid #1C1B19; background: rgba(233,185,58,.85); pointer-events: none;
+    border: 3px solid #0E2235; border-radius: 50%; background: rgba(255,198,46,.9); pointer-events: none;
     transition: left .7s cubic-bezier(.4,0,.2,1), top .7s cubic-bezier(.4,0,.2,1), transform .15s; }
   #rec-cursor.down { transform: scale(.7); }
-  #rec-pick { position: fixed; z-index: 99998; background: #fff; border: 2px solid #1C1B19;
-    font: 15px "Instrument Sans", sans-serif; box-shadow: 4px 4px 0 #1C1B19; min-width: 260px; }
-  #rec-pick div { padding: 7px 12px; }
-  #rec-pick div.on { background: #1F45A0; color: #fff; }
+  #rec-pick { position: fixed; z-index: 99998; background: #fff; border: 1.5px solid #0E2235; border-radius: 14px; overflow: hidden; padding: 4px;
+    font: 15px "Instrument Sans", sans-serif; box-shadow: 0 8px 24px rgba(14,34,53,.12); min-width: 260px; }
+  #rec-pick div { padding: 7px 12px; border-radius: 10px; }
+  #rec-pick div.on { background: #0E2235; color: #fff; }
   html { scroll-behavior: auto !important; }`,
 });
 await page.evaluate(() => {
@@ -156,7 +156,13 @@ const mark = async (name) => { marks[name] = Date.now() / 1000; };
 
 // ---- The script (~40 s)
 await mark("start");
-await sleep(2200); // intro panel: what the tool does
+await sleep(2200); // start screen: upload your own or open the sample
+
+// Open the sample, show the first walkthrough step, then close it
+await click(page.getByRole("button", { name: "Peržiūrėti pavyzdį →" }));
+await sleep(2200);
+await page.keyboard.press("Escape");
+await sleep(600);
 
 // Switch to the wage dataset
 await choose(page.locator('select[aria-label="Demonstraciniai duomenys"]'), "cps1985");

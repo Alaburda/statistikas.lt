@@ -16,6 +16,7 @@ section-divs: false
       <a href="/index.html" class="btn-blue">Į pradžią →</a>
       <a href="/straipsniai.html" class="btn-line">Straipsniai</a>
       <a href="/analize/" class="btn-line">Nemokama analizė</a>
+      <a href="/imtis/" class="btn-line">Imties skaičiuoklė</a>
       <a href="/kontaktai.html" class="btn-line">Susisiekti</a>
     </nav>
   </div>

@@ -476,9 +476,9 @@ export function CompareTab({ active }: { active: boolean }) {
   const curve = useMemo(() => {
     if (!usable || !spec || planned === null) return null;
     const lines: { k: number; label: string; color: string; dash?: string }[] = [
-      { k: 1, label: L("Planuojamas efektas", "Planned effect"), color: "#1F45A0" },
-      { k: 0.8, label: L("20 % mažesnis", "20% smaller"), color: "#C23B2A", dash: "7 5" },
-      { k: 1.2, label: L("20 % didesnis", "20% larger"), color: "#6B675F", dash: "2 4" },
+      { k: 1, label: L("Planuojamas efektas", "Planned effect"), color: "#2747D9" },
+      { k: 0.8, label: L("20 % mažesnis", "20% smaller"), color: "#F2553D", dash: "7 5" },
+      { k: 1.2, label: L("20 % didesnis", "20% larger"), color: "#66778A", dash: "2 4" },
     ];
     const lo = spec.kind === "corr" ? 5 : Math.max(3, minN(spec));
     const maxN = Math.max(Math.ceil(planned * 2), lo + 6);

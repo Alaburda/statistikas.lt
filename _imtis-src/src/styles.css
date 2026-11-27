@@ -1,102 +1,84 @@
 /* The calculator. Shared chrome (top bar, buttons, tables, CTA, footer) is in base.css. */
 
 .app {
-  max-width: 1040px;
+  max-width: 1200px;
 }
 
+/* The tool opens straight on the question: no hero, no cloud (those are for the closing call to action). */
 .title {
-  margin: 28px 0 16px;
-  font-size: clamp(28px, 5vw, 44px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  font-weight: 600;
+  margin: 22px 0 14px;
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
-/* ---- Choosing the kind of study ---- */
-.choose-lead {
-  margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 600;
-}
+/* ---- Choosing the kind of study: three compact tabs ---- */
 .choose {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
-/* Separate cards with a raised edge read as three things to press, not as one banner. */
+/* Outlined, with a faded figure in the corner, as the site's cards. The chosen one turns navy. */
 .choose button {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   text-align: left;
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  padding: 14px 16px;
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-box);
+  padding: 11px 16px 12px;
   background: var(--paper);
   min-width: 0;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.2s ease;
+}
+.choose button:hover:not(:disabled) {
+  border-color: var(--ink);
 }
 .choose button > :not(.choose-art) {
   position: relative;
 }
 .choose button b {
-  padding-right: 48px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  padding-right: 56px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
-/* A faint drawing of the study in the corner: clipboard, flasks, PK curves. */
 .choose-art {
-  position: absolute;
-  right: -10px;
-  bottom: -12px;
-  width: 112px;
-  height: 112px;
-  color: var(--blue);
-  opacity: 0.18;
+  position: absolute !important;
+  z-index: -1;
+  right: -44px;
+  bottom: -30px;
+  width: 140px;
+  height: auto;
+  opacity: 0.3;
   pointer-events: none;
   transform: rotate(-6deg);
 }
-.choose button:hover:not(.on) .choose-art {
-  color: var(--ink);
-  opacity: 0.16;
-}
-.choose button.on .choose-art {
-  color: #fff;
-  opacity: 0.22;
-}
 .choose button span {
-  flex: 1;
-  font-size: 13.5px;
+  padding-right: 48px;
+  font-size: 13px;
   line-height: 1.35;
   color: var(--ink-2);
 }
-.choose button i {
-  margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 500;
-  color: var(--blue);
-}
-.choose button:hover:not(.on) {
-  background: var(--yellow);
-}
-.choose button:hover:not(.on) span,
-.choose button:hover:not(.on) i {
-  color: var(--ink);
-}
 .choose button.on {
-  background: var(--blue);
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
-  box-shadow: none;
-  transform: translate(4px, 4px);
 }
-.choose button.on span,
-.choose button.on i {
-  color: #fff;
+.choose button.on .choose-art {
+  opacity: 0.8;
+}
+.choose button.on .choose-art .mx {
+  mix-blend-mode: screen;
+}
+.choose button.on span {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* ---- Inputs beside the answer ---- */
@@ -105,7 +87,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
   align-items: start;
-  margin-top: 24px;
+  margin-top: 18px;
 }
 .inputs {
   display: flex;
@@ -129,12 +111,17 @@
   position: relative;
   display: flex;
   align-items: stretch;
-  border: 1px solid var(--ink-3);
+  overflow: hidden;
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-input);
   background: var(--paper);
+  transition: border-color 0.2s ease;
+}
+.input-wrap:hover {
+  border-color: var(--ink-3);
 }
 .input-wrap:focus-within {
-  outline: 2px solid var(--blue);
-  outline-offset: 1px;
+  border-color: var(--ink);
 }
 .input-wrap textarea {
   resize: vertical;
@@ -147,10 +134,10 @@
   min-width: 0;
   width: 100%;
   border: 0;
-  padding: 10px 12px;
+  padding: 11px 14px;
   font: inherit;
   font-size: 16px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   background: transparent;
   color: var(--ink);
   outline: none;
@@ -164,11 +151,11 @@
 .suffix {
   display: flex;
   align-items: center;
-  padding: 0 12px;
-  font-family: var(--font-mono);
+  padding: 0 14px;
+  font-family: var(--font-sans);
   font-size: 14px;
   color: var(--ink-2);
-  background: var(--paper-2);
+  background: var(--paper);
   border-left: 1px solid var(--line);
 }
 .slider-head {
@@ -179,7 +166,7 @@
 }
 .slider-head output {
   flex: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
 }
@@ -187,7 +174,7 @@
   width: 100%;
   height: 32px;
   margin: 0;
-  accent-color: var(--blue);
+  accent-color: var(--cobalt);
   cursor: pointer;
 }
 .hint {
@@ -203,8 +190,7 @@
   color: var(--red-text);
 }
 .has-error .input-wrap {
-  border-color: var(--red);
-  box-shadow: inset 3px 0 0 var(--red);
+  border-color: var(--verm-text);
 }
 
 .segmented {
@@ -213,9 +199,9 @@
   gap: 6px;
 }
 .segmented button {
-  padding: 8px 12px;
+  padding: 8px 15px;
   font-size: 14px;
-  border: 1px solid var(--ink-3);
+  border: var(--border) solid var(--line);
   background: var(--paper);
 }
 .segmented button.on {
@@ -229,6 +215,7 @@
   grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
 }
 .segmented.with-icons button {
+  border-radius: var(--r-input);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -250,28 +237,29 @@
 }
 .seg-icon {
   display: block;
-  color: var(--blue);
+  color: var(--cobalt);
 }
 .segmented button.on .seg-icon {
   color: #fff;
 }
 .design-note {
   display: block;
-  padding: 8px 10px;
+  padding: 10px 14px;
   background: var(--paper-2);
-  border-left: 3px solid var(--blue);
+  border-radius: var(--r-input);
   color: var(--ink);
 }
 
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  font-family: var(--font-mono);
+  padding: 7px 13px;
+  border: var(--border) solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--ink);
   text-decoration: none;
 }
@@ -298,7 +286,7 @@
   margin-top: 4px;
   width: 16px;
   height: 16px;
-  accent-color: var(--blue);
+  accent-color: var(--cobalt);
 }
 
 .more {
@@ -307,14 +295,15 @@
 }
 .more .more {
   border: 1px solid var(--line);
-  padding: 0 12px;
+  border-radius: var(--r-input);
+  padding: 0 14px;
 }
 .more summary {
   padding: 10px 0;
   font-size: 14.5px;
   font-weight: 500;
   cursor: pointer;
-  color: var(--blue);
+  color: var(--cobalt);
 }
 .more-body {
   display: flex;
@@ -337,7 +326,7 @@
 }
 .sd-result {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 15px;
 }
 .sd-result button {
@@ -361,22 +350,22 @@
   position: sticky;
   top: 80px;
   min-width: 0;
-  padding: 22px 24px 24px;
-  border: 2px solid var(--ink);
+  padding: 24px 26px 26px;
+  border: var(--border) solid var(--ink);
+  border-radius: var(--r-card);
   background: var(--paper);
-  box-shadow: inset 0 8px 0 var(--yellow);
 }
 .result .eyebrow {
-  margin-top: 6px;
+  margin-top: 0;
 }
 .big {
-  margin: 6px 0 0;
-  font-family: var(--font-mono);
-  font-size: clamp(52px, 8vw, 76px);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: var(--blue);
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(60px, 9vw, 92px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--cobalt);
   overflow-wrap: anywhere;
 }
 .big-text {
@@ -400,7 +389,7 @@
 }
 .result-line b,
 .result-brief b {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 17px;
 }
@@ -412,7 +401,9 @@
 /* The formal sentence to paste into a paper or protocol. */
 .statement {
   margin-top: 18px;
-  border: 1px solid var(--ink);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-box);
   background: var(--paper-2);
 }
 .statement-head {
@@ -420,30 +411,27 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 6px 6px 12px;
-  border-bottom: 1px solid var(--ink);
+  padding: 7px 8px 7px 14px;
+  border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
 .statement-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-2);
 }
 .statement-lang {
   display: flex;
+  gap: 4px;
 }
 .statement-lang button {
-  padding: 2px 8px;
-  font-family: var(--font-mono);
+  padding: 2px 10px;
+  font-family: var(--font-sans);
   font-size: 12px;
-  border: 1px solid var(--ink-3);
+  border: 1px solid var(--line);
   background: var(--paper);
-}
-.statement-lang button + button {
-  border-left: 0;
 }
 .statement-lang button.on {
   background: var(--ink);
@@ -453,7 +441,7 @@
 .statement-text {
   margin: 0;
   padding: 12px 12px 4px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -487,14 +475,15 @@
 
 .notice {
   margin-top: 14px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   font-size: 14px;
   line-height: 1.45;
-  border-left: 4px solid var(--red);
-  background: rgba(194, 59, 42, 0.07);
+  border: 1px solid rgba(242, 85, 61, 0.45);
+  border-radius: var(--r-input);
+  background: rgba(242, 85, 61, 0.07);
 }
 .notice.info {
-  border-left-color: var(--blue);
+  border-color: var(--line);
   background: var(--paper-2);
 }
 .notice strong {
@@ -502,29 +491,32 @@
 }
 button.link {
   border: 0;
+  border-radius: 0;
   padding: 0;
   background: none;
-  color: var(--blue);
+  color: var(--cobalt);
   text-decoration: underline;
   font-size: inherit;
 }
 
 /* ---- Sections under the calculator ---- */
 .block {
-  margin-top: 40px;
-  padding-top: 14px;
-  border-top: 2px solid var(--ink);
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
 }
 .block h2 {
-  margin: 0 0 8px;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 .block h3 {
-  margin: 24px 0 6px;
-  font-size: 16px;
-  font-weight: 600;
+  margin: 26px 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 .block-lead {
   margin: 0 0 12px;
@@ -547,19 +539,21 @@ table.scenarios th {
 table.scenarios td.current,
 table.keys td.current,
 table.scenarios tr.current-row td {
-  background: rgba(233, 185, 58, 0.3);
+  background: rgba(255, 198, 46, 0.3);
   font-weight: 600;
 }
 table.groups input {
   width: 100%;
   min-width: 130px;
-  border: 1px solid var(--line);
+  border: var(--border) solid var(--line);
+  border-radius: 10px;
   padding: 6px 8px;
   font: inherit;
   font-size: 15px;
 }
 table.groups select {
-  border: 1px solid var(--line);
+  border: var(--border) solid var(--line);
+  border-radius: 10px;
   padding: 6px 4px;
   font: inherit;
   font-size: 14px;
@@ -574,7 +568,7 @@ table.groups input.num {
   min-width: 80px;
   width: 90px;
   text-align: right;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 table.groups tfoot td {
   font-weight: 600;
@@ -599,7 +593,9 @@ table.groups tfoot td {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   margin: 0;
+  overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: var(--r-box);
 }
 .tolerance div {
   padding: 12px 14px;
@@ -614,9 +610,10 @@ table.groups tfoot td {
 }
 .tolerance dd {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 24px;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 /* ---- Power curve ---- */
@@ -644,7 +641,7 @@ table.groups tfoot td {
   touch-action: pan-y;
 }
 .tick {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   fill: var(--ink-2);
 }
@@ -654,15 +651,16 @@ table.groups tfoot td {
 .curve-tip {
   position: absolute;
   top: 8px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   background: var(--paper);
-  border: 1px solid var(--ink);
+  border: var(--border) solid var(--ink);
+  border-radius: 12px;
   font-size: 13px;
   pointer-events: none;
   white-space: nowrap;
 }
 .tip-n {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
   margin-bottom: 2px;
 }
@@ -673,7 +671,7 @@ table.groups tfoot td {
   color: var(--ink-2);
 }
 .tip-row b {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
   color: var(--ink);
 }
@@ -698,7 +696,8 @@ table.groups tfoot td {
   padding: 14px 16px;
   max-width: 50rem;
   background: var(--paper-2);
-  border-left: 4px solid var(--blue);
+  border: 1px solid var(--line);
+  border-radius: var(--r-box);
   font-size: 15.5px;
   line-height: 1.55;
 }
@@ -716,12 +715,15 @@ table.groups tfoot td {
   margin-top: 12px;
 }
 .code {
+  font-family: var(--font-code);
   margin: 0;
   padding: 12px 14px;
   overflow-x: auto;
-  background: var(--ink);
-  color: #fff;
-  font-family: var(--font-mono);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  color: var(--ink);
+  font-family: var(--font-sans);
   font-size: 13.5px;
   line-height: 1.5;
 }
@@ -743,7 +745,7 @@ table.groups tfoot td {
     font-size: 14px;
   }
   .peek b {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 20px;
     font-weight: 500;
   }
@@ -763,13 +765,20 @@ table.groups tfoot td {
   .choose {
     grid-template-columns: minmax(0, 1fr);
   }
+  .choose {
+    gap: 6px;
+  }
+  /* Titles alone on phones: the result card comes up a third of a screen sooner. */
   .choose button {
     padding: 10px 14px;
   }
+  .choose button span {
+    display: none;
+  }
   .choose-art {
-    width: 88px;
-    height: 88px;
-    bottom: -8px;
+    width: 100px;
+    right: -30px;
+    bottom: -26px;
   }
   .tolerance {
     grid-template-columns: minmax(0, 1fr);
@@ -826,12 +835,117 @@ table.groups tfoot td {
     text-align: left;
   }
   .cta-panel {
-    grid-template-columns: minmax(0, 1fr);
+    padding: 64px 16px;
   }
-  .cta-art {
-    display: none;
+}
+
+/* ---- Wide screens: everything that sets the answer fits beside it ----
+   Inputs flow in two columns; whole-width pieces (design pickers, tables, notes,
+   "more" panels) span both. Phones keep one column and 16px inputs (iOS zoom). */
+@media (min-width: 1100px) {
+  .calc {
+    grid-template-columns: minmax(0, 1.8fr) minmax(330px, 1fr);
+    gap: 28px;
   }
-  .cta-body {
-    padding: 22px 18px;
+  .inputs,
+  .inputs .more-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 22px;
+    align-items: start;
+  }
+  .inputs > :not(.field),
+  .inputs .more-body > :not(.field),
+  .inputs .field:has(.with-icons, textarea, table, .table-scroll) {
+    grid-column: 1 / -1;
+  }
+  .inputs .more-body {
+    padding: 2px 0 14px;
+  }
+  .field {
+    gap: 4px;
+  }
+  .field label,
+  .field-label {
+    font-size: 13.5px;
+  }
+  .input-wrap input,
+  .input-wrap textarea,
+  .input-wrap select {
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+  .suffix {
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+  .slider {
+    height: 24px;
+  }
+  .slider-head output {
+    font-size: 16px;
+  }
+  .hint,
+  .field-error {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .segmented {
+    gap: 5px;
+  }
+  .segmented button {
+    padding: 6px 11px;
+    font-size: 13.5px;
+  }
+  /* Study designs: icon beside the label, four or five to a row. */
+  .segmented.with-icons {
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  }
+  .segmented.with-icons button {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 6px 10px;
+    text-align: left;
+    line-height: 1.2;
+  }
+  .segmented.with-icons .seg-icon {
+    flex: none;
+    width: 30px;
+    height: 21px;
+  }
+  .seg-group {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .design-note {
+    padding: 8px 12px;
+  }
+  .more summary {
+    padding: 8px 0;
+    font-size: 14px;
+  }
+  .check {
+    font-size: 14px;
+  }
+  .result {
+    top: 76px;
+    padding: 20px 22px 22px;
+  }
+  .big {
+    margin-top: 6px;
+    font-size: clamp(60px, 5.6vw, 84px);
+  }
+  .result-line,
+  .result-brief {
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 15px;
+  }
+  .statement {
+    margin-top: 14px;
+  }
+  .statement-text {
+    font-size: 14px;
   }
 }

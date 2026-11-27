@@ -51,21 +51,15 @@ listing:
 ```{=html}
 <section class="s-hero">
   <div class="wrap hero-copy">
+    <!-- Atsiradus nuotraukai: įdėkite <img src="images/paulius.jpg" alt="" width="28" height="28"> į .hero-kicker prieš vardą -->
+    <p class="hero-kicker"><a href="about.html">Paulius Alaburda</a><span>statistikas nuo 2015 m.</span></p>
     <h1>Statistikas jūsų komandai&nbsp;— <em>tada, kai jo reikia.</em></h1>
     <p class="lede">Padedu įmonėms ir tyrėjams priimti sprendimus, kuriais galima pasitikėti: nuo vienos konsultacijos iki reguliarių ataskaitų ir duomenų sistemų.</p>
     <div class="hero-actions">
       <a href="kontaktai.html" class="btn-blue">Aptarkime jūsų projektą →</a>
       <p class="hero-note">Pirmas 30 min. pokalbis nemokamas</p>
     </div>
-    <!-- Atsiradus nuotraukai: įdėkite <img src="images/paulius.jpg" alt="Paulius Alaburda" width="56" height="56"> į .hero-by prieš <span> -->
-    <p class="hero-by"><span><a href="about.html">Paulius Alaburda</a>, statistikas nuo 2015 m. Daugiau nei 200 projektų verslui ir tyrėjams, keturios recenzuotos publikacijos, šiandien vadovauju 18 žmonių duomenų komandai.</span></p>
-  </div>
-  <div class="mondrian hero-figure" aria-hidden="true">
-    <figure class="m-hist h-normal"><figcaption>Normalusis <span class="fx">N(μ, σ²)</span></figcaption><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="bars"><rect x="0.0" y="99.2" width="3.704" height="0.8" style="--i:0"/><rect x="3.704" y="99.0" width="3.704" height="1.0" style="--i:1"/><rect x="7.407" y="97.9" width="3.704" height="2.1" style="--i:2"/><rect x="11.111" y="96.1" width="3.704" height="3.9" style="--i:3"/><rect x="14.815" y="92.6" width="3.704" height="7.4" style="--i:4"/><rect x="18.519" y="87.4" width="3.704" height="12.6" style="--i:5"/><rect x="22.222" y="80.4" width="3.704" height="19.6" style="--i:6"/><rect x="25.926" y="69.1" width="3.704" height="30.9" style="--i:7"/><rect x="29.63" y="58.2" width="3.704" height="41.8" style="--i:8"/><rect x="33.333" y="42.1" width="3.704" height="57.9" style="--i:9"/><rect x="37.037" y="30.3" width="3.704" height="69.7" style="--i:10"/><rect x="40.741" y="18.2" width="3.704" height="81.8" style="--i:11"/><rect x="44.444" y="6.9" width="3.704" height="93.1" style="--i:12"/><rect x="48.148" y="0.0" width="3.704" height="100.0" style="--i:13"/><rect x="51.852" y="9.7" width="3.704" height="90.3" style="--i:14"/><rect x="55.556" y="17.1" width="3.704" height="82.9" style="--i:15"/><rect x="59.259" y="26.3" width="3.704" height="73.7" style="--i:16"/><rect x="62.963" y="39.1" width="3.704" height="60.9" style="--i:17"/><rect x="66.667" y="55.8" width="3.704" height="44.2" style="--i:18"/><rect x="70.37" y="69.4" width="3.704" height="30.6" style="--i:19"/><rect x="74.074" y="78.6" width="3.704" height="21.4" style="--i:20"/><rect x="77.778" y="87.9" width="3.704" height="12.1" style="--i:21"/><rect x="81.481" y="92.3" width="3.704" height="7.7" style="--i:22"/><rect x="85.185" y="96.0" width="3.704" height="4.0" style="--i:23"/><rect x="88.889" y="98.0" width="3.704" height="2.0" style="--i:24"/><rect x="92.593" y="99.0" width="3.704" height="1.0" style="--i:25"/><rect x="96.296" y="99.2" width="3.704" height="0.8" style="--i:26"/></g><path class="seps" d="M3.704 0V100M7.407 0V100M11.111 0V100M14.815 0V100M18.519 0V100M22.222 0V100M25.926 0V100M29.63 0V100M33.333 0V100M37.037 0V100M40.741 0V100M44.444 0V100M48.148 0V100M51.852 0V100M55.556 0V100M59.259 0V100M62.963 0V100M66.667 0V100M70.37 0V100M74.074 0V100M77.778 0V100M81.481 0V100M85.185 0V100M88.889 0V100M92.593 0V100M96.296 0V100"/></svg></figure>
-    <figure class="m-hist h-expo"><figcaption>Eksponentinis <span class="fx">Exp(λ)</span></figcaption><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="bars"><rect x="0.0" y="0.0" width="7.143" height="100.0" style="--i:0"/><rect x="7.143" y="26.0" width="7.143" height="74.0" style="--i:1"/><rect x="14.286" y="43.9" width="7.143" height="56.1" style="--i:2"/><rect x="21.429" y="55.6" width="7.143" height="44.4" style="--i:3"/><rect x="28.571" y="68.2" width="7.143" height="31.8" style="--i:4"/><rect x="35.714" y="76.9" width="7.143" height="23.1" style="--i:5"/><rect x="42.857" y="82.2" width="7.143" height="17.8" style="--i:6"/><rect x="50.0" y="87.0" width="7.143" height="13.0" style="--i:7"/><rect x="57.143" y="90.6" width="7.143" height="9.4" style="--i:8"/><rect x="64.286" y="92.5" width="7.143" height="7.5" style="--i:9"/><rect x="71.429" y="94.5" width="7.143" height="5.5" style="--i:10"/><rect x="78.571" y="96.2" width="7.143" height="3.8" style="--i:11"/><rect x="85.714" y="97.1" width="7.143" height="2.9" style="--i:12"/><rect x="92.857" y="97.8" width="7.143" height="2.2" style="--i:13"/></g><path class="seps" d="M7.143 0V100M14.286 0V100M21.429 0V100M28.571 0V100M35.714 0V100M42.857 0V100M50.0 0V100M57.143 0V100M64.286 0V100M71.429 0V100M78.571 0V100M85.714 0V100M92.857 0V100"/></svg></figure>
-    <figure class="m-hist h-uniform"><figcaption>Tolygusis</figcaption><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="bars"><rect x="0.0" y="11.6" width="16.667" height="88.4" style="--i:0"/><rect x="16.667" y="20.5" width="16.667" height="79.5" style="--i:1"/><rect x="33.333" y="14.9" width="16.667" height="85.1" style="--i:2"/><rect x="50.0" y="14.1" width="16.667" height="85.9" style="--i:3"/><rect x="66.667" y="17.8" width="16.667" height="82.2" style="--i:4"/><rect x="83.333" y="15.3" width="16.667" height="84.7" style="--i:5"/></g><path class="seps" d="M16.667 0V100M33.333 0V100M50.0 0V100M66.667 0V100M83.333 0V100"/></svg></figure>
-    <figure class="m-hist h-bimodal"><figcaption>Bimodalinis</figcaption><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="bars"><rect x="0.0" y="98.2" width="7.143" height="1.8" style="--i:0"/><rect x="7.143" y="85.1" width="7.143" height="14.9" style="--i:1"/><rect x="14.286" y="46.2" width="7.143" height="53.8" style="--i:2"/><rect x="21.429" y="0.0" width="7.143" height="100.0" style="--i:3"/><rect x="28.571" y="26.8" width="7.143" height="73.2" style="--i:4"/><rect x="35.714" y="70.3" width="7.143" height="29.7" style="--i:5"/><rect x="42.857" y="83.9" width="7.143" height="16.1" style="--i:6"/><rect x="50.0" y="67.8" width="7.143" height="32.2" style="--i:7"/><rect x="57.143" y="39.4" width="7.143" height="60.6" style="--i:8"/><rect x="64.286" y="34.3" width="7.143" height="65.7" style="--i:9"/><rect x="71.429" y="50.8" width="7.143" height="49.2" style="--i:10"/><rect x="78.571" y="78.5" width="7.143" height="21.5" style="--i:11"/><rect x="85.714" y="94.3" width="7.143" height="5.7" style="--i:12"/><rect x="92.857" y="99.0" width="7.143" height="1.0" style="--i:13"/></g><path class="seps" d="M7.143 0V100M14.286 0V100M21.429 0V100M28.571 0V100M35.714 0V100M42.857 0V100M50.0 0V100M57.143 0V100M64.286 0V100M71.429 0V100M78.571 0V100M85.714 0V100M92.857 0V100"/></svg></figure>
-    <figure class="m-yours"><figcaption><span>Kokie jūsų duomenys?</span><span class="fx">n = ?</span></figcaption><div class="yours-bars"><i style="--h:22;--i:0"></i><i style="--h:48;--i:1"></i><i style="--h:81;--i:2"></i><i style="--h:64;--i:3"></i><i style="--h:37;--i:4"></i><i style="--h:52;--i:5"></i><i style="--h:90;--i:6"></i><i style="--h:70;--i:7"></i><i style="--h:41;--i:8"></i><i style="--h:26;--i:9"></i><i style="--h:15;--i:10"></i><i style="--h:8;--i:11"></i></div></figure>
+    <p class="hero-by"><span>Daugiau nei 200 projektų verslui ir tyrėjams, keturios recenzuotos publikacijos, šiandien vadovauju 18 žmonių duomenų komandai.</span></p>
   </div>
 </section>
 
@@ -78,6 +72,7 @@ listing:
 
     <div class="tiers">
       <article class="tier tier-yellow">
+        <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><circle class="mx" cx="80" cy="66" r="40" fill="#FFC62E"/><circle class="mx" cx="122" cy="60" r="40" fill="#2747D9"/><circle class="mx" cx="104" cy="20" r="12" fill="#F2553D"/></svg>
         <h3>Konsultacija</h3>
         <p class="tier-when">Žinote, ką norite daryti, bet reikia antros nuomonės.</p>
         <ul class="dash-list">
@@ -90,6 +85,7 @@ listing:
       </article>
 
       <article class="tier tier-red">
+        <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><circle class="mx" cx="78" cy="66" r="34" fill="#FFC62E"/><circle class="mx" cx="112" cy="62" r="30" fill="#F2553D"/><rect class="mx" x="84" y="22" width="44" height="44" rx="4" fill="#2747D9"/><path class="mx" d="M60 100 L84 60 L108 100 Z" fill="#2BB59A"/></svg>
         <h3>Projektas</h3>
         <p class="tier-when">Reikia konkretaus rezultato per sutartą laiką ir už sutartą kainą.</p>
         <ul class="dash-list">
@@ -102,6 +98,7 @@ listing:
       </article>
 
       <article class="tier tier-blue">
+        <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><rect class="mx" x="56" y="44" width="56" height="56" rx="6" fill="#FFC62E"/><rect class="mx" x="72" y="30" width="56" height="56" rx="6" fill="#F2553D"/><rect class="mx" x="88" y="16" width="56" height="56" rx="6" fill="#2747D9"/><circle class="mx" cx="140" cy="88" r="16" fill="#2BB59A"/></svg>
         <h3>Partnerystė</h3>
         <p class="tier-when">Duomenys turi dirbti kiekvieną mėnesį, ne tik vieną kartą.</p>
         <ul class="dash-list">
@@ -160,11 +157,13 @@ listing:
 
     <div class="tool-pair">
       <div class="tool">
+        <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><rect class="mx" x="58" y="50" width="28" height="56" rx="14" fill="#FFC62E"/><rect class="mx" x="78" y="22" width="28" height="84" rx="14" fill="#F2553D"/><rect class="mx" x="98" y="40" width="28" height="66" rx="14" fill="#2747D9"/><rect class="mx" x="118" y="64" width="28" height="42" rx="14" fill="#2BB59A"/></svg>
         <h3>Analizė</h3>
         <p>Įkelkite CSV ar Excel failą ir gaukite rezultatus, grafikus ir aprašymą Word formatu: nuo t testo ir ANOVA iki logistinės regresijos. Duomenys lieka jūsų naršyklėje.</p>
         <a href="analize/" class="btn-yellow">Išbandyti analizę →</a>
       </div>
       <div class="tool" id="imtis">
+        <svg class="glyph" viewBox="0 0 200 120" aria-hidden="true"><circle class="mx" cx="132" cy="58" r="46" fill="#2747D9"/><circle class="mx" cx="96" cy="74" r="32" fill="#FFC62E"/><circle class="mx" cx="70" cy="88" r="20" fill="#2BB59A"/></svg>
         <h3>Imties dydis</h3>
         <p>Kiek žmonių apklausti, kiek tiriamųjų reikia kiekvienai grupei ar kiek dienų laukti A/B testo. Su tekstu metodikos skyriui ir R kodu.</p>
         <a href="imtis/" class="btn-yellow">Apskaičiuoti imtį →</a>

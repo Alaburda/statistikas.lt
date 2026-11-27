@@ -11,7 +11,9 @@ import { VariableEditor } from "./components/VariableEditor";
 import { PrepPanel } from "./components/PrepPanel";
 import { MethodsPanel } from "./components/MethodsPanel";
 import { applyPrep, type PrepStep } from "./data/prep";
-import { ContactLink, CtaPanel, ExportToast, IntroPanel, OutLink, SiteFooter } from "./components/Funnel";
+import { ContactLink, CtaPanel, ExportToast, OutLink, SiteFooter } from "./components/Funnel";
+import { StartScreen, UPLOAD_ACCEPT } from "./components/StartScreen";
+import { Tour } from "./components/Tour";
 import { readShareFromUrl, buildShareUrl, applyShareToVariables } from "./share";
 import type { ShareState } from "./share";
 import { SITE_URL } from "./site";
@@ -67,6 +69,9 @@ export function App() {
   const [exportToast, setExportToast] = useState(false);
   // Work found in the browser autosave, offered for restore on arrival.
   const [autosaved, setAutosaved] = useState<Project | null>(null);
+  // False on the start screen (upload or sample); deep links go straight to work.
+  const [started, setStarted] = useState(false);
+  const [touring, setTouring] = useState(false);
 
   // Track which chunk is in the top portion of the viewport for the ToC highlight.
   const chunkIds = chunks.map((c) => c.id).join(",");
@@ -140,6 +145,7 @@ export function App() {
     setDemoId(null);
     setAutosaved(null);
     setChunks(p.chunks.map((c) => runChunk({ id: newId(), ...c }, derived)));
+    setStarted(true);
   };
 
   const saveProject = () => {
@@ -169,6 +175,7 @@ export function App() {
     setRawDataset(demo.dataset);
     setPrepSteps([]);
     setChunks(ordered.map((c) => runChunk(c, demo.dataset)));
+    setStarted(true);
     track("analize_deep_link", { dataset: demo.id, test_id: test?.id ?? "" });
   }
 
@@ -217,6 +224,8 @@ export function App() {
       setPrepSteps(steps);
       setDemoId(null);
       setChunks(nextChunks.map((c) => runChunk(c, applyPrep(ds, steps).dataset)));
+      setStarted(true);
+      setTouring(false);
       // Only coarse counts — never file names, column names or values.
       if (fileType === "sav") track("analize_sav_import", { rows: ds.rows.length, cols: ds.variables.length });
       track("analize_upload", {
@@ -236,7 +245,38 @@ export function App() {
     setRawDataset(demo.dataset);
     setPrepSteps([]);
     setChunks(seedChunks(demo).map((c) => runChunk(c, demo.dataset)));
+    setStarted(true);
   };
+
+  const openSample = () => {
+    loadDemo(DEMOS[0].id);
+    setTouring(true);
+    track("analize_tour", { step: "start" });
+    window.scrollTo(0, 0);
+  };
+
+  const startTour = () => {
+    setTouring(true);
+    track("analize_tour", { step: "replay" });
+  };
+
+  const endTour = (finished: boolean) => {
+    setTouring(false);
+    track("analize_tour", { step: finished ? "finish" : "skip" });
+  };
+
+  const fileInput = (
+    <input
+      type="file"
+      accept={UPLOAD_ACCEPT}
+      hidden
+      onChange={(e) => {
+        const f = e.target.files?.[0];
+        if (f) onUpload(f);
+        e.target.value = "";
+      }}
+    />
+  );
 
   const copyLink = () => {
     const state: ShareState = {
@@ -300,9 +340,40 @@ export function App() {
     setAnyDragging(false);
   };
 
+  const banners = (
+    <>
+      {autosaved && (
+        <div className="restore-banner">
+          <span className="restore-icon" aria-hidden="true">↺</span>
+          <div>
+            <strong>Rasta neužbaigta analizė</strong> – „{autosaved.dataset.name}“,{" "}
+            {new Date(autosaved.savedAt).toLocaleString("lt-LT")} (saugoma tik šioje naršyklėje).
+            <button className="restore-dismiss" onClick={() => { openProject(autosaved); track("analize_project_load", { from: "autosave" }); }}>
+              Tęsti
+            </button>
+            <button className="restore-dismiss" onClick={() => { clearAutosave(); setAutosaved(null); }}>
+              Ištrinti
+            </button>
+          </div>
+        </div>
+      )}
+      {pendingRestore && (
+        <div className="restore-banner">
+          <span className="restore-icon" aria-hidden="true">↗</span>
+          <div>
+            <strong>Nuoroda atidaryta</strong> – įkelkite savo duomenų failą, kad atkurtumėte analizę.
+            <button className="restore-dismiss" onClick={() => { setPendingRestore(null); window.location.hash = ""; }}>
+              Atsisakyti
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+
   return (
     <>
-      <ChunkToc chunks={chunks} activeId={activeChunkId} />
+      {started && <ChunkToc chunks={chunks} activeId={activeChunkId} />}
       <div className="app">
         <header className="topbar">
           <div className="brand">
@@ -311,136 +382,117 @@ export function App() {
                 className="logo"
                 src={`${import.meta.env.BASE_URL}mark.svg`}
                 alt=""
-                width={36}
-                height={36}
+                width={30}
+                height={30}
               />
               <span className="wordmark">Statistikas.lt</span>
             </OutLink>
             <h1 className="product">Analizė</h1>
-            <span className="tagline">Nemokama statistinė analizė naršyklėje</span>
           </div>
           <div className="top-actions">
-            <label className="ghost-btn" title="CSV, Excel (.xlsx), SPSS (.sav) arba išsaugotas projektas (.statistikas)">
-              Įkelti CSV / Excel / SPSS
-              <input
-                type="file"
-                accept={`.csv,text/csv,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.sav,${PROJECT_EXT}`}
-                hidden
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) onUpload(f);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-            <label className="select-picker" title="Demonstraciniai duomenys">
-              <span>Pavyzdys</span>
-              <select
-                value={demoId ?? ""}
-                onChange={(e) => loadDemo(e.target.value)}
-                aria-label="Demonstraciniai duomenys"
-              >
-                {demoId === null && (
-                  <option value="" disabled>
-                    Jūsų duomenys
-                  </option>
-                )}
-                {DEMOS.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              className="ghost-btn"
-              onClick={saveProject}
-              title="Atsisiųsti duomenis, paruošimo žingsnius ir analizės blokus vienu failu – vėliau jį galite vėl įkelti"
-            >
-              Išsaugoti projektą
-            </button>
-            <button className="ghost-btn" onClick={copyLink}>
-              {copied ? "✓ Nukopijuota" : "Kopijuoti nuorodą"}
-            </button>
-            <button className="primary-btn" onClick={onExport} disabled={busy || completed === 0}>
-              {busy ? "Ruošiama…" : `Atsisiųsti Word (${completed})`}
-            </button>
+            {started && (
+              <>
+                <button className="link-btn tour-replay" onClick={startTour}>
+                  Kaip naudotis?
+                </button>
+                <button
+                  className="ghost-btn"
+                  onClick={saveProject}
+                  title="Atsisiųsti duomenis, paruošimo žingsnius ir analizės blokus vienu failu – vėliau jį galite vėl įkelti"
+                >
+                  Išsaugoti
+                </button>
+                <button className="ghost-btn" onClick={copyLink} title="Kopijuoti nuorodą į šią analizę (be duomenų)">
+                  {copied ? "✓ Nukopijuota" : "Nuoroda"}
+                </button>
+                <button className="primary-btn" onClick={onExport} disabled={busy || completed === 0}>
+                  {busy ? "Ruošiama…" : `Atsisiųsti Word (${completed})`}
+                </button>
+              </>
+            )}
             <ContactLink source="topbar" className="ask-btn">
               Klausti statistiko
             </ContactLink>
           </div>
         </header>
 
-        <IntroPanel />
-
-        <div className="dataset-bar">
-          <div>
-            <strong>{dataset.name}</strong>
-            <p className="dataset-desc">{dataset.description}</p>
-          </div>
-          <VariableEditor dataset={rawDataset} onChange={setRawDataset} />
-          <DataPreview dataset={dataset} />
-        </div>
-
-        <PrepPanel key={demoId ?? rawDataset.name} raw={rawDataset} steps={prepSteps} onChange={setPrepSteps} />
-
-        <main className={`chunks${anyDragging ? " is-dragging" : ""}`}>
-          {autosaved && (
-            <div className="restore-banner">
-              <span className="restore-icon" aria-hidden="true">↺</span>
-              <div>
-                <strong>Rasta neužbaigta analizė</strong> – „{autosaved.dataset.name}“,{" "}
-                {new Date(autosaved.savedAt).toLocaleString("lt-LT")} (saugoma tik šioje naršyklėje).
-                <button className="restore-dismiss" onClick={() => { openProject(autosaved); track("analize_project_load", { from: "autosave" }); }}>
-                  Tęsti
-                </button>
-                <button className="restore-dismiss" onClick={() => { clearAutosave(); setAutosaved(null); }}>
-                  Ištrinti
-                </button>
+        {!started ? (
+          <StartScreen onFile={onUpload} onSample={openSample} onDemo={loadDemo} notice={banners} />
+        ) : (
+          <>
+            <div className="dataset-bar">
+              <div className="dataset-head">
+                <div className="dataset-title">
+                  <strong>{dataset.name}</strong>
+                  <p className="dataset-desc">{dataset.description}</p>
+                </div>
+                <div className="dataset-source">
+                  <label className="ghost-btn" title="CSV, Excel (.xlsx), SPSS (.sav) arba išsaugotas projektas (.statistikas)">
+                    Įkelti failą
+                    {fileInput}
+                  </label>
+                  <label className="select-picker" title="Demonstraciniai duomenys">
+                    <span>Pavyzdys</span>
+                    <select
+                      value={demoId ?? ""}
+                      onChange={(e) => loadDemo(e.target.value)}
+                      aria-label="Demonstraciniai duomenys"
+                    >
+                      {demoId === null && (
+                        <option value="" disabled>
+                          Jūsų duomenys
+                        </option>
+                      )}
+                      {DEMOS.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
               </div>
+              <VariableEditor dataset={rawDataset} onChange={setRawDataset} />
+              <DataPreview dataset={dataset} />
             </div>
-          )}
-          {pendingRestore && (
-            <div className="restore-banner">
-              <span className="restore-icon" aria-hidden="true">↗</span>
-              <div>
-                <strong>Nuoroda atidaryta</strong> – įkelkite savo duomenų failą, kad atkurtumėte analizę.
-                <button className="restore-dismiss" onClick={() => { setPendingRestore(null); window.location.hash = ""; }}>
-                  Atsisakyti
-                </button>
-              </div>
-            </div>
-          )}
-          {chunks.map((chunk, i) => (
-            <ChunkCard
-              key={chunk.id}
-              chunk={chunk}
-              index={i}
-              dataset={dataset}
-              onChange={changeChunk}
-              onAddPrep={(step) => {
-                track("analize_prep_step", { step_type: step.kind, from: "prielaidos" });
-                setPrepSteps((ps) => [...ps, step]);
-              }}
-              onRemove={remove}
-              dragOverPos={dragOver?.idx === i ? dragOver.pos : null}
-              onDragStart={() => { dragSrcIdx.current = i; setAnyDragging(true); }}
-              onDragOver={(pos) => setDragOver({ idx: i, pos })}
-              onDrop={() => handleDrop(i)}
-              onDragEnd={() => { dragSrcIdx.current = null; setDragOver(null); setAnyDragging(false); }}
-            />
-          ))}
-          <button className="add-chunk" onClick={addChunk}>
-            + Pridėti analizės bloką
-          </button>
-        </main>
 
-        <MethodsPanel chunks={chunks} prepSentences={prep.sentences.filter(Boolean)} />
+            <PrepPanel key={demoId ?? rawDataset.name} raw={rawDataset} steps={prepSteps} onChange={setPrepSteps} />
 
-        <CtaPanel />
+            <main className={`chunks${anyDragging ? " is-dragging" : ""}`}>
+              {banners}
+              {chunks.map((chunk, i) => (
+                <ChunkCard
+                  key={chunk.id}
+                  chunk={chunk}
+                  index={i}
+                  dataset={dataset}
+                  onChange={changeChunk}
+                  onAddPrep={(step) => {
+                    track("analize_prep_step", { step_type: step.kind, from: "prielaidos" });
+                    setPrepSteps((ps) => [...ps, step]);
+                  }}
+                  onRemove={remove}
+                  dragOverPos={dragOver?.idx === i ? dragOver.pos : null}
+                  onDragStart={() => { dragSrcIdx.current = i; setAnyDragging(true); }}
+                  onDragOver={(pos) => setDragOver({ idx: i, pos })}
+                  onDrop={() => handleDrop(i)}
+                  onDragEnd={() => { dragSrcIdx.current = null; setDragOver(null); setAnyDragging(false); }}
+                />
+              ))}
+              <button className="add-chunk" onClick={addChunk}>
+                + Pridėti analizės bloką
+              </button>
+            </main>
+
+            <MethodsPanel chunks={chunks} prepSentences={prep.sentences.filter(Boolean)} />
+
+            <CtaPanel />
+          </>
+        )}
 
         <SiteFooter />
       </div>
+      {touring && started && <Tour key={demoId ?? rawDataset.name} onClose={endTour} />}
       {exportToast && <ExportToast onClose={() => setExportToast(false)} />}
     </>
   );

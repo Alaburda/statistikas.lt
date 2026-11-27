@@ -136,9 +136,9 @@ export function BeTab({ active }: { active: boolean }) {
     const other = theta0 === 1 ? 0.95 : 1;
     const worse = theta0 <= 1 ? Math.max(theta0 - 0.05, (theta1 + theta0) / 2) : Math.min(theta0 + 0.05, (theta2 + theta0) / 2);
     const lines = [
-      { t: theta0, label: `GMR ${fmtShort(theta0 * 100)}${PCT}`, color: "#1F45A0" },
-      { t: worse, label: `GMR ${fmtShort(worse * 100)}${PCT}`, color: "#C23B2A", dash: "7 5" },
-      { t: other, label: `GMR ${fmtShort(other * 100)}${PCT}`, color: "#6B675F", dash: "2 4" },
+      { t: theta0, label: `GMR ${fmtShort(theta0 * 100)}${PCT}`, color: "#2747D9" },
+      { t: worse, label: `GMR ${fmtShort(worse * 100)}${PCT}`, color: "#F2553D", dash: "7 5" },
+      { t: other, label: `GMR ${fmtShort(other * 100)}${PCT}`, color: "#66778A", dash: "2 4" },
     ];
     return {
       xs: all,

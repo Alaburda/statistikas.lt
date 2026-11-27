@@ -3,7 +3,7 @@
 // ============================================
 
 document.addEventListener('DOMContentLoaded', function() {
-  initHeroFigure();
+  initClouds();
   initTopicFromUrl();
   initFormHandling();
   initFooterYear();
@@ -40,80 +40,131 @@ function initFooterYear() {
 }
 
 // ============================================
-// Hero figure: "jūsų" histogram reshuffles; hovering it replays the others
+// Shape clouds: small shapes in four inks plus decomposed chart parts
+// (empty axes, plain table grids, line series, legends) floating around
+// the copy of heroes and the closing call to action. They only bob in place:
+// no pointer push, no scroll link. Still for reduced motion.
 // ============================================
-function initHeroFigure() {
-  const figure = document.querySelector('.hero-figure');
-  const cell = figure && figure.querySelector('.m-yours');
-  if (!cell) return;
+const CLOUDS = [
+  { sel: '.s-hero', density: 1 },
+  { sel: '.page-hero', density: 0.55 },
+  { sel: '.cta-band', density: 0.6 },
+];
 
-  const bars = Array.from(cell.querySelectorAll('.yours-bars i'));
-  const k = bars.length;
-  const gauss = (x, mu, sd) => Math.exp(-0.5 * ((x - mu) / sd) ** 2);
-  const rand = (a, b) => a + Math.random() * (b - a);
+function initClouds() {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  CLOUDS.forEach(({ sel, density }) => {
+    document.querySelectorAll(sel).forEach((el, n) => makeCloud(el, density, 7 + n * 13 + sel.length, still));
+  });
+}
 
-  // Plausible shapes for "your" data, evaluated at bin centres x in (0, 1)
-  const shapes = [
-    () => { const mu = rand(0.35, 0.65), sd = rand(0.12, 0.2); return x => gauss(x, mu, sd); },
-    () => { const r = rand(3, 6); return x => Math.exp(-r * x); },
-    () => { const r = rand(3, 6); return x => Math.exp(-r * (1 - x)); },
-    () => { const a = rand(0.15, 0.35), b = rand(0.6, 0.85), w = rand(0.5, 1); return x => gauss(x, a, 0.09) + w * gauss(x, b, 0.1); },
-    () => { const s = rand(0.25, 0.45); return x => x ** 1.5 * Math.exp(-x / s * 2); },
-    () => () => 1,
-  ];
+function makeCloud(host, density, seed, still) {
+  const COLORS = ['#2747D9', '#F2553D', '#FFC62E', '#2BB59A'];
+  const INK = '#0E2235';
+  const cv = document.createElement('canvas');
+  cv.className = 'shape-cloud';
+  cv.setAttribute('aria-hidden', 'true');
+  host.classList.add('has-cloud');
+  host.prepend(cv);
+  const ctx = cv.getContext('2d');
+  const rng = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 
-  let last = -1;
-  function shuffle() {
-    let pick;
-    do { pick = Math.floor(Math.random() * shapes.length); } while (pick === last);
-    last = pick;
-    const f = shapes[pick]();
-    const raw = bars.map((_, i) => f((i + 0.5) / k) * rand(0.85, 1.15));
-    const max = Math.max(...raw);
-    bars.forEach((bar, i) => {
-      bar.style.setProperty('--h', Math.max(5, Math.round(raw[i] / max * 92)));
-    });
+  function shape(k, s) {
+    const h = s / 2;
+    ctx.beginPath();
+    if (k === 0) ctx.arc(0, 0, h, 0, Math.PI * 2);
+    else if (k === 1) ctx.rect(-h, -h, s, s);
+    else if (k === 2) { ctx.moveTo(0, -h); ctx.lineTo(h, h * 0.8); ctx.lineTo(-h, h * 0.8); ctx.closePath(); }
+    else if (k === 3) { ctx.arc(0, h * 0.4, h, Math.PI, 0); ctx.closePath(); }
+    else if (k === 4) { ctx.moveTo(-h, h); ctx.arc(-h, h, s, -Math.PI / 2, 0); ctx.closePath(); }
+    else { const r = s * 0.2; ctx.moveTo(-h + r, -r); ctx.arc(-h + r, 0, r, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(h - r, r); ctx.arc(h - r, 0, r, Math.PI / 2, -Math.PI / 2, true); ctx.closePath(); }
+    ctx.fill();
   }
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Chart parts as navy line art: 6 axes, 7 table grid, 9 line series, 10 legend
+  function part(k, s, col) {
+    const h = s / 2;
+    ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.fillStyle = col;
+    ctx.beginPath();
+    if (k === 6) {
+      ctx.moveTo(-h, -h); ctx.lineTo(-h, h); ctx.lineTo(h, h);
+      for (let i = 1; i <= 3; i++) { const t = -h + i * s / 4; ctx.moveTo(t, h); ctx.lineTo(t, h + 5); ctx.moveTo(-h, t); ctx.lineTo(-h - 5, t); }
+      ctx.stroke();
+    } else if (k === 7) {
+      const w = s, ht = s * 0.72, x0 = -w / 2, y0 = -ht / 2, row = ht / 4;
+      ctx.rect(x0, y0, w, ht);
+      for (let i = 1; i < 4; i++) { ctx.moveTo(x0, y0 + i * row); ctx.lineTo(x0 + w, y0 + i * row); }
+      ctx.moveTo(x0 + w * 0.38, y0); ctx.lineTo(x0 + w * 0.38, y0 + ht);
+      ctx.stroke();
+    } else if (k === 9) {
+      const pts = [[-h, h * 0.5], [-h * 0.35, -h * 0.1], [h * 0.25, h * 0.25], [h, -h * 0.6]];
+      ctx.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((q) => ctx.lineTo(q[0], q[1])); ctx.stroke();
+      pts.forEach((q) => { ctx.beginPath(); ctx.arc(q[0], q[1], 4, 0, Math.PI * 2); ctx.fill(); });
+    } else {
+      for (let i = 0; i < 2; i++) {
+        const y = -s * 0.18 + i * s * 0.36;
+        ctx.fillStyle = i ? COLORS[(COLORS.indexOf(col) + 2) % 4] : col;
+        ctx.fillRect(-h, y - 6, 12, 12); ctx.moveTo(-h + 20, y); ctx.lineTo(h, y);
+      }
+      ctx.stroke();
+    }
+  }
 
-  // Reshuffle on a loop, only while the hero is on screen and the tab is visible
-  let timer = null;
-  let onScreen = true;
-  let ready = false;
-  const stop = () => { clearInterval(timer); timer = null; };
-  const start = () => {
-    if (reduceMotion || !ready || timer || !onScreen || document.hidden) return;
-    timer = setInterval(shuffle, 2600);
-  };
+  let P = [], W = 0, H = 0, raf = 0, visible = true;
 
+  function layout() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), r = host.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Keep clear of everything readable or clickable
+    const pad = 16;
+    const boxes = Array.from(host.querySelectorAll('h1, h2, p, nav, .eyebrow, .hero-actions, .cta-actions, a, img'))
+      .map((e) => e.getBoundingClientRect())
+      .filter((b) => b.width && b.height)
+      .map((b) => ({ l: b.left - r.left - pad, r: b.right - r.left + pad, t: b.top - r.top - pad, b: b.bottom - r.top + pad }));
+    const R = rng(seed), big = W < 700 ? 0.7 : 1;
+    const N = Math.round(Math.max(24, Math.min(128, (W * H) / 7800)) * density);
+    P = [];
+    for (let i = 0; i < N; i++) {
+      const isPart = R() < 0.2, s = (isPart ? 38 + R() * 26 : 14 + R() * 30) * big;
+      let x, y, tries = 0, hit;
+      do {
+        x = W * (0.02 + 0.96 * R()); y = H * (0.03 + 0.94 * R()); tries++;
+        hit = boxes.some((b) => x > b.l - s / 2 && x < b.r + s / 2 && y > b.t - s / 2 && y < b.b + s / 2);
+      } while (hit && tries < 60);
+      const k = isPart ? [6, 7, 9, 10][Math.floor(R() * 4)] : Math.floor(R() * 6);
+      const rot = isPart ? (R() - 0.5) * 0.7 : R() * 6.28, ph = R() * 6.28, sp = 0.75 + R() * 0.5;
+      if (!hit) P.push({ k, c: i % 4, x, y, s, r: rot, ph, sp });
+    }
+  }
+
+  function draw(t) {
+    const time = t / 1000, wob = still ? 0 : 6;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'multiply';
+    for (const p of P) {
+      const x = p.x + Math.sin(time * 0.7 * p.sp + p.ph) * wob;
+      const y = p.y + Math.cos(time * 0.6 * p.sp + p.ph) * wob;
+      const r = p.r + (still ? 0 : Math.sin(time * 0.25 * p.sp + p.ph) * 0.18);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(r);
+      if (p.k >= 6) part(p.k, p.s, COLORS[p.c]); else { ctx.fillStyle = COLORS[p.c]; shape(p.k, p.s); }
+      ctx.restore();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function frame(t) { draw(t); if (!still && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+  function start() { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+
+  layout(); start();
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); start(); }, 150); });
+  if (document.fonts) document.fonts.ready.then(() => { layout(); start(); });
+  document.addEventListener('visibilitychange', start);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      onScreen ? start() : stop();
-    }).observe(cell);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else cancelAnimationFrame(raf); }).observe(host);
   }
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  // Let the entrance animation finish before the first reshuffle
-  setTimeout(() => { ready = true; start(); }, 2000);
-
-  // Replay the four histograms (throttled so it can't stutter)
-  let replayFlip = false;
-  let lastReplay = 0;
-  function replay() {
-    const now = Date.now();
-    if (reduceMotion || now - lastReplay < 1600) return;
-    lastReplay = now;
-    replayFlip = !replayFlip;
-    figure.classList.toggle('replay-a', replayFlip);
-    figure.classList.toggle('replay-b', !replayFlip);
-    shuffle();
-    stop();
-    start();
-  }
-
-  cell.addEventListener('pointerenter', replay);
-  cell.addEventListener('click', replay);
 }
 
 // ============================================
