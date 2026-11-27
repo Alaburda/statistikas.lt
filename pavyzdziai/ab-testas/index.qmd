@@ -1,0 +1,126 @@
+---
+title: "Naujas krepšelio puslapis: ar jis tikrai padidino pardavimus?"
+pagetitle: "Pavyzdinė A/B testo ataskaita: naujas krepšelio puslapis"
+description: "Pavyzdinė A/B testo ataskaita elektroninei parduotuvei: ar naujas krepšelio puslapis padidino pirkimus ir pajamas, ar spalio šuolis – tik akcijos nuopelnas. Atsisiųskite PDF ir pažiūrėkite patys."
+date: 2026-11-27
+image: ab-testas-savaites.png
+categories: [Projektas]
+title-block-style: none
+# Pavadinimas reikalingas sąrašo kortelei; puslapyje jį rodo .page-hero
+body-classes: sample-page
+toc: false
+page-layout: custom
+section-divs: false
+resources:
+  - ab-testas-ataskaita.pdf
+  - ab-testas-ataskaita.docx
+---
+
+<!-- Ataskaitos šaltinis: _ataskaita/ab-testas.qmd. Duomenys sugeneruoti: _ataskaita/data/generate.R. Atnaujinti: cd _ataskaita && Rscript render.R -->
+
+```{=html}
+<section class="page-hero sample-hero">
+  <div class="wrap sample-hero-grid">
+    <div>
+      <span class="eyebrow">Pavyzdinė ataskaita · verslui</span>
+      <h1>Naujas krepšelio puslapis: ar jis tikrai padidino pardavimus?</h1>
+      <p class="lede">Elektroninė parduotuvė pakeitė krepšelio puslapį, o spalį pardavimai šoktelėjo. Ar tai naujo puslapio nuopelnas, ar tik rudens akcijos? A/B testas su 184 tūkst. sesijų atsako į klausimą ir parodo, kiek tai verta eurais.</p>
+      <div class="sample-actions">
+        <a href="ab-testas-ataskaita.pdf" class="btn-blue btn-big" download>Atsisiųsti PDF ataskaitą ↓</a>
+        <a href="ab-testas-ataskaita.docx" class="text-link" download>arba Word versiją (.docx)</a>
+      </div>
+      <p class="sample-meta mono">8 psl. · 3 lentelės · 2 grafikai · PDF, 0,4 MB</p>
+    </div>
+    <a class="sample-cover" href="ab-testas-ataskaita.pdf" aria-label="Atidaryti PDF ataskaitą">
+      <img src="ab-testas-segmentai.png" alt="Ataskaitos grafikas: naujo puslapio poveikis konversijai pagal įrenginį, lankytojo tipą ir srauto šaltinį" width="1400" height="1000">
+      <span class="sample-cover-tag mono">2 pav. iš ataskaitos</span>
+    </a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Užduotis</span>
+        <h2>Klausimas, kaip jį užduotų klientas</h2>
+      </div>
+      <p>Pusei lankytojų rodėme naują krepšelį, pusei – seną. Ar naujasis tikrai geresnis, ar skirtumą lėmė sezonas ir akcija? Ir ar verta jį įdiegti visiems?</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="chip chip-yellow">01</span>
+        <h3>Patikra</h3>
+        <p>Ar srautas tikrai padalytas 50:50, o grupės palyginamos. Netolygus padalijimas dažniausiai reiškia techninę klaidą ir sugadina visą testą.</p>
+      </div>
+      <div class="step">
+        <span class="chip chip-red">02</span>
+        <h3>Analizė</h3>
+        <p>Konversija, vidutinis krepšelis ir pajamos vienai sesijai su pasikliautinaisiais intervalais, poveikis kiekvieną savaitę ir pogrupiuose.</p>
+      </div>
+      <div class="step">
+        <span class="chip chip-blue">03</span>
+        <h3>Sezono atskyrimas</h3>
+        <p>Akcijos savaitę konversija abiejose grupėse pakilo trečdaliu. Palyginimas „prieš ir po“ šį šuolį būtų priskyręs naujam puslapiui.</p>
+      </div>
+      <div class="step">
+        <span class="chip chip-ink">04</span>
+        <h3>Sprendimas</h3>
+        <p>Aiški rekomendacija, tikėtina nauda eurais per metus su neapibrėžtumu ir kitas testas, kurį verta atlikti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Rezultatas</span>
+        <h2>Ką rasite ataskaitoje</h2>
+      </div>
+      <p>Pirmame puslapyje – atsakymas ir rekomendacija be statistinio žargono. Toliau – skaičiai, kuriais galima pasitikėti, ir tai, ko jie nepasako.</p>
+    </div>
+
+    <figure class="sample-figure">
+      <img src="ab-testas-savaites.png" alt="Konversija kiekvieną testo savaitę pagal grupę: akcijos savaitę pakyla abi grupės" width="1400" height="860" loading="lazy">
+      <figcaption><span>1 pav. Konversija kiekvieną testo savaitę: akcija pakėlė abi grupes</span><span>iš ataskaitos</span></figcaption>
+    </figure>
+
+    <ul class="dash-list sample-list">
+      <li><strong>Santrauka:</strong> naujas puslapis konversiją padidino 5,9 % (p = 0,021), bet vidutinis krepšelis sumažėjo, todėl pajamų prieaugis mažesnis ir neapibrėžtas.</li>
+      <li><strong>3 lentelės:</strong> sesijų pasiskirstymas grupėse, pagrindiniai rodikliai su skirtumais ir pakoreguotas logistinės regresijos modelis.</li>
+      <li><strong>2 grafikai:</strong> poveikis kiekvieną savaitę ir poveikis pogrupiuose (įrenginys, lankytojo tipas, srauto šaltinis).</li>
+      <li><strong>Ar testas buvo pakankamai ilgas:</strong> mažiausias pokytis, kurį testas galėjo aptikti, ir kodėl per anksti sustabdytas testas naudos nebūtų pastebėjęs.</li>
+      <li><strong>Pakartojamas kodas:</strong> ataskaita sugeneruota iš R ir Quarto, todėl ją galima paleisti kitam testui su naujais duomenimis.</li>
+    </ul>
+
+    <p class="sample-again">
+      <a href="ab-testas-ataskaita.pdf" class="btn-ink" download>Atsisiųsti PDF ↓</a>
+      <a href="ab-testas-ataskaita.docx" class="text-link" download>Word versija</a>
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap sample-source">
+    <span class="eyebrow">Duomenys</span>
+    <p>Klientų duomenys konfidencialūs, todėl šiam pavyzdžiui duomenys sugeneruoti kompiuteriu taip, kad atitiktų tipišką elektroninės parduotuvės srautą: 184 421 sesija per 6 savaites, telefonai, kompiuteriai ir planšetės, nauji ir grįžtantys lankytojai, keturi srauto šaltiniai ir viena akcijos savaitė. Metodai, lentelės ir išvadų forma tokie pat, kokius gautumėte su tikrais duomenimis. Planuojate savo testą? Kiek sesijų ir dienų reikės, apskaičiuosite <a href="../../imtis/">imties skaičiuokle</a>.</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-grid">
+    <div>
+      <span class="eyebrow">Jūsų duomenys</span>
+      <h2>Norite tokios ataskaitos savo testui?</h2>
+      <p>A/B testas, kainų pokytis ar reklamos kampanija – aprašykite situaciją keliais sakiniais, ir pasiūlysiu, kaip galiu padėti. Pirmas pokalbis nemokamas.</p>
+      <div class="cta-actions">
+        <a href="../../kontaktai.html?tema=projektas&amp;saltinis=pavyzdys-ab" class="btn-yellow">Aptarkime jūsų projektą →</a>
+        <a href="mailto:info@statistikas.lt" class="cta-mail">info@statistikas.lt</a>
+      </div>
+    </div>
+  </div>
+</section>
+```

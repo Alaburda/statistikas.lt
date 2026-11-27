@@ -30,42 +30,18 @@
   </url>
   <url>
     <loc>https://statistikas.lt/index.html</loc>
-    <lastmod>2026-11-27T18:34:58.628Z</lastmod>
+    <lastmod>2026-11-27T18:52:47.433Z</lastmod>
   </url>
   <url>
-    <loc>https://statistikas.lt/paslaugos.html</loc>
-    <lastmod>2026-10-17T03:24:24.930Z</lastmod>
+    <loc>https://statistikas.lt/pavyzdziai/ab-testas/index.html</loc>
+    <lastmod>2026-11-27T18:51:57.621Z</lastmod>
   </url>
   <url>
-    <loc>https://statistikas.lt/about.html</loc>
-    <lastmod>2026-11-23T17:04:56.856Z</lastmod>
-  </url>
-  <url>
-    <loc>https://statistikas.lt/straipsniai.html</loc>
+    <loc>https://statistikas.lt/kontaktai.html</loc>
     <lastmod>2026-10-12T21:16:48.916Z</lastmod>
   </url>
   <url>
-    <loc>https://statistikas.lt/posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html</loc>
-    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
-  </url>
-  <url>
-    <loc>https://statistikas.lt/posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html</loc>
-    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
-  </url>
-  <url>
-    <loc>https://statistikas.lt/posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html</loc>
-    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
-  </url>
-  <url>
-    <loc>https://statistikas.lt/posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html</loc>
-    <lastmod>2026-10-12T21:16:48.919Z</lastmod>
-  </url>
-  <url>
-    <loc>https://statistikas.lt/posts/kaip-apskaiciuoti-cronbacho-alfa/kaip-apskaiciuoti-cronbacho-alfa.html</loc>
-    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
-  </url>
-  <url>
-    <loc>https://statistikas.lt/posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html</loc>
+    <loc>https://statistikas.lt/spss-alternatyva.html</loc>
     <lastmod>2026-11-08T21:46:43.577Z</lastmod>
   </url>
   <url>
@@ -73,12 +49,40 @@
     <lastmod>2026-11-08T21:46:43.577Z</lastmod>
   </url>
   <url>
-    <loc>https://statistikas.lt/spss-alternatyva.html</loc>
+    <loc>https://statistikas.lt/posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html</loc>
     <lastmod>2026-11-08T21:46:43.577Z</lastmod>
   </url>
   <url>
-    <loc>https://statistikas.lt/kontaktai.html</loc>
+    <loc>https://statistikas.lt/posts/kaip-apskaiciuoti-cronbacho-alfa/kaip-apskaiciuoti-cronbacho-alfa.html</loc>
+    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
+  </url>
+  <url>
+    <loc>https://statistikas.lt/posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html</loc>
+    <lastmod>2026-10-12T21:16:48.919Z</lastmod>
+  </url>
+  <url>
+    <loc>https://statistikas.lt/posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html</loc>
+    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
+  </url>
+  <url>
+    <loc>https://statistikas.lt/posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html</loc>
+    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
+  </url>
+  <url>
+    <loc>https://statistikas.lt/posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html</loc>
+    <lastmod>2026-11-08T21:46:43.577Z</lastmod>
+  </url>
+  <url>
+    <loc>https://statistikas.lt/straipsniai.html</loc>
     <lastmod>2026-10-12T21:16:48.916Z</lastmod>
+  </url>
+  <url>
+    <loc>https://statistikas.lt/about.html</loc>
+    <lastmod>2026-11-23T17:04:56.856Z</lastmod>
+  </url>
+  <url>
+    <loc>https://statistikas.lt/paslaugos.html</loc>
+    <lastmod>2026-10-17T03:24:24.930Z</lastmod>
   </url>
   <url>
     <loc>https://statistikas.lt/pavyzdziai/ist-1/index.html</loc>
@@ -86,7 +90,7 @@
   </url>
   <url>
     <loc>https://statistikas.lt/pavyzdziai.html</loc>
-    <lastmod>2026-11-23T17:04:56.856Z</lastmod>
+    <lastmod>2026-11-27T18:49:02.215Z</lastmod>
   </url>
   <url>
     <loc>https://statistikas.lt/posts/kaip-pasirinkti-statistini-testa/kaip-pasirinkti-statistini-testa.html</loc>
@@ -114,18 +118,18 @@
   </url>
   <url>
     <loc>https://statistikas.lt/analize/</loc>
-    <lastmod>2026-11-27T18:37:19.825Z</lastmod>
+    <lastmod>2026-11-27T18:51:51.465Z</lastmod>
   </url>
   <url>
     <loc>https://statistikas.lt/planavimas/</loc>
-    <lastmod>2026-11-27T18:37:19.827Z</lastmod>
+    <lastmod>2026-11-27T18:51:51.466Z</lastmod>
   </url>
   <url>
     <loc>https://statistikas.lt/imtis/</loc>
-    <lastmod>2026-11-27T18:37:19.827Z</lastmod>
+    <lastmod>2026-11-27T18:51:51.466Z</lastmod>
   </url>
   <url>
     <loc>https://statistikas.lt/imtis/en/</loc>
-    <lastmod>2026-11-27T18:37:19.827Z</lastmod>
+    <lastmod>2026-11-27T18:51:51.466Z</lastmod>
   </url>
 </urlset>

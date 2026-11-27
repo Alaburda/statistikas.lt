@@ -1,0 +1,7 @@
+# Intermediate outputs; the published copies live one folder up
+ab-testas.docx
+ab-testas.pdf
+ab-testas.html
+ab-testas_files/
+
+/.quarto/

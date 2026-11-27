@@ -336,151 +336,88 @@
     "text": "Jeigu negaliu taikyti t-testo?\nJeigu Stjudento t-testas nėra tinkamas, tokiu atveju reikėtų taikyti Mann-Whitney U testą. Aprašą apie testą galima rasti čia.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
   },
   {
-    "objectID": "straipsniai.html",
-    "href": "straipsniai.html",
-    "title": "Straipsniai apie statistiką",
+    "objectID": "spss-alternatyva.html",
+    "href": "spss-alternatyva.html",
+    "title": "Nemokama SPSS alternatyva baigiamajam darbui",
     "section": "",
-    "text": "Norite patys išmokti statistikos? Periodiškai dalinuosi straipsniais, kaip savarankiškai dirbti su duomenimis.\n\n\n\n\n\n\nTurite klausimą?\n\n\n\nJei nerandate atsakymo į savo klausimą, susisiekite su manimi – galbūt tai bus naujo straipsnio tema!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip atlikti išgyvenamumo analizę?\n\n\n\nstatistika\n\n\nišgyvenamumo-analizė\n\n\nR\n\n\n\nKaplan-Meier kreivės, log-rank testas ir Cox regresija su R: kaip analizuoti laiką iki įvykio, kai dalis stebėjimų dar nesibaigė, ir kaip teisingai pateikti rezultatus.\n\n\n\n2026-10-25\n\n\n\n\n\n\n\n\n\n\n\n\nKaip apskaičiuoti Cronbacho alfa (α)?\n\n\n\nstatistika\n\n\nklausimynai\n\n\npatikimumas\n\n\n\nCronbacho α parodo, ar klausimyno skalės teiginiai matuoja tą patį. Kaip jį apskaičiuoti be SPSS, kaip interpretuoti ir kaip aprašyti baigiamajame darbe.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nKoreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui\n\n\n\nstatistika\n\n\nkoreliacija\n\n\nAPA\n\n\n\nKaip sudaryti APA stiliaus koreliacijų lentelę su vidurkiais, standartiniais nuokrypiais ir reikšmingumo žvaigždutėmis – be SPSS ir rankinio formatavimo.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nPost-hoc testai po ANOVA: Tukey HSD ar Games–Howell?\n\n\n\nstatistika\n\n\nANOVA\n\n\npost-hoc\n\n\n\nANOVA pasako, kad grupės skiriasi, bet ne kurios. Kaip pasirinkti post-hoc testą (Tukey HSD, Games–Howell, Dunn) ir aprašyti porinius palyginimus.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nPriklausomų imčių t testas: kaip palyginti matavimus prieš ir po\n\n\n\nstatistika\n\n\nt-testas\n\n\npalyginimas\n\n\n\nKada taikyti priklausomų (porinių) imčių t testą, kaip patikrinti prielaidas, apskaičiuoti efekto dydį ir aprašyti rezultatus pagal APA.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nSpirmeno koreliacija: kada rinktis ρ vietoje Pirsono r\n\n\n\nstatistika\n\n\nkoreliacija\n\n\nneparametriniai-testai\n\n\n\nSpirmeno ranginė koreliacija tinka Likerto skalėms ir nenormaliems duomenims. Kada ją taikyti, kaip interpretuoti ir aprašyti.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nWilcoxono ženklų rangų testas: neparametrinis porinis palyginimas\n\n\n\nstatistika\n\n\nneparametriniai-testai\n\n\npalyginimas\n\n\n\nKada vietoje priklausomų imčių t testo rinktis Wilcoxono ženklų rangų testą, kaip jį atlikti ir aprašyti su efekto dydžiu r.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n5 dalykai apie p reikšmę, kurių nepasako vadovėlis\n\n\n\nstatistika\n\n\np reikšmės\n\n\nR\n\n\n\np reikšmė svyruoja nuo tyrimo iki tyrimo, jų negalima lyginti tarpusavyje, o tūkstantis p reikšmių pasako daugiau nei viena. Penkios pamokos, kurios padeda nepersistengti su…\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nAr AI gali atlikti statistinę analizę?\n\n\n\nAI\n\n\nstatistika\n\n\n\nChatGPT, Gemini ar Claude jau gali atlikti statistinę analizę. Kada to užtenka, o kada vis dar reikia statistiko patikrinti metodą, prielaidas ir išvadas?\n\n\n\n2026-07-05\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip pasirinkti statistinį testą? Paprastas gidas\n\n\n\nstatistika\n\n\npradedantiesiems\n\n\nR\n\n\n\nNežinote, ar rinktis t-testą, ANOVA, ar chi-kvadrato testą? Atsakykite į tris klausimus apie savo duomenis ir šis gidas parodys, kuris testas tinka jūsų tyrimui.\n\n\n\n2026-07-04\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip apskaičiuoti imties dydį?\n\n\n\nstatistika\n\n\nimties-dydis\n\n\nR\n\n\n\nKiek tiriamųjų reikia jūsų tyrimui? Sužinokite, kas yra statistinė galia, efekto dydis ir kaip apskaičiuoti imties dydį su R.\n\n\n\n2026-06-26\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKą iš tikrųjų reiškia p reikšmė?\n\n\n\nstatistika\n\n\npradedantiesiems\n\n\nR\n\n\n\np &lt; 0,05 — ir kas toliau? Paaiškiname, ką p reikšmė reiškia, ko ji nereiškia ir kodėl statistinis reikšmingumas nėra tas pats, kas praktinė svarba.\n\n\n\n2026-06-12\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip sukurti boxplot su R? 4 būdai\n\n\n\nR\n\n\nvizualizacija\n\n\nggplot2\n\n\ntidyplots\n\n\n\nStačiakampė diagrama (boxplot) yra vienas populiariausių būdų vizualizuoti duomenų pasiskirstymą. Šiame straipsnyje parodysiu, kaip sukurti boxplot naudojant base R…\n\n\n\n2026-02-08\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKada rinktis Kruskal-Wallis testą?\n\n\n\nstatistika\n\n\nneparametriniai-testai\n\n\nR\n\n\n\nKruskal-Wallis testas yra neparametrinis testas palyginti 3 arba daugiau grupių. Sužinokite, kada ir kaip jį taikyti.\n\n\n\n2023-06-04\n\n\n\n\n\n\n\n\n\n\n\n\nKaip atlikti Chi-kvadrato testą?\n\n\n\nstatistika\n\n\nkategoriniai-duomenys\n\n\nR\n\n\n\nChi-kvadrato testas naudojamas kategoriniams kintamiesiems. Sužinokite, kada ir kaip jį taikyti.\n\n\n\n2023-05-20\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip naudoti Stjudento t-testą?\n\n\n\nstatistika\n\n\nt-testas\n\n\nR\n\n\n\nPalyginti dviejų imčių vidurkius yra standartinė užduotis atliekant tyrimus. Sužinokite, kaip ir kada taikyti Stjudento t-testą.\n\n\n\n2023-04-22\n\n\n\n\n\n\n\n\n\n\n\n\nKada rinktis Mann-Whitney testą?\n\n\n\nstatistika\n\n\nneparametriniai-testai\n\n\nR\n\n\n\nO ne, surinkome duomenis, kurie nepasiskirsto pagal normalųjį skirstinį! Sužinokite, kada ir kaip taikyti Mann-Whitney testą.\n\n\n\n2023-04-17\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKada rinktis ANOVA?\n\n\n\nstatistika\n\n\nANOVA\n\n\nR\n\n\n\nANOVA galima rinktis tokiu atveju, kai turime 3 arba daugiau kategorijų. Sužinokite, kaip atlikti ir interpretuoti ANOVA testą.\n\n\n\n2023-04-15\n\n\n\n\n\n\n\n\n\n\n\n\nKaip patikrinti tolydžius duomenis?\n\n\n\nduomenų-paruošimas\n\n\nR\n\n\npradedantiesiems\n\n\n\nPrieš atliekant statistinę analizę, svarbu patikrinti duomenų kokybę. Šiame straipsnyje apžvelgsime, kaip tai padaryti.\n\n\n\n2023-03-10\n\n\n\n\n\n\n\n\n\n\n\n\nKaip koduoti duomenis?\n\n\n\nduomenų-paruošimas\n\n\nR\n\n\npradedantiesiems\n\n\n\nDuomenų kodavimas yra svarbus žingsnis prieš statistinę analizę. Sužinokite, kaip teisingai koduoti kintamuosius.\n\n\n\n2023-02-15\n\n\n\n\n\n\n\n\nAtitinkančių elementų nerasta"
+    "text": "SPSS licencija brangi, o išmokti ją naudoti – dar brangiau, ypač kai darbo pateikimo terminas jau artėja. Statistikas.lt Analizė – nemokamas, lietuviškas įrankis, skirtas būtent tam, ko reikia daugumai bakalauro ir magistro darbų su klausimynu: nuo duomenų failo iki APA lentelių ir parašyto metodų aprašo.\nPradėti analizę nemokamai →\n\nVisas baigiamojo darbo kelias\n\nĮkelkite duomenis – CSV, Excel (.xlsx) arba SPSS (.sav) failą. Iš .sav failo perkeliami kintamųjų pavadinimai, reikšmių etiketės (1 = „Vyras“) ir trūkstamų reikšmių kodai.\nParuoškite duomenis – perkoduokite atvirkštinius teiginius, apskaičiuokite skalių balus, sugrupuokite amžių, atrinkite atvejus. Kiekvienas žingsnis aprašomas sakiniu, kuris pateks į metodų dalį.\nPatikrinkite skalių patikimumą – Cronbacho α su teiginių statistika. Neperkoduotą teiginį įrankis pastebės pats ir pasiūlys jį perkoduoti.\nAprašykite imtį – „1 lentelė“ su demografija pagal grupes.\nAtlikite testus – grupių palyginimus, koreliacijas, regresiją. Prielaidos tikrinamos automatiškai, o netinkant – pasiūlomas tinkamesnis testas.\nAtsisiųskite Word ataskaitą – APA lentelės, diagramos, rezultatų aprašai ir vientisas „Duomenų analizės“ skyrius su literatūros sąrašu.\n\n\n\nKą galima atlikti\n\n\n\nUžduotis\nMetodai\n\n\n\n\nAprašyti imtį\n„1 lentelė“, aprašomoji statistika, dažnių lentelės\n\n\nSkalių patikimumas\nCronbacho α, standartizuotas α, teiginio ir skalės koreliacijos, α pašalinus teiginį\n\n\nPalyginti dvi grupes\nNepriklausomų imčių (Welch’o) t testas, Mann–Whitney U testas\n\n\nPalyginti du matavimus\nPriklausomų imčių t testas, Wilcoxono ženklų rangų testas\n\n\nPalyginti 3+ grupes\nANOVA su Tukey HSD / Games–Howell, Kruskal–Wallis su Dunno testu\n\n\nRyšiai\nPirsono ir Spirmeno koreliacija, APA koreliacijų matrica, chi kvadrato testas\n\n\nPrognozavimas\nTiesinė ir daugialypė regresija, logistinė regresija\n\n\n\n\n\nKuo skiriasi nuo SPSS\n\n\n\n\n\n\n\n\n\nSPSS\nStatistikas.lt Analizė\n\n\n\n\nKaina\nMokama licencija\nNemokamai\n\n\nDiegimas\nPrograma kompiuteryje\nVeikia naršyklėje\n\n\nKalba\nAnglų (dalinis vertimas)\nLietuvių\n\n\nDuomenų privatumas\nDuomenys jūsų kompiuteryje\nDuomenys lieka jūsų naršyklėje – niekur nesiunčiami\n\n\nRezultatai\nLentelės, kurias reikia perrašyti\nAPA lentelės Word faile ir rezultatų aprašai sakiniais\n\n\nMetodų aprašas\nRašote patys\nSugeneruojamas pagal atliktas analizes\n\n\nTesto pasirinkimas\nTurite žinoti patys\nPagalbininkas „Padėkite pasirinkti“ ir automatinė prielaidų patikra\n\n\nMetodų pasirinkimas\nLabai platus\nDažniausi baigiamųjų darbų metodai\n\n\n\nBūkime sąžiningi: SPSS moka daug daugiau. Jei jūsų darbui reikia faktorinės analizės, pakartotinių matavimų ANOVA, mediacijos ar kitų sudėtingesnių modelių, šiame įrankyje jų (kol kas) nėra – tokiu atveju parašykite, padėsiu.\n\n\nAr rezultatais galima pasitikėti?\nKiekvieno testo rezultatai automatiškai tikrinami su R statistikos programa – standartinėmis funkcijomis (t.test, aov, TukeyHSD, kruskal.test, cor.test ir kt.) apskaičiuotos reikšmės turi sutapti bent iki keturių skaitmenų po kablelio. Kai metodas turi kelis variantus (pvz., p reikšmės aproksimacija), pasirinktas variantas nurodomas rezultatuose ir metodų dalyje.\n\n\nDažni klausimai\nAr galiu atidaryti SPSS failą, kurį gavau iš vadovo? Taip – įkelkite .sav failą. Palaikomi įprasti ir suspausti .sav failai; .zsav failus SPSS programoje išsaugokite kaip įprastą .sav. Norite pirmiausia išbandyti? Atsisiųskite pavyzdinį .sav failą (sintetinė 200 studentų apklausa).\nAr mano duomenys kur nors siunčiami? Ne. Visi skaičiavimai vyksta jūsų naršyklėje. Neužbaigtas darbas automatiškai išsaugomas tik šioje naršyklėje, o mygtuku „Išsaugoti projektą“ galite atsisiųsti failą ir vėliau tęsti kitame kompiuteryje.\nKaip cituoti įrankį? Citata automatiškai įtraukiama į Word ataskaitos literatūros sąrašą: Statistikas.lt. (2026). Statistikas.lt Analizė: nemokama statistinė analizė naršyklėje [Kompiuterinė programa]. https://statistikas.lt/analize/\nPradėti analizę nemokamai →"
   },
   {
-    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html",
-    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html",
-    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
+    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html",
+    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html",
+    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
     "section": "",
-    "text": "Wilcoxono ženklų rangų testas – neparametrinė priklausomų imčių t testo alternatyva. Jis taip pat lygina du tų pačių žmonių matavimus, bet nereikalauja, kad skirtumai būtų pasiskirstę normaliai.\n\n\n\n\n\n\nRinkitės Wilcoxono testą, kai\n\n\n\n\nduomenys ranginiai – pvz., atsakymai į Likerto teiginius (1–5);\nskirtumai aiškiai nenormalūs arba yra kraštutinių reikšmių;\nimtis maža ir normalumo patikrinti neįmanoma."
+    "text": "Abu koeficientai rodo dviejų kintamųjų ryšio stiprumą ir kryptį (nuo −1 iki 1), bet matuoja skirtingus dalykus:\n\nPirsono r – tiesinį ryšį tarp kiekybinių kintamųjų. Jautrus kraštutinėms reikšmėms.\nSpirmeno ρ (ro) – monotoninį ryšį: ar didėjant vienam kintamajam kitas nuosekliai didėja (ar mažėja), nebūtinai tiesiškai. Skaičiuojamas iš rangų, todėl atsparus išskirtims.\n\n\n\n\n\n\n\nRinkitės Spirmeno ρ, kai\n\n\n\n\nbent vienas kintamasis ranginis – pvz., atsakymas į Likerto teiginį;\nduomenys aiškiai nenormalūs arba yra kraštutinių reikšmių;\nryšys monotoninis, bet netiesinis (pvz., pradžioje greitai didėja, vėliau išsilygina).\n\n\n\nKai abu kintamieji – iš kelių teiginių sudaryti skalių balai, dažniausiai tinka ir Pirsono r. Abejojant naudinga apskaičiuoti abu: jei rezultatai panašūs, išvada patikima."
   },
   {
-    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kada-jį-taikyti",
-    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kada-jį-taikyti",
-    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
+    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#pirsonas-ar-spirmenas",
+    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#pirsonas-ar-spirmenas",
+    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
     "section": "",
-    "text": "Wilcoxono ženklų rangų testas – neparametrinė priklausomų imčių t testo alternatyva. Jis taip pat lygina du tų pačių žmonių matavimus, bet nereikalauja, kad skirtumai būtų pasiskirstę normaliai.\n\n\n\n\n\n\nRinkitės Wilcoxono testą, kai\n\n\n\n\nduomenys ranginiai – pvz., atsakymai į Likerto teiginius (1–5);\nskirtumai aiškiai nenormalūs arba yra kraštutinių reikšmių;\nimtis maža ir normalumo patikrinti neįmanoma."
+    "text": "Abu koeficientai rodo dviejų kintamųjų ryšio stiprumą ir kryptį (nuo −1 iki 1), bet matuoja skirtingus dalykus:\n\nPirsono r – tiesinį ryšį tarp kiekybinių kintamųjų. Jautrus kraštutinėms reikšmėms.\nSpirmeno ρ (ro) – monotoninį ryšį: ar didėjant vienam kintamajam kitas nuosekliai didėja (ar mažėja), nebūtinai tiesiškai. Skaičiuojamas iš rangų, todėl atsparus išskirtims.\n\n\n\n\n\n\n\nRinkitės Spirmeno ρ, kai\n\n\n\n\nbent vienas kintamasis ranginis – pvz., atsakymas į Likerto teiginį;\nduomenys aiškiai nenormalūs arba yra kraštutinių reikšmių;\nryšys monotoninis, bet netiesinis (pvz., pradžioje greitai didėja, vėliau išsilygina).\n\n\n\nKai abu kintamieji – iš kelių teiginių sudaryti skalių balai, dažniausiai tinka ir Pirsono r. Abejojant naudinga apskaičiuoti abu: jei rezultatai panašūs, išvada patikima."
   },
   {
-    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-jis-veikia",
-    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-jis-veikia",
-    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
-    "section": "Kaip jis veikia?",
-    "text": "Kaip jis veikia?\n\nKiekvienam žmogui apskaičiuojamas skirtumas (antrasis matavimas − pirmasis).\nNuliniai skirtumai (niekas nepasikeitė) pašalinami.\nLikę skirtumai surikiuojami pagal absoliutų dydį ir jiems suteikiami rangai.\nAtskirai sumuojami teigiamų ir neigiamų skirtumų rangai. Jei pokyčio nėra, abi sumos turėtų būti panašios.\n\nTesto statistika paverčiama į z reikšmę (su pataisa susietiesiems rangams – Likerto duomenyse jų labai daug). Efekto dydis skaičiuojamas kaip r = |z| / √n: 0,1 – mažas, 0,3 – vidutinis, 0,5 – didelis."
+    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-interpretuoti",
+    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-interpretuoti",
+    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
+    "section": "Kaip interpretuoti",
+    "text": "Kaip interpretuoti\nStiprumas vertinamas pagal absoliučią reikšmę: iki 0,1 – nereikšmingas, 0,1–0,3 – silpnas, 0,3–0,5 – vidutinis, 0,5–0,7 – stiprus, virš 0,7 – labai stiprus ryšys. Ženklas rodo kryptį: neigiamas ρ reiškia, kad didėjant vienam kintamajam, kitas mažėja.\nKoreliacija nerodo priežastingumo – tik tai, kad kintamieji kinta kartu."
   },
   {
-    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-atlikti-testą-nemokamai",
-    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-atlikti-testą-nemokamai",
-    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
-    "section": "Kaip atlikti testą nemokamai",
-    "text": "Kaip atlikti testą nemokamai\n\nĮkelkite duomenis į nemokamą analizės įrankį, kur kiekvienas matavimas yra atskiras stulpelis.\nPasirinkite „Wilcoxono ženklų rangų testas“ ir abu matavimus.\nGausite rangų lentelę (kiek žmonių rezultatas padidėjo, sumažėjo ir nepakito), z, p ir r.\n\nIšbandyti su pavyzdiniais duomenimis →"
+    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-apskaičiuoti-nemokamai",
+    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-apskaičiuoti-nemokamai",
+    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
+    "section": "Kaip apskaičiuoti nemokamai",
+    "text": "Kaip apskaičiuoti nemokamai\nNemokamame analizės įrankyje pasirinkite „Spirmeno koreliacija“ ir du kintamuosius. Jei reikia daug porų iš karto, rinkitės „Koreliacijų matrica“ ir koeficientą „Spirmeno ρ“ – gausite visą APA koreliacijų lentelę.\nIšbandyti su pavyzdiniais duomenimis →"
   },
   {
-    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-aprašyti-rezultatus",
-    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-aprašyti-rezultatus",
-    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
+    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-aprašyti-rezultatus",
+    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-aprašyti-rezultatus",
+    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
     "section": "Kaip aprašyti rezultatus",
-    "text": "Kaip aprašyti rezultatus\nPateikite medianas (ne vidurkius) ir testo statistiką:\n\nWilcoxono ženklų rangų testas parodė, kad savijautos balas po programos (Mdn = 62) buvo statistiškai reikšmingai aukštesnis nei prieš programą (Mdn = 59): z = 7,72, p &lt; 0,001, r = 0,56. Savijauta pagerėjo 140 respondentų, pablogėjo 47, nepakito 9.\n\nKaip šiame pavyzdyje, naudinga paminėti ir kryptį: kiek respondentų rezultatas pagerėjo, kiek pablogėjo ir kiek nepakito."
+    "text": "Kaip aprašyti rezultatus\n\nTarp nuovargio dėl studijų ir pasitenkinimo studijų programa nustatytas silpnas neigiamas statistiškai reikšmingas ryšys: Spirmeno ρ = −0,24, p &lt; 0,001, n = 200.\n\np reikšmė apskaičiuojama naudojant t aproksimaciją su n − 2 laisvės laipsniais – tai įprastas būdas, kai yra daug susietųjų rangų (Likerto duomenyse jų beveik visada daug).\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
   },
   {
-    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#wilcoxono-ar-t-testas",
-    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#wilcoxono-ar-t-testas",
-    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
-    "section": "Wilcoxono ar t testas?",
-    "text": "Wilcoxono ar t testas?\nJei skirtumai pasiskirstę apytiksliai normaliai, t testas yra šiek tiek galingesnis ir jo rezultatus (vidurkių skirtumą) lengviau interpretuoti. Jei abejojate, galite atlikti abu – kai išvados sutampa, rezultatai patikimi. Svarbu tik testą pasirinkti iš anksto pagal duomenų pobūdį, o ne pagal tai, kuris duoda „geresnę“ p reikšmę.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
-  },
-  {
-    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html",
-    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html",
-    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html",
+    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html",
+    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
     "section": "",
-    "text": "Priklausomų imčių (porinis) t testas lygina du tų pačių žmonių matavimus: savijautą prieš ir po programos, žinias prieš ir po mokymų, kraujospūdį prieš ir po vaisto. Svarbiausia – kiekvienam žmogui turite dvi reikšmes.\nJei lyginate skirtingų žmonių grupes (pvz., vyrus ir moteris), reikia nepriklausomų imčių t testo.\nTestas iš esmės paprastas: kiekvienam žmogui apskaičiuojamas pokytis (po − prieš) ir tikrinama, ar vidutinis pokytis skiriasi nuo nulio.\n\n\n\n\n\n\nPrielaidos\n\n\n\n\nMatavimai kiekybiniai (balai, svoris, laikas).\nSkirtumai (ne patys matavimai!) pasiskirstę apytiksliai normaliai. Kai imtis didesnė nei ~30, testas atsparus nedideliems nukrypimams.\nJei skirtumai aiškiai nenormalūs arba duomenys ranginiai (Likerto teiginiai), rinkitės Wilcoxono ženklų rangų testą."
+    "text": "Vienfaktorė ANOVA atsako į vieną klausimą: ar bent dvi grupės skiriasi? Jei rezultatas reikšmingas, natūralus kitas klausimas – kurios būtent. Lyginti visas poras atskirais t testais negalima: su keturiomis grupėmis būtų šeši testai, o tikimybė bent kartą gauti klaidingai reikšmingą rezultatą išaugtų nuo 5 % iki ~26 %. Post-hoc testai palygina visas poras ir pakoreguoja p reikšmes daugybiniams palyginimams."
   },
   {
-    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kada-jį-taikyti",
-    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kada-jį-taikyti",
-    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kam-reikalingi-post-hoc-testai",
+    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kam-reikalingi-post-hoc-testai",
+    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
     "section": "",
-    "text": "Priklausomų imčių (porinis) t testas lygina du tų pačių žmonių matavimus: savijautą prieš ir po programos, žinias prieš ir po mokymų, kraujospūdį prieš ir po vaisto. Svarbiausia – kiekvienam žmogui turite dvi reikšmes.\nJei lyginate skirtingų žmonių grupes (pvz., vyrus ir moteris), reikia nepriklausomų imčių t testo.\nTestas iš esmės paprastas: kiekvienam žmogui apskaičiuojamas pokytis (po − prieš) ir tikrinama, ar vidutinis pokytis skiriasi nuo nulio.\n\n\n\n\n\n\nPrielaidos\n\n\n\n\nMatavimai kiekybiniai (balai, svoris, laikas).\nSkirtumai (ne patys matavimai!) pasiskirstę apytiksliai normaliai. Kai imtis didesnė nei ~30, testas atsparus nedideliems nukrypimams.\nJei skirtumai aiškiai nenormalūs arba duomenys ranginiai (Likerto teiginiai), rinkitės Wilcoxono ženklų rangų testą."
+    "text": "Vienfaktorė ANOVA atsako į vieną klausimą: ar bent dvi grupės skiriasi? Jei rezultatas reikšmingas, natūralus kitas klausimas – kurios būtent. Lyginti visas poras atskirais t testais negalima: su keturiomis grupėmis būtų šeši testai, o tikimybė bent kartą gauti klaidingai reikšmingą rezultatą išaugtų nuo 5 % iki ~26 %. Post-hoc testai palygina visas poras ir pakoreguoja p reikšmes daugybiniams palyginimams."
   },
   {
-    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#efekto-dydis-coheno-d_z",
-    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#efekto-dydis-coheno-d_z",
-    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
-    "section": "Efekto dydis: Coheno d_z",
-    "text": "Efekto dydis: Coheno d_z\np reikšmė pasako, ar pokytis statistiškai reikšmingas, bet ne – ar jis didelis. Poriniam testui efekto dydis skaičiuojamas kaip vidutinis pokytis, padalytas iš pokyčių standartinio nuokrypio (Coheno d_z). Orientyrai: 0,2 – mažas, 0,5 – vidutinis, 0,8 – didelis efektas."
+    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kurį-testą-rinktis",
+    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kurį-testą-rinktis",
+    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
+    "section": "Kurį testą rinktis?",
+    "text": "Kurį testą rinktis?\n\n\n\n\n\n\nPaprasta taisyklė\n\n\n\n\nTukey HSD – kai grupių dispersijos panašios (Levene testas p ≥ 0,05). Tinka ir nevienodo dydžio grupėms (Tukey–Kramer variantas).\nGames–Howell – kai dispersijos skiriasi (Levene p &lt; 0,05), ypač jei skiriasi ir grupių dydžiai.\nDunno testas – po neparametrinio Kruskal–Wallis testo; p reikšmės koreguojamos (pvz., Holmo metodu).\n\n\n\nGames–Howell nereikalauja vienodų dispersijų, todėl kai kurie autoriai rekomenduoja jį naudoti visada. Kai dispersijos iš tiesų panašios, abiejų testų rezultatai beveik sutampa."
   },
   {
-    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-atlikti-testą-nemokamai",
-    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-atlikti-testą-nemokamai",
-    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
-    "section": "Kaip atlikti testą nemokamai",
-    "text": "Kaip atlikti testą nemokamai\n\nĮkelkite duomenis į nemokamą analizės įrankį – kiekvienas matavimas turi būti atskiras stulpelis (pvz., savijauta_pries ir savijauta_po).\nPasirinkite „Priklausomų imčių t testas“ ir abu matavimus.\nĮrankis automatiškai patikrins skirtumų normalumą; jei prielaida netenkinama, pasiūlys vienu paspaudimu pereiti prie Wilcoxono testo – ir tai bus paminėta ataskaitos metodų dalyje.\n\nIšbandyti su pavyzdiniais duomenimis →"
+    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-atlikti-nemokamai",
+    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-atlikti-nemokamai",
+    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
+    "section": "Kaip atlikti nemokamai",
+    "text": "Kaip atlikti nemokamai\nNemokamame analizės įrankyje post-hoc testas pridedamas automatiškai, kai ANOVA lyginamos trys ar daugiau grupių:\n\nįrankis atlieka Levene (Brown–Forsythe) testą;\npagal jo rezultatą parenka Tukey HSD arba Games–Howell;\npateikia lentelę su vidurkių skirtumais, 95 % pasikliautinaisiais intervalais ir pakoreguotomis p reikšmėmis;\njei duomenys nenormalūs, pasiūlo pereiti prie Kruskal–Wallis testo, kuris pateikia Dunno porinius palyginimus.\n\nIšbandyti su pavyzdiniais duomenimis →"
   },
   {
-    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-aprašyti-rezultatus",
-    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-aprašyti-rezultatus",
-    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-aprašyti-rezultatus",
+    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-aprašyti-rezultatus",
+    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
     "section": "Kaip aprašyti rezultatus",
-    "text": "Kaip aprašyti rezultatus\n\nPriklausomų imčių t testas parodė, kad savijautos balas po programos (M = 62,38; SN = 12,02) buvo statistiškai reikšmingai aukštesnis nei prieš programą (M = 57,90; SN = 10,37): vidutinis pokytis 4,47 (95 % PI [3,52; 5,43]), t(195) = 9,23, p &lt; 0,001, d_z = 0,66.\n\nAtkreipkite dėmesį: laisvės laipsnių skaičius lygus porų skaičiui minus vienas (čia 196 − 1 = 195). Jei kai kurie respondentai neturi vieno iš matavimų, jie į analizę neįtraukiami."
+    "text": "Kaip aprašyti rezultatus\n\nVienfaktorė ANOVA parodė, kad nuovargis dėl studijų statistiškai reikšmingai skyrėsi tarp studijų sričių, F(3, 196) = 3,23, p = 0,024, η² = 0,05. Tukey HSD porinis palyginimas atskleidė, kad sveikatos mokslų studentai (M = 3,27; SN = 1,20) jautėsi labiau pervargę nei socialinių mokslų studentai (M = 2,71; SN = 1,14; p = 0,044). Kiti skirtumai tarp grupių porų nebuvo statistiškai reikšmingi."
   },
   {
-    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#dažnos-klaidos",
-    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#dažnos-klaidos",
-    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
-    "section": "Dažnos klaidos",
-    "text": "Dažnos klaidos\n\nNaudoti nepriklausomų imčių testą poriniams duomenims. Toks testas ignoruoja, kad matavimai susiję, ir dažniausiai „nemato“ realaus pokyčio.\nTikrinti kiekvieno matavimo normalumą atskirai. Prielaida taikoma skirtumams.\nPranešti tik p reikšmę. Pateikite vidurkius, pokytį su pasikliautinuoju intervalu ir efekto dydį.\n\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
-  },
-  {
-    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html",
-    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html",
-    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
-    "section": "",
-    "text": "Kai tyrime yra kelios skalės (pvz., stresas, pasitenkinimas studijomis, miego trukmė, studijų vidurkis), skaitytojui svarbu matyti visus jų tarpusavio ryšius vienoje vietoje. Todėl beveik kiekviename kiekybiniame baigiamajame darbe yra lentelė su:\n\nkiekvieno kintamojo vidurkiu (M) ir standartiniu nuokrypiu (SN);\nvisomis kintamųjų porų koreliacijomis apatiniame trikampyje;\nžvaigždutėmis, žyminčiomis reikšmingumą, ir pastaba po lentele."
-  },
-  {
-    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kam-reikalinga-koreliacijų-matrica",
-    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kam-reikalinga-koreliacijų-matrica",
-    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
-    "section": "",
-    "text": "Kai tyrime yra kelios skalės (pvz., stresas, pasitenkinimas studijomis, miego trukmė, studijų vidurkis), skaitytojui svarbu matyti visus jų tarpusavio ryšius vienoje vietoje. Todėl beveik kiekviename kiekybiniame baigiamajame darbe yra lentelė su:\n\nkiekvieno kintamojo vidurkiu (M) ir standartiniu nuokrypiu (SN);\nvisomis kintamųjų porų koreliacijomis apatiniame trikampyje;\nžvaigždutėmis, žyminčiomis reikšmingumą, ir pastaba po lentele."
-  },
-  {
-    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-ji-atrodo",
-    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-ji-atrodo",
-    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
-    "section": "Kaip ji atrodo",
-    "text": "Kaip ji atrodo\n\n\n\nKintamasis\nM\nSN\n1\n2\n\n\n\n\n1. Miego trukmė\n7,15\n0,98\n—\n\n\n\n2. Studijų vidurkis\n7,93\n0,91\n0,14*\n—\n\n\n3. Savijauta prieš programą\n57,74\n10,47\n0,18*\n0,20**\n\n\n\nPastaba. n = 192–196. * p &lt; 0,05; ** p &lt; 0,01; *** p &lt; 0,001.\nKeli APA principai:\n\nPateikiamas tik apatinis trikampis – viršutinis jį kartotų.\nPaskutinis stulpelis praleidžiamas, nes jame būtų tik brūkšnys.\nJei skirtingoms poroms trūksta skirtingų reikšmių (šalinama poromis), pastaboje nurodomas n intervalas."
-  },
-  {
-    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-sudaryti-nemokamai",
-    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-sudaryti-nemokamai",
-    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
-    "section": "Kaip sudaryti nemokamai",
-    "text": "Kaip sudaryti nemokamai\nSPSS tokią lentelę tenka perrašinėti rankomis iš kelių išvesties langų. Nemokamame analizės įrankyje:\n\nPasirinkite „Koreliacijų matrica“.\nPažymėkite kintamuosius (eilės tvarka lentelėje sutaps su sąrašo tvarka).\nPasirinkite koeficientą: Pirsono r kiekybiniams, apytiksliai normaliems kintamiesiems arba Spirmeno ρ – ranginiams.\nAtsisiųskite Word ataskaitą – lentelė jau bus APA formato, su pastaba.\n\nIšbandyti su pavyzdiniais duomenimis →\nJei kintamieji – skalių balai, pirmiausia juos apskaičiuokite skiltyje „Duomenų paruošimas“ ir patikrinkite skalių patikimumą (Cronbacho α)."
-  },
-  {
-    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-aprašyti-tekste",
-    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-aprašyti-tekste",
-    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
-    "section": "Kaip aprašyti tekste",
-    "text": "Kaip aprašyti tekste\nNereikia kartoti visos lentelės – aptarkite svarbiausius ryšius:\n\nKintamųjų tarpusavio koreliacijos pateiktos 2 lentelėje. Savijauta prieš programą silpnai, bet statistiškai reikšmingai koreliavo su studijų vidurkiu (r = 0,20, p &lt; 0,01) ir miego trukme (r = 0,18, p &lt; 0,05).\n\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
-  },
-  {
-    "objectID": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html",
-    "href": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html",
-    "title": "Ar AI gali atlikti statistinę analizę?",
-    "section": "",
-    "text": "Jeigu šiandien į ChatGPT, Gemini arba Claude įkeltumėte savo duomenų rinkinį ir savo rankraštį, tikėtina, kad kiekvienas iš jų gebėtų atlikti statistinę analizę. Šiais laikais kiekvienas iš jų sugeba inicijuoji programavimo sesiją, parengti kodą ir pateikti analizę. Juo labiau, AI modeliai nuo 2026 m. pradžios dažniausiai išvengia haliucinacijų. Kiekvienas dabar gali savarankiškai padaryti daugiau negu bet kada anksčiau. Nepaisant pažangos, yra kelios priežastys, kodėl eksperto pagalba gali būti reikalinga."
-  },
-  {
-    "objectID": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#ai-nėra-sidabrinė-kulka",
-    "href": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#ai-nėra-sidabrinė-kulka",
-    "title": "Ar AI gali atlikti statistinę analizę?",
-    "section": "AI nėra sidabrinė kulka",
-    "text": "AI nėra sidabrinė kulka\nLabai tikėtina, kad jūsų analizė turi sekti tam tikrus reikalavimus. Jeigu studijuojate, jūsų baigiamasis darbas turi šriftų, numeravimo, lentelių bei grafikų formato standartus. Su Claude Pro licencija galima atiduoti duomenų rinkinį bei reikalavimų sąrašą ir iš tikrųjų LABAI tikėtina, kad gausite gerą rezultatą. Bet nemokamais įrankiai vargu, ar AI sugebės parengti tinkamą rezultatą - jis vis tiek reikalaus skirti laiką ir pastangas, jog pasiektumėte publikuotiną analizę. Vienintelis iššūkis yra nerašyti standartai - pavyzdžiui, kiekviena analizė turėtų turėti “Table 1” su apibendrinamąją statistika, bet tai daugiau standartinė praktika negu privalomas reikalavimas.\nAntra, AI įrankiai yra labai linkę įtikti. Išskyrus Claude, kiti įrankiai nestabdys tavęs atlikti netinkamą statistinį testą, užsiimti “cherry-pick’inimu” ar selektyviai pasirintki rezultatus. Jeigu paprašysi t-test’o, jie duos t-testą, nors galbūt reikėjo tiesinės regresijos arba Mann-Whitney testo. Galbūt iš viso reikėjo kitaip pažiūrėti į patį tyrimą ir gal net susikurti išvestinį stulpelį arba apsitvarkyti duomenis. AI nėra linkęs sustoti ir sakyti “žinai, tavo duomenys nėra labai tvarkingi, gal pirma paskirkim laiko susitvarkyti?”.\nGaliausiai, yra paprasčiausias argumentas - o kur išsiunčiame savo surinktus duomenis? Ar turime bioetikos leidimą dalintis duomenimis už ES ribų? Ar mūsų duomenys yra anonimizuoti, jog galėtume jais dalintis?"
-  },
-  {
-    "objectID": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#kita-monetos-pusė",
-    "href": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#kita-monetos-pusė",
-    "title": "Ar AI gali atlikti statistinę analizę?",
-    "section": "Kita monetos pusė",
-    "text": "Kita monetos pusė\nAš pats matau pagrindinį iššūkį statistikoje ne technologijoje, o procese. Didžiausias butelio kaklelis, kurį aš pats patyriau, yra fragmentuotuose įrankiuose. Mano darbas yra Word’e, mano statistika visai kitur - tai toli gražu nėra patogu, kai reikia kopijuoti iš vienos vietos į kitą ir tai kartoti N kartų. Įrankiai kaip Quarto tai išsprendžia, bet reikia jaustis patogiai dirbti su kodo redaktoriumi.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
+    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kai-anova-reikšminga-o-nė-viena-pora-ne",
+    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kai-anova-reikšminga-o-nė-viena-pora-ne",
+    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
+    "section": "Kai ANOVA reikšminga, o nė viena pora – ne",
+    "text": "Kai ANOVA reikšminga, o nė viena pora – ne\nTaip nutinka, ypač kai grupių daug, o skirtumai nedideli: bendras testas „sujungia“ visų grupių informaciją, o poriniai palyginimai su pataisa yra konservatyvesni. Tokiu atveju sąžiningai parašykite, kad bendras skirtumas nustatytas, bet konkrečių porų išskirti nepavyko – ir nurodykite didžiausią skirtumą su jo pasikliautinuoju intervalu.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
   },
   {
     "objectID": "posts/kaip-apskaiciuoti-cronbacho-alfa/kaip-apskaiciuoti-cronbacho-alfa.html",
@@ -532,88 +469,151 @@
     "text": "Literatūra\nCronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297–334. https://doi.org/10.1007/BF02310555\nGeorge, D., & Mallery, P. (2003). SPSS for Windows step by step: A simple guide and reference (4th ed.). Allyn & Bacon.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
   },
   {
-    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html",
-    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html",
-    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
+    "objectID": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html",
+    "href": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html",
+    "title": "Ar AI gali atlikti statistinę analizę?",
     "section": "",
-    "text": "Vienfaktorė ANOVA atsako į vieną klausimą: ar bent dvi grupės skiriasi? Jei rezultatas reikšmingas, natūralus kitas klausimas – kurios būtent. Lyginti visas poras atskirais t testais negalima: su keturiomis grupėmis būtų šeši testai, o tikimybė bent kartą gauti klaidingai reikšmingą rezultatą išaugtų nuo 5 % iki ~26 %. Post-hoc testai palygina visas poras ir pakoreguoja p reikšmes daugybiniams palyginimams."
+    "text": "Jeigu šiandien į ChatGPT, Gemini arba Claude įkeltumėte savo duomenų rinkinį ir savo rankraštį, tikėtina, kad kiekvienas iš jų gebėtų atlikti statistinę analizę. Šiais laikais kiekvienas iš jų sugeba inicijuoji programavimo sesiją, parengti kodą ir pateikti analizę. Juo labiau, AI modeliai nuo 2026 m. pradžios dažniausiai išvengia haliucinacijų. Kiekvienas dabar gali savarankiškai padaryti daugiau negu bet kada anksčiau. Nepaisant pažangos, yra kelios priežastys, kodėl eksperto pagalba gali būti reikalinga."
   },
   {
-    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kam-reikalingi-post-hoc-testai",
-    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kam-reikalingi-post-hoc-testai",
-    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
+    "objectID": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#ai-nėra-sidabrinė-kulka",
+    "href": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#ai-nėra-sidabrinė-kulka",
+    "title": "Ar AI gali atlikti statistinę analizę?",
+    "section": "AI nėra sidabrinė kulka",
+    "text": "AI nėra sidabrinė kulka\nLabai tikėtina, kad jūsų analizė turi sekti tam tikrus reikalavimus. Jeigu studijuojate, jūsų baigiamasis darbas turi šriftų, numeravimo, lentelių bei grafikų formato standartus. Su Claude Pro licencija galima atiduoti duomenų rinkinį bei reikalavimų sąrašą ir iš tikrųjų LABAI tikėtina, kad gausite gerą rezultatą. Bet nemokamais įrankiai vargu, ar AI sugebės parengti tinkamą rezultatą - jis vis tiek reikalaus skirti laiką ir pastangas, jog pasiektumėte publikuotiną analizę. Vienintelis iššūkis yra nerašyti standartai - pavyzdžiui, kiekviena analizė turėtų turėti “Table 1” su apibendrinamąją statistika, bet tai daugiau standartinė praktika negu privalomas reikalavimas.\nAntra, AI įrankiai yra labai linkę įtikti. Išskyrus Claude, kiti įrankiai nestabdys tavęs atlikti netinkamą statistinį testą, užsiimti “cherry-pick’inimu” ar selektyviai pasirintki rezultatus. Jeigu paprašysi t-test’o, jie duos t-testą, nors galbūt reikėjo tiesinės regresijos arba Mann-Whitney testo. Galbūt iš viso reikėjo kitaip pažiūrėti į patį tyrimą ir gal net susikurti išvestinį stulpelį arba apsitvarkyti duomenis. AI nėra linkęs sustoti ir sakyti “žinai, tavo duomenys nėra labai tvarkingi, gal pirma paskirkim laiko susitvarkyti?”.\nGaliausiai, yra paprasčiausias argumentas - o kur išsiunčiame savo surinktus duomenis? Ar turime bioetikos leidimą dalintis duomenimis už ES ribų? Ar mūsų duomenys yra anonimizuoti, jog galėtume jais dalintis?"
+  },
+  {
+    "objectID": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#kita-monetos-pusė",
+    "href": "posts/ar-ai-gali-atlikti-statistine-analize/ar-ai-gali-atlikti-statistine-analize.html#kita-monetos-pusė",
+    "title": "Ar AI gali atlikti statistinę analizę?",
+    "section": "Kita monetos pusė",
+    "text": "Kita monetos pusė\nAš pats matau pagrindinį iššūkį statistikoje ne technologijoje, o procese. Didžiausias butelio kaklelis, kurį aš pats patyriau, yra fragmentuotuose įrankiuose. Mano darbas yra Word’e, mano statistika visai kitur - tai toli gražu nėra patogu, kai reikia kopijuoti iš vienos vietos į kitą ir tai kartoti N kartų. Įrankiai kaip Quarto tai išsprendžia, bet reikia jaustis patogiai dirbti su kodo redaktoriumi.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
+  },
+  {
+    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html",
+    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html",
+    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
     "section": "",
-    "text": "Vienfaktorė ANOVA atsako į vieną klausimą: ar bent dvi grupės skiriasi? Jei rezultatas reikšmingas, natūralus kitas klausimas – kurios būtent. Lyginti visas poras atskirais t testais negalima: su keturiomis grupėmis būtų šeši testai, o tikimybė bent kartą gauti klaidingai reikšmingą rezultatą išaugtų nuo 5 % iki ~26 %. Post-hoc testai palygina visas poras ir pakoreguoja p reikšmes daugybiniams palyginimams."
+    "text": "Kai tyrime yra kelios skalės (pvz., stresas, pasitenkinimas studijomis, miego trukmė, studijų vidurkis), skaitytojui svarbu matyti visus jų tarpusavio ryšius vienoje vietoje. Todėl beveik kiekviename kiekybiniame baigiamajame darbe yra lentelė su:\n\nkiekvieno kintamojo vidurkiu (M) ir standartiniu nuokrypiu (SN);\nvisomis kintamųjų porų koreliacijomis apatiniame trikampyje;\nžvaigždutėmis, žyminčiomis reikšmingumą, ir pastaba po lentele."
   },
   {
-    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kurį-testą-rinktis",
-    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kurį-testą-rinktis",
-    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
-    "section": "Kurį testą rinktis?",
-    "text": "Kurį testą rinktis?\n\n\n\n\n\n\nPaprasta taisyklė\n\n\n\n\nTukey HSD – kai grupių dispersijos panašios (Levene testas p ≥ 0,05). Tinka ir nevienodo dydžio grupėms (Tukey–Kramer variantas).\nGames–Howell – kai dispersijos skiriasi (Levene p &lt; 0,05), ypač jei skiriasi ir grupių dydžiai.\nDunno testas – po neparametrinio Kruskal–Wallis testo; p reikšmės koreguojamos (pvz., Holmo metodu).\n\n\n\nGames–Howell nereikalauja vienodų dispersijų, todėl kai kurie autoriai rekomenduoja jį naudoti visada. Kai dispersijos iš tiesų panašios, abiejų testų rezultatai beveik sutampa."
+    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kam-reikalinga-koreliacijų-matrica",
+    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kam-reikalinga-koreliacijų-matrica",
+    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
+    "section": "",
+    "text": "Kai tyrime yra kelios skalės (pvz., stresas, pasitenkinimas studijomis, miego trukmė, studijų vidurkis), skaitytojui svarbu matyti visus jų tarpusavio ryšius vienoje vietoje. Todėl beveik kiekviename kiekybiniame baigiamajame darbe yra lentelė su:\n\nkiekvieno kintamojo vidurkiu (M) ir standartiniu nuokrypiu (SN);\nvisomis kintamųjų porų koreliacijomis apatiniame trikampyje;\nžvaigždutėmis, žyminčiomis reikšmingumą, ir pastaba po lentele."
   },
   {
-    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-atlikti-nemokamai",
-    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-atlikti-nemokamai",
-    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
-    "section": "Kaip atlikti nemokamai",
-    "text": "Kaip atlikti nemokamai\nNemokamame analizės įrankyje post-hoc testas pridedamas automatiškai, kai ANOVA lyginamos trys ar daugiau grupių:\n\nįrankis atlieka Levene (Brown–Forsythe) testą;\npagal jo rezultatą parenka Tukey HSD arba Games–Howell;\npateikia lentelę su vidurkių skirtumais, 95 % pasikliautinaisiais intervalais ir pakoreguotomis p reikšmėmis;\njei duomenys nenormalūs, pasiūlo pereiti prie Kruskal–Wallis testo, kuris pateikia Dunno porinius palyginimus.\n\nIšbandyti su pavyzdiniais duomenimis →"
+    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-ji-atrodo",
+    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-ji-atrodo",
+    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
+    "section": "Kaip ji atrodo",
+    "text": "Kaip ji atrodo\n\n\n\nKintamasis\nM\nSN\n1\n2\n\n\n\n\n1. Miego trukmė\n7,15\n0,98\n—\n\n\n\n2. Studijų vidurkis\n7,93\n0,91\n0,14*\n—\n\n\n3. Savijauta prieš programą\n57,74\n10,47\n0,18*\n0,20**\n\n\n\nPastaba. n = 192–196. * p &lt; 0,05; ** p &lt; 0,01; *** p &lt; 0,001.\nKeli APA principai:\n\nPateikiamas tik apatinis trikampis – viršutinis jį kartotų.\nPaskutinis stulpelis praleidžiamas, nes jame būtų tik brūkšnys.\nJei skirtingoms poroms trūksta skirtingų reikšmių (šalinama poromis), pastaboje nurodomas n intervalas."
   },
   {
-    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-aprašyti-rezultatus",
-    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kaip-aprašyti-rezultatus",
-    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
+    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-sudaryti-nemokamai",
+    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-sudaryti-nemokamai",
+    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
+    "section": "Kaip sudaryti nemokamai",
+    "text": "Kaip sudaryti nemokamai\nSPSS tokią lentelę tenka perrašinėti rankomis iš kelių išvesties langų. Nemokamame analizės įrankyje:\n\nPasirinkite „Koreliacijų matrica“.\nPažymėkite kintamuosius (eilės tvarka lentelėje sutaps su sąrašo tvarka).\nPasirinkite koeficientą: Pirsono r kiekybiniams, apytiksliai normaliems kintamiesiems arba Spirmeno ρ – ranginiams.\nAtsisiųskite Word ataskaitą – lentelė jau bus APA formato, su pastaba.\n\nIšbandyti su pavyzdiniais duomenimis →\nJei kintamieji – skalių balai, pirmiausia juos apskaičiuokite skiltyje „Duomenų paruošimas“ ir patikrinkite skalių patikimumą (Cronbacho α)."
+  },
+  {
+    "objectID": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-aprašyti-tekste",
+    "href": "posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html#kaip-aprašyti-tekste",
+    "title": "Koreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui",
+    "section": "Kaip aprašyti tekste",
+    "text": "Kaip aprašyti tekste\nNereikia kartoti visos lentelės – aptarkite svarbiausius ryšius:\n\nKintamųjų tarpusavio koreliacijos pateiktos 2 lentelėje. Savijauta prieš programą silpnai, bet statistiškai reikšmingai koreliavo su studijų vidurkiu (r = 0,20, p &lt; 0,01) ir miego trukme (r = 0,18, p &lt; 0,05).\n\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
+  },
+  {
+    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html",
+    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html",
+    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "section": "",
+    "text": "Priklausomų imčių (porinis) t testas lygina du tų pačių žmonių matavimus: savijautą prieš ir po programos, žinias prieš ir po mokymų, kraujospūdį prieš ir po vaisto. Svarbiausia – kiekvienam žmogui turite dvi reikšmes.\nJei lyginate skirtingų žmonių grupes (pvz., vyrus ir moteris), reikia nepriklausomų imčių t testo.\nTestas iš esmės paprastas: kiekvienam žmogui apskaičiuojamas pokytis (po − prieš) ir tikrinama, ar vidutinis pokytis skiriasi nuo nulio.\n\n\n\n\n\n\nPrielaidos\n\n\n\n\nMatavimai kiekybiniai (balai, svoris, laikas).\nSkirtumai (ne patys matavimai!) pasiskirstę apytiksliai normaliai. Kai imtis didesnė nei ~30, testas atsparus nedideliems nukrypimams.\nJei skirtumai aiškiai nenormalūs arba duomenys ranginiai (Likerto teiginiai), rinkitės Wilcoxono ženklų rangų testą."
+  },
+  {
+    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kada-jį-taikyti",
+    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kada-jį-taikyti",
+    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "section": "",
+    "text": "Priklausomų imčių (porinis) t testas lygina du tų pačių žmonių matavimus: savijautą prieš ir po programos, žinias prieš ir po mokymų, kraujospūdį prieš ir po vaisto. Svarbiausia – kiekvienam žmogui turite dvi reikšmes.\nJei lyginate skirtingų žmonių grupes (pvz., vyrus ir moteris), reikia nepriklausomų imčių t testo.\nTestas iš esmės paprastas: kiekvienam žmogui apskaičiuojamas pokytis (po − prieš) ir tikrinama, ar vidutinis pokytis skiriasi nuo nulio.\n\n\n\n\n\n\nPrielaidos\n\n\n\n\nMatavimai kiekybiniai (balai, svoris, laikas).\nSkirtumai (ne patys matavimai!) pasiskirstę apytiksliai normaliai. Kai imtis didesnė nei ~30, testas atsparus nedideliems nukrypimams.\nJei skirtumai aiškiai nenormalūs arba duomenys ranginiai (Likerto teiginiai), rinkitės Wilcoxono ženklų rangų testą."
+  },
+  {
+    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#efekto-dydis-coheno-d_z",
+    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#efekto-dydis-coheno-d_z",
+    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "section": "Efekto dydis: Coheno d_z",
+    "text": "Efekto dydis: Coheno d_z\np reikšmė pasako, ar pokytis statistiškai reikšmingas, bet ne – ar jis didelis. Poriniam testui efekto dydis skaičiuojamas kaip vidutinis pokytis, padalytas iš pokyčių standartinio nuokrypio (Coheno d_z). Orientyrai: 0,2 – mažas, 0,5 – vidutinis, 0,8 – didelis efektas."
+  },
+  {
+    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-atlikti-testą-nemokamai",
+    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-atlikti-testą-nemokamai",
+    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "section": "Kaip atlikti testą nemokamai",
+    "text": "Kaip atlikti testą nemokamai\n\nĮkelkite duomenis į nemokamą analizės įrankį – kiekvienas matavimas turi būti atskiras stulpelis (pvz., savijauta_pries ir savijauta_po).\nPasirinkite „Priklausomų imčių t testas“ ir abu matavimus.\nĮrankis automatiškai patikrins skirtumų normalumą; jei prielaida netenkinama, pasiūlys vienu paspaudimu pereiti prie Wilcoxono testo – ir tai bus paminėta ataskaitos metodų dalyje.\n\nIšbandyti su pavyzdiniais duomenimis →"
+  },
+  {
+    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-aprašyti-rezultatus",
+    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#kaip-aprašyti-rezultatus",
+    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
     "section": "Kaip aprašyti rezultatus",
-    "text": "Kaip aprašyti rezultatus\n\nVienfaktorė ANOVA parodė, kad nuovargis dėl studijų statistiškai reikšmingai skyrėsi tarp studijų sričių, F(3, 196) = 3,23, p = 0,024, η² = 0,05. Tukey HSD porinis palyginimas atskleidė, kad sveikatos mokslų studentai (M = 3,27; SN = 1,20) jautėsi labiau pervargę nei socialinių mokslų studentai (M = 2,71; SN = 1,14; p = 0,044). Kiti skirtumai tarp grupių porų nebuvo statistiškai reikšmingi."
+    "text": "Kaip aprašyti rezultatus\n\nPriklausomų imčių t testas parodė, kad savijautos balas po programos (M = 62,38; SN = 12,02) buvo statistiškai reikšmingai aukštesnis nei prieš programą (M = 57,90; SN = 10,37): vidutinis pokytis 4,47 (95 % PI [3,52; 5,43]), t(195) = 9,23, p &lt; 0,001, d_z = 0,66.\n\nAtkreipkite dėmesį: laisvės laipsnių skaičius lygus porų skaičiui minus vienas (čia 196 − 1 = 195). Jei kai kurie respondentai neturi vieno iš matavimų, jie į analizę neįtraukiami."
   },
   {
-    "objectID": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kai-anova-reikšminga-o-nė-viena-pora-ne",
-    "href": "posts/post-hoc-testai-po-anova/post-hoc-testai-po-anova.html#kai-anova-reikšminga-o-nė-viena-pora-ne",
-    "title": "Post-hoc testai po ANOVA: Tukey HSD ar Games–Howell?",
-    "section": "Kai ANOVA reikšminga, o nė viena pora – ne",
-    "text": "Kai ANOVA reikšminga, o nė viena pora – ne\nTaip nutinka, ypač kai grupių daug, o skirtumai nedideli: bendras testas „sujungia“ visų grupių informaciją, o poriniai palyginimai su pataisa yra konservatyvesni. Tokiu atveju sąžiningai parašykite, kad bendras skirtumas nustatytas, bet konkrečių porų išskirti nepavyko – ir nurodykite didžiausią skirtumą su jo pasikliautinuoju intervalu.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
+    "objectID": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#dažnos-klaidos",
+    "href": "posts/priklausomu-imciu-t-testas/priklausomu-imciu-t-testas.html#dažnos-klaidos",
+    "title": "Priklausomų imčių t testas: kaip palyginti matavimus prieš ir po",
+    "section": "Dažnos klaidos",
+    "text": "Dažnos klaidos\n\nNaudoti nepriklausomų imčių testą poriniams duomenims. Toks testas ignoruoja, kad matavimai susiję, ir dažniausiai „nemato“ realaus pokyčio.\nTikrinti kiekvieno matavimo normalumą atskirai. Prielaida taikoma skirtumams.\nPranešti tik p reikšmę. Pateikite vidurkius, pokytį su pasikliautinuoju intervalu ir efekto dydį.\n\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
   },
   {
-    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html",
-    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html",
-    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
+    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html",
+    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html",
+    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
     "section": "",
-    "text": "Abu koeficientai rodo dviejų kintamųjų ryšio stiprumą ir kryptį (nuo −1 iki 1), bet matuoja skirtingus dalykus:\n\nPirsono r – tiesinį ryšį tarp kiekybinių kintamųjų. Jautrus kraštutinėms reikšmėms.\nSpirmeno ρ (ro) – monotoninį ryšį: ar didėjant vienam kintamajam kitas nuosekliai didėja (ar mažėja), nebūtinai tiesiškai. Skaičiuojamas iš rangų, todėl atsparus išskirtims.\n\n\n\n\n\n\n\nRinkitės Spirmeno ρ, kai\n\n\n\n\nbent vienas kintamasis ranginis – pvz., atsakymas į Likerto teiginį;\nduomenys aiškiai nenormalūs arba yra kraštutinių reikšmių;\nryšys monotoninis, bet netiesinis (pvz., pradžioje greitai didėja, vėliau išsilygina).\n\n\n\nKai abu kintamieji – iš kelių teiginių sudaryti skalių balai, dažniausiai tinka ir Pirsono r. Abejojant naudinga apskaičiuoti abu: jei rezultatai panašūs, išvada patikima."
+    "text": "Wilcoxono ženklų rangų testas – neparametrinė priklausomų imčių t testo alternatyva. Jis taip pat lygina du tų pačių žmonių matavimus, bet nereikalauja, kad skirtumai būtų pasiskirstę normaliai.\n\n\n\n\n\n\nRinkitės Wilcoxono testą, kai\n\n\n\n\nduomenys ranginiai – pvz., atsakymai į Likerto teiginius (1–5);\nskirtumai aiškiai nenormalūs arba yra kraštutinių reikšmių;\nimtis maža ir normalumo patikrinti neįmanoma."
   },
   {
-    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#pirsonas-ar-spirmenas",
-    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#pirsonas-ar-spirmenas",
-    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
+    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kada-jį-taikyti",
+    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kada-jį-taikyti",
+    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
     "section": "",
-    "text": "Abu koeficientai rodo dviejų kintamųjų ryšio stiprumą ir kryptį (nuo −1 iki 1), bet matuoja skirtingus dalykus:\n\nPirsono r – tiesinį ryšį tarp kiekybinių kintamųjų. Jautrus kraštutinėms reikšmėms.\nSpirmeno ρ (ro) – monotoninį ryšį: ar didėjant vienam kintamajam kitas nuosekliai didėja (ar mažėja), nebūtinai tiesiškai. Skaičiuojamas iš rangų, todėl atsparus išskirtims.\n\n\n\n\n\n\n\nRinkitės Spirmeno ρ, kai\n\n\n\n\nbent vienas kintamasis ranginis – pvz., atsakymas į Likerto teiginį;\nduomenys aiškiai nenormalūs arba yra kraštutinių reikšmių;\nryšys monotoninis, bet netiesinis (pvz., pradžioje greitai didėja, vėliau išsilygina).\n\n\n\nKai abu kintamieji – iš kelių teiginių sudaryti skalių balai, dažniausiai tinka ir Pirsono r. Abejojant naudinga apskaičiuoti abu: jei rezultatai panašūs, išvada patikima."
+    "text": "Wilcoxono ženklų rangų testas – neparametrinė priklausomų imčių t testo alternatyva. Jis taip pat lygina du tų pačių žmonių matavimus, bet nereikalauja, kad skirtumai būtų pasiskirstę normaliai.\n\n\n\n\n\n\nRinkitės Wilcoxono testą, kai\n\n\n\n\nduomenys ranginiai – pvz., atsakymai į Likerto teiginius (1–5);\nskirtumai aiškiai nenormalūs arba yra kraštutinių reikšmių;\nimtis maža ir normalumo patikrinti neįmanoma."
   },
   {
-    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-interpretuoti",
-    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-interpretuoti",
-    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
-    "section": "Kaip interpretuoti",
-    "text": "Kaip interpretuoti\nStiprumas vertinamas pagal absoliučią reikšmę: iki 0,1 – nereikšmingas, 0,1–0,3 – silpnas, 0,3–0,5 – vidutinis, 0,5–0,7 – stiprus, virš 0,7 – labai stiprus ryšys. Ženklas rodo kryptį: neigiamas ρ reiškia, kad didėjant vienam kintamajam, kitas mažėja.\nKoreliacija nerodo priežastingumo – tik tai, kad kintamieji kinta kartu."
+    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-jis-veikia",
+    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-jis-veikia",
+    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
+    "section": "Kaip jis veikia?",
+    "text": "Kaip jis veikia?\n\nKiekvienam žmogui apskaičiuojamas skirtumas (antrasis matavimas − pirmasis).\nNuliniai skirtumai (niekas nepasikeitė) pašalinami.\nLikę skirtumai surikiuojami pagal absoliutų dydį ir jiems suteikiami rangai.\nAtskirai sumuojami teigiamų ir neigiamų skirtumų rangai. Jei pokyčio nėra, abi sumos turėtų būti panašios.\n\nTesto statistika paverčiama į z reikšmę (su pataisa susietiesiems rangams – Likerto duomenyse jų labai daug). Efekto dydis skaičiuojamas kaip r = |z| / √n: 0,1 – mažas, 0,3 – vidutinis, 0,5 – didelis."
   },
   {
-    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-apskaičiuoti-nemokamai",
-    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-apskaičiuoti-nemokamai",
-    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
-    "section": "Kaip apskaičiuoti nemokamai",
-    "text": "Kaip apskaičiuoti nemokamai\nNemokamame analizės įrankyje pasirinkite „Spirmeno koreliacija“ ir du kintamuosius. Jei reikia daug porų iš karto, rinkitės „Koreliacijų matrica“ ir koeficientą „Spirmeno ρ“ – gausite visą APA koreliacijų lentelę.\nIšbandyti su pavyzdiniais duomenimis →"
+    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-atlikti-testą-nemokamai",
+    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-atlikti-testą-nemokamai",
+    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
+    "section": "Kaip atlikti testą nemokamai",
+    "text": "Kaip atlikti testą nemokamai\n\nĮkelkite duomenis į nemokamą analizės įrankį, kur kiekvienas matavimas yra atskiras stulpelis.\nPasirinkite „Wilcoxono ženklų rangų testas“ ir abu matavimus.\nGausite rangų lentelę (kiek žmonių rezultatas padidėjo, sumažėjo ir nepakito), z, p ir r.\n\nIšbandyti su pavyzdiniais duomenimis →"
   },
   {
-    "objectID": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-aprašyti-rezultatus",
-    "href": "posts/spirmeno-koreliacija/spirmeno-koreliacija.html#kaip-aprašyti-rezultatus",
-    "title": "Spirmeno koreliacija: kada rinktis ρ vietoje Pirsono r",
+    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-aprašyti-rezultatus",
+    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#kaip-aprašyti-rezultatus",
+    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
     "section": "Kaip aprašyti rezultatus",
-    "text": "Kaip aprašyti rezultatus\n\nTarp nuovargio dėl studijų ir pasitenkinimo studijų programa nustatytas silpnas neigiamas statistiškai reikšmingas ryšys: Spirmeno ρ = −0,24, p &lt; 0,001, n = 200.\n\np reikšmė apskaičiuojama naudojant t aproksimaciją su n − 2 laisvės laipsniais – tai įprastas būdas, kai yra daug susietųjų rangų (Likerto duomenyse jų beveik visada daug).\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
+    "text": "Kaip aprašyti rezultatus\nPateikite medianas (ne vidurkius) ir testo statistiką:\n\nWilcoxono ženklų rangų testas parodė, kad savijautos balas po programos (Mdn = 62) buvo statistiškai reikšmingai aukštesnis nei prieš programą (Mdn = 59): z = 7,72, p &lt; 0,001, r = 0,56. Savijauta pagerėjo 140 respondentų, pablogėjo 47, nepakito 9.\n\nKaip šiame pavyzdyje, naudinga paminėti ir kryptį: kiek respondentų rezultatas pagerėjo, kiek pablogėjo ir kiek nepakito."
   },
   {
-    "objectID": "spss-alternatyva.html",
-    "href": "spss-alternatyva.html",
-    "title": "Nemokama SPSS alternatyva baigiamajam darbui",
+    "objectID": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#wilcoxono-ar-t-testas",
+    "href": "posts/wilcoxono-zenklu-rangu-testas/wilcoxono-zenklu-rangu-testas.html#wilcoxono-ar-t-testas",
+    "title": "Wilcoxono ženklų rangų testas: neparametrinis porinis palyginimas",
+    "section": "Wilcoxono ar t testas?",
+    "text": "Wilcoxono ar t testas?\nJei skirtumai pasiskirstę apytiksliai normaliai, t testas yra šiek tiek galingesnis ir jo rezultatus (vidurkių skirtumą) lengviau interpretuoti. Jei abejojate, galite atlikti abu – kai išvados sutampa, rezultatai patikimi. Svarbu tik testą pasirinkti iš anksto pagal duomenų pobūdį, o ne pagal tai, kuris duoda „geresnę“ p reikšmę.\n\n\n\n  Reikia pagalbos su savo duomenimis?\n  Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.\n  \n    Susisiekti\n    Išbandyti nemokamą analizę"
+  },
+  {
+    "objectID": "straipsniai.html",
+    "href": "straipsniai.html",
+    "title": "Straipsniai apie statistiką",
     "section": "",
-    "text": "SPSS licencija brangi, o išmokti ją naudoti – dar brangiau, ypač kai darbo pateikimo terminas jau artėja. Statistikas.lt Analizė – nemokamas, lietuviškas įrankis, skirtas būtent tam, ko reikia daugumai bakalauro ir magistro darbų su klausimynu: nuo duomenų failo iki APA lentelių ir parašyto metodų aprašo.\nPradėti analizę nemokamai →\n\nVisas baigiamojo darbo kelias\n\nĮkelkite duomenis – CSV, Excel (.xlsx) arba SPSS (.sav) failą. Iš .sav failo perkeliami kintamųjų pavadinimai, reikšmių etiketės (1 = „Vyras“) ir trūkstamų reikšmių kodai.\nParuoškite duomenis – perkoduokite atvirkštinius teiginius, apskaičiuokite skalių balus, sugrupuokite amžių, atrinkite atvejus. Kiekvienas žingsnis aprašomas sakiniu, kuris pateks į metodų dalį.\nPatikrinkite skalių patikimumą – Cronbacho α su teiginių statistika. Neperkoduotą teiginį įrankis pastebės pats ir pasiūlys jį perkoduoti.\nAprašykite imtį – „1 lentelė“ su demografija pagal grupes.\nAtlikite testus – grupių palyginimus, koreliacijas, regresiją. Prielaidos tikrinamos automatiškai, o netinkant – pasiūlomas tinkamesnis testas.\nAtsisiųskite Word ataskaitą – APA lentelės, diagramos, rezultatų aprašai ir vientisas „Duomenų analizės“ skyrius su literatūros sąrašu.\n\n\n\nKą galima atlikti\n\n\n\nUžduotis\nMetodai\n\n\n\n\nAprašyti imtį\n„1 lentelė“, aprašomoji statistika, dažnių lentelės\n\n\nSkalių patikimumas\nCronbacho α, standartizuotas α, teiginio ir skalės koreliacijos, α pašalinus teiginį\n\n\nPalyginti dvi grupes\nNepriklausomų imčių (Welch’o) t testas, Mann–Whitney U testas\n\n\nPalyginti du matavimus\nPriklausomų imčių t testas, Wilcoxono ženklų rangų testas\n\n\nPalyginti 3+ grupes\nANOVA su Tukey HSD / Games–Howell, Kruskal–Wallis su Dunno testu\n\n\nRyšiai\nPirsono ir Spirmeno koreliacija, APA koreliacijų matrica, chi kvadrato testas\n\n\nPrognozavimas\nTiesinė ir daugialypė regresija, logistinė regresija\n\n\n\n\n\nKuo skiriasi nuo SPSS\n\n\n\n\n\n\n\n\n\nSPSS\nStatistikas.lt Analizė\n\n\n\n\nKaina\nMokama licencija\nNemokamai\n\n\nDiegimas\nPrograma kompiuteryje\nVeikia naršyklėje\n\n\nKalba\nAnglų (dalinis vertimas)\nLietuvių\n\n\nDuomenų privatumas\nDuomenys jūsų kompiuteryje\nDuomenys lieka jūsų naršyklėje – niekur nesiunčiami\n\n\nRezultatai\nLentelės, kurias reikia perrašyti\nAPA lentelės Word faile ir rezultatų aprašai sakiniais\n\n\nMetodų aprašas\nRašote patys\nSugeneruojamas pagal atliktas analizes\n\n\nTesto pasirinkimas\nTurite žinoti patys\nPagalbininkas „Padėkite pasirinkti“ ir automatinė prielaidų patikra\n\n\nMetodų pasirinkimas\nLabai platus\nDažniausi baigiamųjų darbų metodai\n\n\n\nBūkime sąžiningi: SPSS moka daug daugiau. Jei jūsų darbui reikia faktorinės analizės, pakartotinių matavimų ANOVA, mediacijos ar kitų sudėtingesnių modelių, šiame įrankyje jų (kol kas) nėra – tokiu atveju parašykite, padėsiu.\n\n\nAr rezultatais galima pasitikėti?\nKiekvieno testo rezultatai automatiškai tikrinami su R statistikos programa – standartinėmis funkcijomis (t.test, aov, TukeyHSD, kruskal.test, cor.test ir kt.) apskaičiuotos reikšmės turi sutapti bent iki keturių skaitmenų po kablelio. Kai metodas turi kelis variantus (pvz., p reikšmės aproksimacija), pasirinktas variantas nurodomas rezultatuose ir metodų dalyje.\n\n\nDažni klausimai\nAr galiu atidaryti SPSS failą, kurį gavau iš vadovo? Taip – įkelkite .sav failą. Palaikomi įprasti ir suspausti .sav failai; .zsav failus SPSS programoje išsaugokite kaip įprastą .sav. Norite pirmiausia išbandyti? Atsisiųskite pavyzdinį .sav failą (sintetinė 200 studentų apklausa).\nAr mano duomenys kur nors siunčiami? Ne. Visi skaičiavimai vyksta jūsų naršyklėje. Neužbaigtas darbas automatiškai išsaugomas tik šioje naršyklėje, o mygtuku „Išsaugoti projektą“ galite atsisiųsti failą ir vėliau tęsti kitame kompiuteryje.\nKaip cituoti įrankį? Citata automatiškai įtraukiama į Word ataskaitos literatūros sąrašą: Statistikas.lt. (2026). Statistikas.lt Analizė: nemokama statistinė analizė naršyklėje [Kompiuterinė programa]. https://statistikas.lt/analize/\nPradėti analizę nemokamai →"
+    "text": "Norite patys išmokti statistikos? Periodiškai dalinuosi straipsniais, kaip savarankiškai dirbti su duomenimis.\n\n\n\n\n\n\nTurite klausimą?\n\n\n\nJei nerandate atsakymo į savo klausimą, susisiekite su manimi – galbūt tai bus naujo straipsnio tema!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip atlikti išgyvenamumo analizę?\n\n\n\nstatistika\n\n\nišgyvenamumo-analizė\n\n\nR\n\n\n\nKaplan-Meier kreivės, log-rank testas ir Cox regresija su R: kaip analizuoti laiką iki įvykio, kai dalis stebėjimų dar nesibaigė, ir kaip teisingai pateikti rezultatus.\n\n\n\n2026-10-25\n\n\n\n\n\n\n\n\n\n\n\n\nKaip apskaičiuoti Cronbacho alfa (α)?\n\n\n\nstatistika\n\n\nklausimynai\n\n\npatikimumas\n\n\n\nCronbacho α parodo, ar klausimyno skalės teiginiai matuoja tą patį. Kaip jį apskaičiuoti be SPSS, kaip interpretuoti ir kaip aprašyti baigiamajame darbe.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nKoreliacijų matrica pagal APA: kaip ją sudaryti baigiamajam darbui\n\n\n\nstatistika\n\n\nkoreliacija\n\n\nAPA\n\n\n\nKaip sudaryti APA stiliaus koreliacijų lentelę su vidurkiais, standartiniais nuokrypiais ir reikšmingumo žvaigždutėmis – be SPSS ir rankinio formatavimo.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nPost-hoc testai po ANOVA: Tukey HSD ar Games–Howell?\n\n\n\nstatistika\n\n\nANOVA\n\n\npost-hoc\n\n\n\nANOVA pasako, kad grupės skiriasi, bet ne kurios. Kaip pasirinkti post-hoc testą (Tukey HSD, Games–Howell, Dunn) ir aprašyti porinius palyginimus.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nPriklausomų imčių t testas: kaip palyginti matavimus prieš ir po\n\n\n\nstatistika\n\n\nt-testas\n\n\npalyginimas\n\n\n\nKada taikyti priklausomų (porinių) imčių t testą, kaip patikrinti prielaidas, apskaičiuoti efekto dydį ir aprašyti rezultatus pagal APA.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nSpirmeno koreliacija: kada rinktis ρ vietoje Pirsono r\n\n\n\nstatistika\n\n\nkoreliacija\n\n\nneparametriniai-testai\n\n\n\nSpirmeno ranginė koreliacija tinka Likerto skalėms ir nenormaliems duomenims. Kada ją taikyti, kaip interpretuoti ir aprašyti.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nWilcoxono ženklų rangų testas: neparametrinis porinis palyginimas\n\n\n\nstatistika\n\n\nneparametriniai-testai\n\n\npalyginimas\n\n\n\nKada vietoje priklausomų imčių t testo rinktis Wilcoxono ženklų rangų testą, kaip jį atlikti ir aprašyti su efekto dydžiu r.\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n5 dalykai apie p reikšmę, kurių nepasako vadovėlis\n\n\n\nstatistika\n\n\np reikšmės\n\n\nR\n\n\n\np reikšmė svyruoja nuo tyrimo iki tyrimo, jų negalima lyginti tarpusavyje, o tūkstantis p reikšmių pasako daugiau nei viena. Penkios pamokos, kurios padeda nepersistengti su…\n\n\n\n2026-10-20\n\n\n\n\n\n\n\n\n\n\n\n\nAr AI gali atlikti statistinę analizę?\n\n\n\nAI\n\n\nstatistika\n\n\n\nChatGPT, Gemini ar Claude jau gali atlikti statistinę analizę. Kada to užtenka, o kada vis dar reikia statistiko patikrinti metodą, prielaidas ir išvadas?\n\n\n\n2026-07-05\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip pasirinkti statistinį testą? Paprastas gidas\n\n\n\nstatistika\n\n\npradedantiesiems\n\n\nR\n\n\n\nNežinote, ar rinktis t-testą, ANOVA, ar chi-kvadrato testą? Atsakykite į tris klausimus apie savo duomenis ir šis gidas parodys, kuris testas tinka jūsų tyrimui.\n\n\n\n2026-07-04\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip apskaičiuoti imties dydį?\n\n\n\nstatistika\n\n\nimties-dydis\n\n\nR\n\n\n\nKiek tiriamųjų reikia jūsų tyrimui? Sužinokite, kas yra statistinė galia, efekto dydis ir kaip apskaičiuoti imties dydį su R.\n\n\n\n2026-06-26\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKą iš tikrųjų reiškia p reikšmė?\n\n\n\nstatistika\n\n\npradedantiesiems\n\n\nR\n\n\n\np &lt; 0,05 — ir kas toliau? Paaiškiname, ką p reikšmė reiškia, ko ji nereiškia ir kodėl statistinis reikšmingumas nėra tas pats, kas praktinė svarba.\n\n\n\n2026-06-12\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip sukurti boxplot su R? 4 būdai\n\n\n\nR\n\n\nvizualizacija\n\n\nggplot2\n\n\ntidyplots\n\n\n\nStačiakampė diagrama (boxplot) yra vienas populiariausių būdų vizualizuoti duomenų pasiskirstymą. Šiame straipsnyje parodysiu, kaip sukurti boxplot naudojant base R…\n\n\n\n2026-02-08\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKada rinktis Kruskal-Wallis testą?\n\n\n\nstatistika\n\n\nneparametriniai-testai\n\n\nR\n\n\n\nKruskal-Wallis testas yra neparametrinis testas palyginti 3 arba daugiau grupių. Sužinokite, kada ir kaip jį taikyti.\n\n\n\n2023-06-04\n\n\n\n\n\n\n\n\n\n\n\n\nKaip atlikti Chi-kvadrato testą?\n\n\n\nstatistika\n\n\nkategoriniai-duomenys\n\n\nR\n\n\n\nChi-kvadrato testas naudojamas kategoriniams kintamiesiems. Sužinokite, kada ir kaip jį taikyti.\n\n\n\n2023-05-20\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaip naudoti Stjudento t-testą?\n\n\n\nstatistika\n\n\nt-testas\n\n\nR\n\n\n\nPalyginti dviejų imčių vidurkius yra standartinė užduotis atliekant tyrimus. Sužinokite, kaip ir kada taikyti Stjudento t-testą.\n\n\n\n2023-04-22\n\n\n\n\n\n\n\n\n\n\n\n\nKada rinktis Mann-Whitney testą?\n\n\n\nstatistika\n\n\nneparametriniai-testai\n\n\nR\n\n\n\nO ne, surinkome duomenis, kurie nepasiskirsto pagal normalųjį skirstinį! Sužinokite, kada ir kaip taikyti Mann-Whitney testą.\n\n\n\n2023-04-17\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKada rinktis ANOVA?\n\n\n\nstatistika\n\n\nANOVA\n\n\nR\n\n\n\nANOVA galima rinktis tokiu atveju, kai turime 3 arba daugiau kategorijų. Sužinokite, kaip atlikti ir interpretuoti ANOVA testą.\n\n\n\n2023-04-15\n\n\n\n\n\n\n\n\n\n\n\n\nKaip patikrinti tolydžius duomenis?\n\n\n\nduomenų-paruošimas\n\n\nR\n\n\npradedantiesiems\n\n\n\nPrieš atliekant statistinę analizę, svarbu patikrinti duomenų kokybę. Šiame straipsnyje apžvelgsime, kaip tai padaryti.\n\n\n\n2023-03-10\n\n\n\n\n\n\n\n\n\n\n\n\nKaip koduoti duomenis?\n\n\n\nduomenų-paruošimas\n\n\nR\n\n\npradedantiesiems\n\n\n\nDuomenų kodavimas yra svarbus žingsnis prieš statistinę analizę. Sužinokite, kaip teisingai koduoti kintamuosius.\n\n\n\n2023-02-15\n\n\n\n\n\n\n\n\nAtitinkančių elementų nerasta"
   },
   {
     "objectID": "posts/kaip-pasirinkti-statistini-testa/kaip-pasirinkti-statistini-testa.html",

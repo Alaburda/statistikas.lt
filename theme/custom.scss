@@ -953,7 +953,7 @@ h2, .h2 {
 // ============================================
 .home-sample {
   display: grid;
-  grid-template-columns: 1.68fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   align-items: start;
 
@@ -965,7 +965,15 @@ h2, .h2 {
     margin: 0;
   }
 
-  a {
+  figcaption a {
+    color: $ink;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { color: $cobalt; }
+  }
+
+  figure > a {
     display: block;
     background: white;
     border: $border solid $ink;
@@ -980,8 +988,9 @@ h2, .h2 {
   }
 
   figcaption {
-    margin-top: 0.7rem;
-    font-size: 0.9rem;
+    margin-top: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.45;
     color: $ink-2;
   }
 }

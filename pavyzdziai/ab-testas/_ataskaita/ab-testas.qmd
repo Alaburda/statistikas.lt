@@ -1,0 +1,354 @@
+---
+title: "Naujas krepšelio puslapis: ar jis padidino pardavimus?"
+subtitle: "Elektroninės parduotuvės A/B testo analizė (sugeneruoti duomenys)"
+author: "Paulius Alaburda, statistikas.lt"
+date: "2026-11-27"
+date-format: long
+lang: lt
+bibliography: saltiniai.bib
+format:
+  docx:
+    reference-doc: reference.docx
+    toc: true
+    toc-title: "Turinys"
+    number-sections: true
+    fig-dpi: 300
+  html:
+    embed-resources: true
+    css: report.css
+    toc: true
+    toc-title: "Turinys"
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    fig-width: 6.3
+    fig-height: 3.9
+---
+
+```{r}
+#| label: setup
+library(statistikas)
+library(ggplot2)
+set_lang("lt")
+theme_gtsummary_statistikas()
+theme_set(theme_statistikas(base_family = "Times New Roman"))
+
+# Svetainės puslapiui (../index.qmd) išsaugomi ir keli grafikai PNG formatu
+web_png <- function(plot, name, width = 7, height = 4.3) {
+  ggsave(file.path("..", name), plot, width = width, height = height, dpi = 200,
+         device = ragg::agg_png, bg = "white")
+}
+
+s <- read.csv(gzfile("data/sesijos.csv.gz"), encoding = "UTF-8", stringsAsFactors = FALSE)
+s$data <- as.Date(s$data)
+start <- min(s$data)
+d <- data.frame(
+  grupe = factor(s$grupe, levels = c("A", "B"), labels = c("A: senas puslapis", "B: naujas puslapis")),
+  irenginys = factor(s$irenginys, levels = c("Telefonas", "Kompiuteris", "Planšetė")),
+  lankytojas = factor(s$lankytojas, levels = c("Naujas", "Grįžtantis")),
+  saltinis = factor(s$saltinis, levels = c("Paieška", "Reklama", "Naujienlaiškis", "Tiesioginis")),
+  savaite = factor(as.integer(s$data - start) %/% 7 + 1),
+  data = s$data,
+  pirko = s$pirko,
+  pajamos = s$pajamos
+)
+A <- d$grupe == levels(d$grupe)[1]
+B <- !A
+
+n_total <- nrow(d)
+n_weeks <- nlevels(d$savaite)
+promo_week <- 5
+promo_from <- start + 7 * (promo_week - 1)
+date_lt <- function(x) format(x, "%Y-%m-%d")
+pct <- function(x, digits = 1) paste0(fmt_num(100 * x, digits), " %")
+eur <- function(x, digits = 2) paste0(fmt_num(x, digits), " €")
+# Tipografinis minuso ženklas, pliuso ženklas pokyčiams ir intervalai su kabliataškiu
+minus <- function(x) gsub("-", "−", x, fixed = TRUE)
+signed <- function(x, digits = 1) paste0(ifelse(x > 0, "+", ""), minus(fmt_num(x, digits)))
+ci <- function(lo, hi, digits = 1) minus(paste0(fmt_num(lo, digits), "; ", fmt_num(hi, digits)))
+
+# Santykinis konversijos pokytis (B / A − 1) su 95 % PI log skalėje
+rel_change <- function(y, g) {
+  x <- tapply(y, g, sum); n <- tapply(y, g, length); p <- x / n
+  lrr <- log(p[[2]] / p[[1]]); se <- sqrt((1 - p[[1]]) / x[[1]] + (1 - p[[2]]) / x[[2]])
+  c(rel = exp(lrr) - 1, lo = exp(lrr - 1.96 * se) - 1, hi = exp(lrr + 1.96 * se) - 1,
+    pA = p[[1]], pB = p[[2]], n = sum(n))
+}
+
+# Pagrindiniai rodikliai
+conv <- tapply(d$pirko, d$grupe, mean)
+x_conv <- tapply(d$pirko, d$grupe, sum)
+n_grp <- table(d$grupe)
+rc <- rel_change(d$pirko, d$grupe)
+p_conv <- prop.test(x_conv, n_grp)$p.value
+aov_t <- t.test(pajamos ~ grupe, data = d[d$pirko == 1, ])
+aov <- tapply(d$pajamos[d$pirko == 1], d$grupe[d$pirko == 1], mean)
+rpv_t <- t.test(pajamos ~ grupe, data = d)
+rpv <- tapply(d$pajamos, d$grupe, mean)
+rpv_diff <- rpv[[2]] - rpv[[1]]
+rpv_ci <- -rev(rpv_t$conf.int)   # t.test skaičiuoja A − B; mums reikia B − A
+```
+
+# Santrauka {.unnumbered}
+
+```{r}
+#| label: santrauka
+srm_p <- chisq.test(n_grp)$p.value
+wk <- aggregate(pirko ~ savaite + grupe, d, mean)
+conv_promo <- mean(d$pirko[d$savaite == promo_week])
+conv_other <- mean(d$pirko[d$savaite != promo_week])
+sessions_year <- n_total / n_weeks * 52
+year_gain <- rpv_diff * sessions_year
+year_ci <- rpv_ci * sessions_year
+```
+
+**Klausimas.** Parduotuvė sukūrė naują krepšelio ir apmokėjimo puslapį. Ar jis padidino pirkimų skaičių ir pajamas, ar spalio pardavimų šuolis – tik rudens akcijos nuopelnas?
+
+**Duomenys.** `r fmt_num(n_total, 0)` sesijos per `r n_weeks` savaites (`r date_lt(start)` – `r date_lt(max(d$data))`). Kiekviena sesija atsitiktinai nukreipta į seną (A) arba naują (B) krepšelio puslapį.
+
+**Pagrindiniai rezultatai.**
+
+- Naujame puslapyje pirko `r pct(conv[[2]], 2)` sesijų, sename – `r pct(conv[[1]], 2)`: konversija padidėjo `r fmt_num(100 * rc[["rel"]], 1)` % (95 % PI `r ci(100 * rc[["lo"]], 100 * rc[["hi"]])` %, `r fmt_p(p_conv, prefix = TRUE)`).
+- Vidutinis krepšelis naujame puslapyje buvo `r eur(abs(aov[[2]] - aov[[1]]))` mažesnis, todėl pajamos vienai sesijai augo mažiau nei pirkimų skaičius: `r signed(rpv_diff, 3)` € (95 % PI `r ci(rpv_ci[1], rpv_ci[2], 3)` €).
+- Pardavimų šuolis `r promo_week`-ąją savaitę buvo abiejose grupėse: jį lėmė rudens akcija, o ne naujas puslapis. Naujo puslapio pranašumas išliko visas `r n_weeks` savaites.
+- Naujiems lankytojams naujas puslapis padėjo labiau nei grįžtantiems, ko ir galima tikėtis panaikinus privalomą registraciją. Tai verta patvirtinti atskiru testu.
+
+**Rekomendacija.** Naują puslapį įdiegti visiems lankytojams: jis reikšmingai padidino pirkimų skaičių, o pajamų vienai sesijai greičiausiai nesumažino. Tikėtina nauda – apie `r fmt_num(round(year_gain, -3), 0)` € papildomų pajamų per metus, tačiau neapibrėžtumas didelis (95 % PI nuo `r minus(fmt_num(round(year_ci[1], -3), 0))` iki `r fmt_num(round(year_ci[2], -3), 0)` €). Pirmąjį mėnesį po įdiegimo verta stebėti vidutinę krepšelio vertę.
+
+# Duomenys ir metodai
+
+## Testo dizainas
+
+Testas vyko `r date_lt(start)` – `r date_lt(max(d$data))` (`r n_weeks` pilnas savaites, kad kiekviena savaitės diena būtų atstovaujama vienodai). Kiekviena sesija, kurioje lankytojas atidarė krepšelį, atsitiktinai su tikimybe 50 % buvo nukreipta į seną (A) arba naują (B) krepšelio ir apmokėjimo puslapį. Naujame puslapyje apmokėjimas sutrumpintas nuo trijų žingsnių iki vieno, o registracija tapo neprivaloma. `r promo_week`-ąją savaitę (`r date_lt(promo_from)` – `r date_lt(promo_from + 6)`) parduotuvėje vyko rudens akcija, kuri abiem grupėms galiojo vienodai.
+
+## Rodikliai
+
+Prieš testą sutarta, kad sprendimas bus priimamas pagal **konversiją**, o pajamų rodikliai padės įvertinti, kiek tai verta.
+
+- **Konversija** (pagrindinis rodiklis) – sesijų, kuriose įvykdytas pirkimas, dalis.
+- **Vidutinė krepšelio vertė** – vidutinė vieno pirkimo suma eurais.
+- **Pajamos vienai sesijai** – visos pajamos, padalytos iš sesijų skaičiaus. Šis rodiklis jungia abu ankstesnius.
+
+## Statistinė analizė
+
+Pirmiausia patikrinta, ar sesijos tarp grupių pasiskirstė 50:50 (chi kvadrato testas); nuo laukiamo santykio nukrypęs padalijimas (angl. *sample ratio mismatch*) dažniausiai reiškia techninę klaidą ir daro rezultatus nepatikimus [@fabijan2019; @kohavi2020]. Konversija grupėse palyginta chi kvadrato testu; pateikiamas santykinis pokytis (B / A − 1) su 95 % pasikliautinuoju intervalu (PI), apskaičiuotu logaritminėje skalėje. Vidutinė krepšelio vertė ir pajamos vienai sesijai palygintos Welch t testu: nors pajamų pasiskirstymas asimetriškas, esant tūkstančiams stebėjimų vidurkių palyginimas yra patikimas.
+
+Tikslesniam įverčiui taikyta logistinė regresija, įtraukiant įrenginį, lankytojo tipą, srauto šaltinį ir savaitę. Atsitiktinio suskirstymo tyrime šie veiksniai rezultato neiškreipia, bet sumažina neapibrėžtumą. Poveikio skirtumai pogrupiuose (įrenginys, lankytojo tipas, srauto šaltinis) vertinti sąveikos nariu tikėtinumų santykio testu. Statistinio reikšmingumo lygmuo α = 0,05. Analizė atlikta R `r paste(R.version$major, R.version$minor, sep = ".")` programa.
+
+# Rezultatai
+
+## Ar srautas padalytas teisingai
+
+A grupei teko `r fmt_num(n_grp[[1]], 0)`, B grupei – `r fmt_num(n_grp[[2]], 0)` sesijos (`r pct(n_grp[[2]] / n_total, 2)` visų sesijų; chi kvadrato testas `r fmt_p(srm_p, prefix = TRUE)`). Padalijimas atitinka planuotą 50:50 santykį, o įrenginių, lankytojų tipų ir srauto šaltinių pasiskirstymas grupėse beveik vienodas (1 lentelė). Vadinasi, grupės palyginamos, o skirtumus tarp jų galima priskirti puslapiui.
+
+```{r}
+#| label: lentele-1
+gtsummary::tbl_summary(
+  d[, c("grupe", "irenginys", "lankytojas", "saltinis")],
+  by = grupe,
+  label = list(irenginys = "Įrenginys", lankytojas = "Lankytojas", saltinis = "Srauto šaltinis")
+) |>
+  gtsummary::add_overall(last = TRUE) |>
+  as_apa_flextable(number = 1, title = "Sesijų pasiskirstymas grupėse",
+                   note = "Sesija – vienas lankytojo apsilankymas, kurio metu buvo atidarytas krepšelis.")
+```
+
+## Konversija ir pajamos
+
+```{r}
+#| label: lentele-2
+fmt_ci_row <- function(est, lo, hi, digits, unit = "") {
+  paste0(signed(est, digits), unit, " (", ci(lo, hi, digits), ")")
+}
+t2 <- data.frame(
+  Rodiklis = c("Sesijos", "Pirkimai", "Konversija, %", "Vidutinė krepšelio vertė, €", "Pajamos vienai sesijai, €"),
+  a = c(fmt_num(n_grp[[1]], 0), fmt_num(x_conv[[1]], 0), fmt_num(100 * conv[[1]], 2),
+        fmt_num(aov[[1]], 2), fmt_num(rpv[[1]], 3)),
+  b = c(fmt_num(n_grp[[2]], 0), fmt_num(x_conv[[2]], 0), fmt_num(100 * conv[[2]], 2),
+        fmt_num(aov[[2]], 2), fmt_num(rpv[[2]], 3)),
+  skirtumas = c("", "",
+                fmt_ci_row(100 * (conv[[2]] - conv[[1]]), 100 * (conv[[2]] - conv[[1]]) - 196 * sqrt(sum(conv * (1 - conv) / n_grp)),
+                           100 * (conv[[2]] - conv[[1]]) + 196 * sqrt(sum(conv * (1 - conv) / n_grp)), 2),
+                fmt_ci_row(aov[[2]] - aov[[1]], -aov_t$conf.int[2], -aov_t$conf.int[1], 2),
+                fmt_ci_row(rpv_diff, rpv_ci[1], rpv_ci[2], 3)),
+  santykinis = c("", "", paste0(signed(100 * rc[["rel"]]), " %"),
+                 paste0(signed(100 * (aov[[2]] / aov[[1]] - 1)), " %"),
+                 paste0(signed(100 * (rpv[[2]] / rpv[[1]] - 1)), " %")),
+  p = c("", "", fmt_p(p_conv), fmt_p(aov_t$p.value), fmt_p(rpv_t$p.value)),
+  check.names = FALSE
+)
+names(t2) <- c("Rodiklis", "A: senas", "B: naujas", "Skirtumas B − A (95 % PI)", "Santykinis pokytis", "p reikšmė")
+as_apa_flextable(t2, number = 2, title = "Pagrindiniai rodikliai pagal grupę",
+                 note = "Konversija palyginta chi kvadrato testu, vidutinė krepšelio vertė ir pajamos vienai sesijai – Welch t testu. Vidutinė krepšelio vertė apskaičiuota iš sesijų, kuriose įvykdytas pirkimas.")
+```
+
+Naujame puslapyje pirko `r pct(conv[[2]], 2)`, sename – `r pct(conv[[1]], 2)` sesijų (2 lentelė). Tai `r fmt_num(x_conv[[2]] - x_conv[[1]] * n_grp[[2]] / n_grp[[1]], 0)` papildomų pirkimų per testo laikotarpį, arba `r fmt_num(100 * rc[["rel"]], 1)` % daugiau (95 % PI `r ci(100 * rc[["lo"]], 100 * rc[["hi"]])` %). Skirtumas statistiškai reikšmingas.
+
+Vidutinis krepšelis naujame puslapyje buvo `r eur(abs(aov[[2]] - aov[[1]]))` (`r fmt_num(abs(100 * (aov[[2]] / aov[[1]] - 1)), 1)` %) mažesnis. Tikėtinas paaiškinimas: supaprastintas apmokėjimas padėjo užbaigti pirkimą tiems, kurie pirko vieną ar dvi prekes ir anksčiau dažniau pasiduodavo. Dėl to pajamos vienai sesijai augo mažiau nei pirkimų skaičius (`r signed(100 * (rpv[[2]] / rpv[[1]] - 1))` %), ir šis pokytis statistiškai nereikšmingas (`r fmt_p(rpv_t$p.value, prefix = TRUE)`). Kitaip tariant, naujas puslapis tikrai padidino pirkimų skaičių, o pajamas greičiausiai padidino, bet nedaug.
+
+## Akcijos savaitė: kodėl paprastas „prieš ir po“ palyginimas klaidintų
+
+```{r}
+#| label: savaites
+wilson <- function(x, n) {
+  z <- 1.96; p <- x / n
+  c((p + z^2 / (2 * n) - z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2))) / (1 + z^2 / n),
+    (p + z^2 / (2 * n) + z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2))) / (1 + z^2 / n))
+}
+wk <- do.call(rbind, lapply(split(d, list(d$savaite, d$grupe)), function(g) {
+  w <- wilson(sum(g$pirko), nrow(g))
+  data.frame(savaite = as.integer(as.character(g$savaite[1])), grupe = g$grupe[1],
+             conv = mean(g$pirko), lo = w[1], hi = w[2])
+}))
+wk_rel <- sapply(split(d, d$savaite), function(g) rel_change(g$pirko, g$grupe)[["rel"]])
+p_week_int <- anova(glm(pirko ~ grupe + savaite, binomial, d),
+                    glm(pirko ~ grupe * savaite, binomial, d), test = "LRT")[2, "Pr(>Chi)"]
+```
+
+Konversija `r promo_week`-ąją savaitę abiejose grupėse buvo apie `r fmt_num(100 * (conv_promo / conv_other - 1), 0)` % didesnė nei kitomis savaitėmis (1 pav.). Jei parduotuvė būtų tiesiog pakeitusi puslapį visiems lankytojams akcijos pradžioje, šį šuolį būtų lengva palaikyti naujo puslapio nuopelnu. A/B testas atskiria šiuos du poveikius: akcija pakėlė abi grupes, o naujas puslapis buvo pranašesnis kiekvieną savaitę (santykinis pokytis savaitėmis nuo `r signed(100 * min(wk_rel))` iki `r signed(100 * max(wk_rel))` %). Poveikio dydis savaitėmis statistiškai reikšmingai nesiskyrė (sąveikos `r fmt_p(p_week_int, prefix = TRUE)`), todėl nėra ženklų, kad pranašumas išblėstų, kai lankytojai pripranta prie naujovės.
+
+```{r}
+#| label: pav-1
+#| fig-cap: "1 pav. Konversija kiekvieną testo savaitę pagal grupę (95 % PI)"
+pct_lab <- scales::label_percent(accuracy = 0.1, decimal.mark = ",", suffix = " %")
+wk_labels <- paste0(seq_len(n_weeks), " sav.\n", format(start + 7 * (seq_len(n_weeks) - 1), "%m-%d"))
+p_wk <- ggplot(wk, aes(savaite, conv, colour = grupe)) +
+  annotate("rect", xmin = promo_week - 0.45, xmax = promo_week + 0.45, ymin = -Inf, ymax = Inf,
+           fill = "#F1EFEA") +
+  annotate("text", x = promo_week, y = max(wk$hi) + 0.0012, label = "Rudens akcija",
+           size = 3.2, family = "Times New Roman", colour = "#4A4741") +
+  geom_errorbar(aes(ymin = lo, ymax = hi), width = 0, linewidth = 0.6,
+                position = position_dodge(width = 0.35)) +
+  geom_point(size = 2.3, position = position_dodge(width = 0.35)) +
+  scale_colour_statistikas(name = NULL) +
+  scale_x_continuous(breaks = seq_len(n_weeks), labels = wk_labels) +
+  scale_y_continuous(labels = pct_lab) +
+  labs(x = NULL, y = "Konversija") +
+  theme(legend.position = "top")
+p_wk
+web_png(p_wk, "ab-testas-savaites.png")
+```
+
+## Pakoreguotas įvertis
+
+```{r}
+#| label: modelis
+m <- glm(pirko ~ grupe + irenginys + lankytojas + saltinis + savaite, data = d, family = binomial)
+or_b <- exp(coef(m)[[2]])
+ci_b <- exp(confint.default(m)[2, ])
+p_b <- summary(m)$coefficients[2, 4]
+```
+
+Įvertinus įrenginį, lankytojo tipą, srauto šaltinį ir savaitę, naujo puslapio pirkimo šansų santykis buvo `r fmt_num(or_b, 2)` (95 % PI `r fmt_num(ci_b[1], 2)`–`r fmt_num(ci_b[2], 2)`, `r fmt_p(p_b, prefix = TRUE)`; 3 lentelė), t. y. beveik toks pat kaip ir be koregavimo. Stipriausiai pirkimo tikimybę lėmė įrenginys ir lankytojo tipas: kompiuteriu ir grįžtantys lankytojai pirko gerokai dažniau.
+
+```{r}
+#| label: lentele-3
+gtsummary::tbl_regression(
+  m, exponentiate = TRUE,
+  label = list(grupe = "Krepšelio puslapis", irenginys = "Įrenginys", lankytojas = "Lankytojas",
+               saltinis = "Srauto šaltinis", savaite = "Testo savaitė")
+) |>
+  as_apa_flextable(number = 3, title = "Pirkimo tikimybės veiksniai (logistinė regresija)",
+                   note = paste0("Modelis apima ", fmt_num(nobs(m), 0), " sesijas. Palyginimo kategorijos: senas puslapis, telefonas, naujas lankytojas, paieška, 1 savaitė."))
+```
+
+## Poveikis pogrupiuose
+
+```{r}
+#| label: pogrupiai
+sub_int <- function(var) {
+  f0 <- glm(reformulate(c("grupe", var), "pirko"), data = d, family = binomial)
+  f1 <- glm(reformulate(paste0("grupe*", var), "pirko"), data = d, family = binomial)
+  anova(f0, f1, test = "LRT")[2, "Pr(>Chi)"]
+}
+groups <- list("Įrenginys" = "irenginys", "Lankytojas" = "lankytojas", "Srauto šaltinis" = "saltinis")
+forest <- do.call(rbind, lapply(names(groups), function(g) {
+  var <- groups[[g]]
+  rows <- do.call(rbind, lapply(levels(d[[var]]), function(l) {
+    dd <- d[d[[var]] == l, ]
+    rel_change(dd$pirko, dd$grupe)
+  }))
+  header <- data.frame(grupe = g, lygis = g, rel = NA, lo = NA, hi = NA, pA = NA, pB = NA, n = NA,
+                       p_int = sub_int(var), antraste = TRUE)
+  rbind(header, data.frame(grupe = g, lygis = levels(d[[var]]), rows, p_int = NA, antraste = FALSE,
+                           row.names = NULL))
+}))
+forest <- rbind(data.frame(grupe = "Visi", lygis = "Visos sesijos", t(rel_change(d$pirko, d$grupe)),
+                           p_int = NA, antraste = TRUE), forest)
+forest$eil <- rev(seq_len(nrow(forest)))
+forest$etikete <- ifelse(forest$antraste & forest$grupe != "Visi",
+                         paste0(forest$lygis, " (sąveikos ", fmt_p(forest$p_int, prefix = TRUE), ")"),
+                         paste0(ifelse(forest$antraste, "", "   "), forest$lygis, " (n = ", fmt_num(forest$n, 0), ")"))
+p_int_of <- function(g) forest$p_int[forest$grupe == g & forest$antraste]
+rel_of <- function(l) forest$rel[!forest$antraste & forest$lygis == l]
+n_sub_tests <- length(groups)
+```
+
+Aiškiausias skirtumas – tarp naujų ir grįžtančių lankytojų (2 pav.). Naujiems lankytojams naujas puslapis konversiją padidino `r fmt_num(100 * rel_of("Naujas"), 1)` %, o grįžtantiems beveik nepakeitė (`r signed(100 * rel_of("Grįžtantis"))` %; sąveikos `r fmt_p(p_int_of("Lankytojas"), prefix = TRUE)`). Tai dera su tuo, kas pakeista: registracija tapo neprivaloma, o tai svarbu pirmą kartą perkantiems, nes grįžtantys lankytojai dažniausiai jau turi paskyrą. Telefonuose poveikis taip pat atrodo didesnis (`r fmt_num(100 * rel_of("Telefonas"), 1)` %) nei kompiuteriuose (`r fmt_num(100 * rel_of("Kompiuteris"), 1)` %), bet šis skirtumas gali būti atsitiktinis (sąveikos `r fmt_p(p_int_of("Įrenginys"), prefix = TRUE)`).
+
+Vis dėlto pogrupiai tikrinti pagal `r n_sub_tests` požymius, todėl bent vienas „reikšmingas“ rezultatas galėjo pasitaikyti atsitiktinai: pritaikius Bonferroni pataisą, reikšmingumo riba būtų `r fmt_num(0.05 / n_sub_tests, 3)`, ir naujų bei grįžtančių lankytojų skirtumas jos neperžengia. Todėl jis yra pagrįsta hipotezė kitam testui, o ne pagrindas jau dabar rodyti skirtingus puslapius skirtingiems lankytojams.
+
+```{r}
+#| label: pav-2
+#| fig-cap: "2 pav. Santykinis konversijos pokytis (B / A − 1) pogrupiuose (95 % PI)"
+#| fig-height: 5.2
+fmt_rel <- function(i) paste0(signed(100 * forest$rel[i]), " % (", ci(100 * forest$lo[i], 100 * forest$hi[i]), ")")
+forest$rel_txt <- ifelse(is.na(forest$rel), "", fmt_rel(seq_len(nrow(forest))))
+p_forest <- ggplot(forest, aes(100 * rel, eil)) +
+  geom_vline(xintercept = 0, colour = "#4A4741", linewidth = 0.4) +
+  geom_errorbar(aes(xmin = 100 * lo, xmax = 100 * hi), width = 0, orientation = "y",
+                colour = "#1C1B19", linewidth = 0.5) +
+  geom_point(aes(size = n), shape = 15, colour = "#1F45A0") +
+  geom_text(aes(x = 34, label = rel_txt), hjust = 0, size = 3, family = "Times New Roman") +
+  geom_text(aes(x = -78, label = etikete, fontface = ifelse(antraste, "bold", "plain")),
+            hjust = 0, size = 3, family = "Times New Roman", colour = "#1C1B19") +
+  scale_size_area(max_size = 4, guide = "none") +
+  scale_x_continuous(breaks = c(-20, 0, 20), labels = function(x) paste0(signed(x, 0), " %"),
+                     limits = c(-78, 62)) +
+  scale_y_continuous(breaks = NULL, expand = expansion(add = 0.6)) +
+  annotate("text", x = -1, y = max(forest$eil) + 1.1, label = "← senas geriau", hjust = 1,
+           size = 3, family = "Times New Roman", colour = "#4A4741") +
+  annotate("text", x = 1, y = max(forest$eil) + 1.1, label = "naujas geriau →", hjust = 0,
+           size = 3, family = "Times New Roman", colour = "#4A4741") +
+  coord_cartesian(clip = "off") +
+  labs(x = "Santykinis konversijos pokytis", y = NULL) +
+  theme_statistikas(base_family = "Times New Roman", grid = "x") +
+  theme(axis.line.x = element_blank(), panel.grid.major.y = element_blank())
+p_forest
+web_png(p_forest, "ab-testas-segmentai.png", height = 5)
+```
+
+## Ar testas buvo pakankamai ilgas
+
+```{r}
+#| label: galia
+n_arm <- mean(as.numeric(n_grp))
+mde <- uniroot(function(r) power.prop.test(n = n_arm, p1 = conv[[1]], p2 = conv[[1]] * (1 + r))$power - 0.8,
+               c(0.001, 1))$root
+power_obs <- power.prop.test(n = n_arm, p1 = conv[[1]], p2 = conv[[1]] * (1 + rc[["rel"]]))$power
+```
+
+Su maždaug `r fmt_num(round(n_arm, -3), 0)` sesijų kiekvienoje grupėje ir `r pct(conv[[1]], 1)` pradine konversija testas su 80 % tikimybe aptinka `r fmt_num(100 * mde, 1)` % ar didesnį santykinį konversijos pokytį. Rastas `r fmt_num(100 * rc[["rel"]], 1)` % pokytis yra mažesnis: tokio dydžio pokytį šis testas aptiktų tik su maždaug `r fmt_num(round(100 * power_obs), 0)` % tikimybe. Jei testas būtų sustabdytas po kelių savaičių, naujo puslapio nauda greičiausiai būtų likusi nepastebėta. Pajamų vienai sesijai pokyčiui patvirtinti reikėtų kelis kartus daugiau duomenų, nes pajamos svyruoja gerokai labiau nei pirkimo faktas. Testo trukmę ir imtį verta apskaičiuoti prieš pradedant, pavyzdžiui, nemokama [imties skaičiuokle](https://statistikas.lt/imtis/).
+
+# Išvados ir rekomendacija
+
+1. Naujas krepšelio puslapis statistiškai reikšmingai padidino konversiją: `r fmt_num(100 * rc[["rel"]], 1)` % (95 % PI `r ci(100 * rc[["lo"]], 100 * rc[["hi"]])` %).
+2. Vidutinis krepšelis sumažėjo `r fmt_num(abs(100 * (aov[[2]] / aov[[1]] - 1)), 1)` %, todėl pajamos vienai sesijai greičiausiai padidėjo, bet mažiau (`r signed(100 * (rpv[[2]] / rpv[[1]] - 1))` %), ir šis pokytis nėra statistiškai patvirtintas.
+3. Spalio pardavimų šuolį lėmė rudens akcija, o ne naujas puslapis; naujo puslapio pranašumas buvo stabilus visas `r n_weeks` savaites.
+4. Naujiems lankytojams nauda, tikėtina, didesnė nei grįžtantiems, bet tai reikia patvirtinti atskiru testu.
+
+**Rekomendacija.** Įdiegti naują puslapį visiems lankytojams. Tikėtinas metinis papildomų pajamų dydis – apie `r fmt_num(round(year_gain, -3), 0)` € (esant dabartiniam srautui, apie `r fmt_num(round(sessions_year, -4), 0)` sesijų per metus), tačiau 95 % PI nuo `r minus(fmt_num(round(year_ci[1], -3), 0))` iki `r fmt_num(round(year_ci[2], -3), 0)` €. Kadangi didžiausia rizika – mažesnis krepšelis, kitas žingsnis galėtų būti testas, kuris naujame puslapyje siūlo susijusias prekes ar nemokamo pristatymo ribą.
+
+**Ribotumai.** Analizės vienetas – sesija, todėl tas pats žmogus galėjo apsilankyti kelis kartus ir patekti į skirtingas grupes; tai šiek tiek sumažina skirtumą tarp grupių. Testas truko `r n_weeks` savaites, todėl ilgalaikis poveikis (pavyzdžiui, ar naujame puslapyje pirkę klientai grįžta dažniau) neįvertintas. Pajamos skaičiuotos be grąžinimų.
+
+**Apie duomenis.** Klientų duomenys konfidencialūs, todėl šiam pavyzdžiui duomenys sugeneruoti kompiuteriu taip, kad atitiktų tipišką Lietuvos elektroninės parduotuvės srautą. Metodai, lentelės ir išvadų forma tokie pat, kokius gautumėte su tikrais duomenimis.
+
+# Šaltiniai {.unnumbered}
+
+::: {#refs}
+:::

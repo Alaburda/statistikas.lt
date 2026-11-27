@@ -22,7 +22,7 @@ listing:
   <div class="wrap">
     <span class="eyebrow">Pavyzdžiai</span>
     <h1>Ką gausite, kai dirbsime kartu.</h1>
-    <p class="lede">Klientų darbai konfidencialūs, todėl pavyzdžiams naudoju viešus duomenis: tas pats klausimas, metodai ir ataskaita, kokią gautumėte jūs. Atsisiųskite ir pažiūrėkite patys.</p>
+    <p class="lede">Klientų darbai konfidencialūs, todėl pavyzdžiams naudoju viešus arba sugeneruotus duomenis: tas pats klausimas, metodai ir ataskaita, kokią gautumėte jūs. Atsisiųskite ir pažiūrėkite patys.</p>
   </div>
 </section>
 
