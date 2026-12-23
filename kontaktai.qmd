@@ -71,7 +71,7 @@ section-divs: false
 
       <div class="form-actions">
         <button type="submit" class="btn-blue">Siųsti žinutę →</button>
-        <span class="form-hint">Jūsų duomenys naudojami tik atsakyti į šią užklausą.</span>
+        <span class="form-hint">Jūsų žinutę naudoju tik atsakyti į šią užklausą. Ją man perduoda „Formspree“, o atsakymui parengti galiu naudoti DI įrankį – be jūsų vardo ir kontaktų.</span>
       </div>
     </form>
 
@@ -90,7 +90,7 @@ section-divs: false
       </div>
       <div class="aside-block">
         <h3>Konfidencialumas</h3>
-        <p>Duomenis naudoju tik jūsų užduočiai ir nesidalinu jais su trečiosiomis šalimis.</p>
+        <p>Duomenų failus naudoju tik jūsų užduočiai, nesidalinu jais su trečiosiomis šalimis ir neteikiu DI įrankiams. Jei nenorite, kad DI būtų naudojamas ir atsakymui parengti, parašykite tai žinutėje.</p>
       </div>
     </div>
 
