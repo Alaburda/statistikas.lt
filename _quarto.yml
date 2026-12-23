@@ -101,6 +101,8 @@ format:
           <script src="/theme/consent.js"></script>
           <script src="/theme/main.js"></script>
     toc: false
+    # The browser draws formulas itself (MathML), so no script or font comes from another site
+    html-math-method: mathml
     canonical-url: true
     page-layout: full
     grid:

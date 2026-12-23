@@ -1700,7 +1700,9 @@ font-style: inherit;">13</span>)</span></code></pre></div>
 <section id="p-reikšmę-lengviau-suprasti-kaip-nuostabą" class="level2">
 <h2 class="anchored" data-anchor-id="p-reikšmę-lengviau-suprasti-kaip-nuostabą">4. p reikšmę lengviau suprasti kaip „nuostabą”</h2>
 <p>Viena kliūtis yra pati skalė: p = 0,05 ir p = 0,01 atrodo beveik vienodai maži, nors įrodymų stiprumas skiriasi daugiau nei dvigubai. Rafi ir Greenlandas <span class="citation" data-cites="rafi2020semantic">(Rafi ir Greenland 2020)</span> siūlo p reikšmę perskaičiuoti į <strong>S reikšmę</strong> (angl. <em>surprisal</em>):</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0AS%20=%20-%5Clog_2(p)%0A"></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>−</mi><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+S = -\log_2(p)
+</annotation></semantics></math></p>
 <p>S reikšmė matuojama bitais, ir ją galima suprasti per monetos metimą: <strong>S bitų tiek pat nustebina, kiek S iš eilės iškritusių herbų</strong> metant simetrišką monetą.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1">p_pvz <span class="ot" style="color: #003B4F;
