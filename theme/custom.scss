@@ -2101,6 +2101,38 @@ table {
       color: $sun;
     }
   }
+
+  // Quarto keeps the links in one row, which is wider than a phone
+  @media (max-width: 991.98px) {
+    .footer-items {
+      flex-wrap: wrap;
+    }
+
+    .nav-link p {
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    padding-top: 1.5rem;
+
+    .nav-footer-left,
+    .nav-footer-right {
+      flex: 100%;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .nav-footer-center {
+      margin-top: 0;
+    }
+
+    // Room for a thumb
+    .nav-link {
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
