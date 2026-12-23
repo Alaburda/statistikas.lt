@@ -1,32 +1,24 @@
 // Google Analytics 4 (same property as statistikas.lt). Loaded only in
-// production builds. NEVER pass dataset contents, file names or variable names
+// production builds, and only after consent. NEVER pass dataset contents, file names or variable names
 // to track() — only coarse counts and test ids.
-
-const GA_ID = "G-DT3Y3KGPJQ";
 
 type Gtag = (...args: unknown[]) => void;
 
 declare global {
   interface Window {
-    dataLayer?: unknown[];
     gtag?: Gtag;
   }
 }
 
+/**
+ * Loads the site's shared consent script (theme/consent.js), which asks the
+ * visitor and starts GA only after they agree. Until then track() does nothing.
+ */
 export function initAnalytics(): void {
-  if (!import.meta.env.PROD || typeof document === "undefined" || window.gtag) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    // gtag.js expects the `arguments` object itself, not an array copy.
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer!.push(arguments);
-  };
-  window.gtag("js", new Date());
-  window.gtag("config", GA_ID);
+  if (!import.meta.env.PROD || typeof document === "undefined") return;
   const s = document.createElement("script");
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(s);
+  s.src = "/theme/consent.js";
+  document.body.appendChild(s);
 }
 
 /** Send a custom event; silently does nothing when analytics isn't loaded. */

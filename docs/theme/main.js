@@ -178,10 +178,16 @@ function initTopicFromUrl() {
   // visitor browsing a few pages before reaching the contact form.
   let source = params.get('saltinis') ||
     [params.get('utm_source'), params.get('utm_campaign')].filter(Boolean).join('-');
-  try {
-    if (source) sessionStorage.setItem('saltinis', source);
-    else source = sessionStorage.getItem('saltinis');
-  } catch (e) { /* storage blocked: use the URL value only */ }
+  // Stored only with consent (theme/consent.js); otherwise this page's URL is used.
+  const remember = () => {
+    try {
+      if (!window.slapukaiLeisti?.()) sessionStorage.removeItem('saltinis');
+      else if (source) sessionStorage.setItem('saltinis', source);
+      else source = sessionStorage.getItem('saltinis');
+    } catch (e) { /* storage blocked: use the URL value only */ }
+  };
+  remember();
+  document.addEventListener('slapukai', remember);
   const sourceInput = document.querySelector('input[name="saltinis"]');
   if (source && sourceInput) sourceInput.value = source.slice(0, 60);
 

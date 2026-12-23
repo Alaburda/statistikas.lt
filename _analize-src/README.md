@@ -61,7 +61,8 @@ lost. Contact links go to `/kontaktai.html?tema=konsultacija&saltinis=analize-<s
 ## Analytics
 
 `src/analytics.ts` loads GA4 (`G-DT3Y3KGPJQ`, the same property as the main site)
-**only in production builds** (`import.meta.env.PROD`). `track(event, params)`
+**only in production builds** (`import.meta.env.PROD`) and only after the visitor agrees
+(`theme/consent.js`, shared with the site). `track(event, params)`
 is a no-op when gtag is absent. Events:
 
 | Event | Params |

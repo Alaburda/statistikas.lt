@@ -111,6 +111,7 @@ export function SiteFooter() {
         <OutLink href={ARTICLES_URL}>Straipsniai</OutLink>
         <OutLink href={`${SITE_URL}/spss-alternatyva.html`}>SPSS alternatyva</OutLink>
         <ContactLink source="footer">Susisiekti</ContactLink>
+        <a href="#slapukai">Slapukai</a>
       </nav>
     </footer>
   );

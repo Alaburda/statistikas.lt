@@ -130,6 +130,7 @@ export function SiteFooter() {
         <nav className="foot-links" aria-label="Site links">
           <OutLink href={SITE_URL}>Statistikas.lt (in Lithuanian)</OutLink>
           <ContactLink source="footer">Contact</ContactLink>
+          <a href="#slapukai">Cookies</a>
         </nav>
       ) : (
         <nav className="foot-links" aria-label="Svetainės nuorodos">
@@ -138,6 +139,7 @@ export function SiteFooter() {
           <OutLink href={GUIDE_URL}>Imties dydžio gidas</OutLink>
           <OutLink href={ANALIZE_URL}>Statistinė analizė</OutLink>
           <ContactLink source="footer">Susisiekti</ContactLink>
+          <a href="#slapukai">Slapukai</a>
         </nav>
       )}
     </footer>

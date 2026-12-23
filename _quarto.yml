@@ -9,6 +9,7 @@ project:
     - .nojekyll
     - CNAME
     - theme/main.js
+    - theme/consent.js
     # Nemokamas analizės įrankis: _analize-src/ sukompiliuojamas į analize/ (žr. pre-render)
     - analize/**
     # Nemokamas planavimo įrankis: _planavimas-src/ sukompiliuojamas į planavimas/
@@ -30,8 +31,8 @@ website:
   favicon: images/favicon.svg
   search: false
   
-  # Google Analytics
-  google-analytics: "G-DT3Y3KGPJQ"
+  # Google Analytics (G-DT3Y3KGPJQ) įkeliamas tik gavus sutikimą: theme/consent.js.
+  # Čia google-analytics nerašyti, kitaip jis veiktų be sutikimo.
   
   # Open Graph / Twitter
   twitter-card:
@@ -71,7 +72,7 @@ website:
 
   page-footer:
     left: |
-      © <span class="footer-year">2026</span> Statistikas.lt · Paulius Alaburda
+      © <span class="footer-year">2026</span> Statistikas.lt · Paulius Alaburda · <a href="#slapukai">Slapukai</a>
     center:
       - text: "Paslaugos"
         href: paslaugos.qmd
@@ -96,6 +97,7 @@ format:
     css: theme/styles.css
     include-after-body: 
       - text: |
+          <script src="/theme/consent.js"></script>
           <script src="/theme/main.js"></script>
     toc: false
     canonical-url: true

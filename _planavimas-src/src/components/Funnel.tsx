@@ -104,6 +104,7 @@ export function SiteFooter() {
         <OutLink href={SERVICES_URL}>Paslaugos</OutLink>
         <OutLink href={ANALIZE_URL}>Statistinė analizė</OutLink>
         <ContactLink source="footer">Susisiekti</ContactLink>
+        <a href="#slapukai">Slapukai</a>
       </nav>
     </footer>
   );
