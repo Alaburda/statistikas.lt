@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 // Every input lives in the URL hash, so a calculation is a link: it can go to a
 // supervisor or into a protocol and open with the same numbers. Nothing is stored.
+// The forms need action="#": without it their address is the page URL with every
+// number in it, and Google Analytics reports that address when someone starts typing.
 
 export type Tab = "apklausa" | "grupes" | "be";
 const TABS: Tab[] = ["apklausa", "grupes", "be"];

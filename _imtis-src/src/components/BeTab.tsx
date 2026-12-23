@@ -168,7 +168,7 @@ export function BeTab({ active }: { active: boolean }) {
   return (
     <>
       <div className="calc">
-        <form className="inputs" onSubmit={(e) => e.preventDefault()}>
+        <form className="inputs" action="#" onSubmit={(e) => e.preventDefault()}>
           <Segmented
             label={L("Ko ieškote?", "What do you need?")}
             value={form.solve as "n" | "power"}
