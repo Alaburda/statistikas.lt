@@ -1,5 +1,8 @@
 /*-- scss:defaults --*/
 
+// The flatly base theme would otherwise fetch the unused Lato font from Google
+$web-font-path: false;
+
 // "Decomposed charts" theme (2026-11): pure white page, navy ink, four
 // overprinting inks (cobalt, vermilion, sun, mint) used for shapes only.
 // Floating shape clouds live in heroes and the closing call to action
@@ -61,7 +64,8 @@ $code-color: $cobalt;
 
 /*-- scss:rules --*/
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+// Fonts are served from this site, never from Google
+@import url('/theme/fonts/site.css');
 
 // The layered shadow: three offset ink copies behind a button
 @mixin layered($d: 3px) {

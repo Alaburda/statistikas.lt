@@ -10,6 +10,7 @@ project:
     - CNAME
     - theme/main.js
     - theme/consent.js
+    - theme/fonts/**
     # Nemokamas analizės įrankis: _analize-src/ sukompiliuojamas į analize/ (žr. pre-render)
     - analize/**
     # Nemokamas planavimo įrankis: _planavimas-src/ sukompiliuojamas į planavimas/
