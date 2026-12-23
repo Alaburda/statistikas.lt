@@ -2087,6 +2087,28 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
+// Phones: a wide table scrolls inside its own box, long web addresses break
+@media (max-width: 767.98px) {
+  main.content table.table {
+    display: block;
+    overflow-x: auto;
+    // A shadow on the side where more columns are hidden; the white covers
+    // move with the table and hide the shadow at either end
+    --bs-table-bg: transparent;
+    background:
+      linear-gradient(to right, $paper 40%, rgba($paper, 0)) left / 48px 100% local no-repeat,
+      linear-gradient(to left, $paper 40%, rgba($paper, 0)) right / 48px 100% local no-repeat,
+      linear-gradient(to right, rgba($ink, 0.22), rgba($ink, 0)) left / 16px 100% scroll no-repeat,
+      linear-gradient(to left, rgba($ink, 0.22), rgba($ink, 0)) right / 16px 100% scroll no-repeat;
+  }
+}
+
+main p,
+main li,
+.csl-entry {
+  overflow-wrap: break-word;
+}
+
 // Footer
 .nav-footer {
   font-family: $font-family-monospace;

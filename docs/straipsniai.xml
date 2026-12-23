@@ -748,20 +748,20 @@ Kaip interpretuoti α (George ir Mallery, 2003)
 <li><strong>Per aukštas α (&gt; 0,95)</strong> gali reikšti, kad teiginiai beveik pažodžiui kartoja vienas kitą.</li>
 </ul>
 </section>
-<section id="literatūra" class="level2 page-columns page-full">
+<section id="literatūra" class="level2">
 <h2 class="anchored" data-anchor-id="literatūra">Literatūra</h2>
 <p>Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. <em>Psychometrika, 16</em>(3), 297–334. https://doi.org/10.1007/BF02310555</p>
 <p>George, D., &amp; Mallery, P. (2003). <em>SPSS for Windows step by step: A simple guide and reference</em> (4th ed.). Allyn &amp; Bacon.</p>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -846,7 +846,7 @@ Kaip interpretuoti α (George ir Mallery, 2003)
 <p><a href="../../analize/?demo=apklausa&amp;test=cormatrix" class="btn-blue">Išbandyti su pavyzdiniais duomenimis →</a></p>
 <p>Jei kintamieji – skalių balai, pirmiausia juos apskaičiuokite skiltyje „Duomenų paruošimas“ ir patikrinkite skalių <a href="../../posts/kaip-apskaiciuoti-cronbacho-alfa/kaip-apskaiciuoti-cronbacho-alfa.html">patikimumą (Cronbacho α)</a>.</p>
 </section>
-<section id="kaip-aprašyti-tekste" class="level2 page-columns page-full">
+<section id="kaip-aprašyti-tekste" class="level2">
 <h2 class="anchored" data-anchor-id="kaip-aprašyti-tekste">Kaip aprašyti tekste</h2>
 <p>Nereikia kartoti visos lentelės – aptarkite svarbiausius ryšius:</p>
 <blockquote class="blockquote">
@@ -854,14 +854,14 @@ Kaip interpretuoti α (George ir Mallery, 2003)
 </blockquote>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -923,19 +923,19 @@ Paprasta taisyklė
 <p>Vienfaktorė ANOVA parodė, kad nuovargis dėl studijų statistiškai reikšmingai skyrėsi tarp studijų sričių, F(3, 196) = 3,23, p = 0,024, η² = 0,05. Tukey HSD porinis palyginimas atskleidė, kad sveikatos mokslų studentai (M = 3,27; SN = 1,20) jautėsi labiau pervargę nei socialinių mokslų studentai (M = 2,71; SN = 1,14; p = 0,044). Kiti skirtumai tarp grupių porų nebuvo statistiškai reikšmingi.</p>
 </blockquote>
 </section>
-<section id="kai-anova-reikšminga-o-nė-viena-pora-ne" class="level2 page-columns page-full">
+<section id="kai-anova-reikšminga-o-nė-viena-pora-ne" class="level2">
 <h2 class="anchored" data-anchor-id="kai-anova-reikšminga-o-nė-viena-pora-ne">Kai ANOVA reikšminga, o nė viena pora – ne</h2>
 <p>Taip nutinka, ypač kai grupių daug, o skirtumai nedideli: bendras testas „sujungia“ visų grupių informaciją, o poriniai palyginimai su pataisa yra konservatyvesni. Tokiu atveju sąžiningai parašykite, kad bendras skirtumas nustatytas, bet konkrečių porų išskirti nepavyko – ir nurodykite didžiausią skirtumą su jo pasikliautinuoju intervalu.</p>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -998,7 +998,7 @@ Prielaidos
 </blockquote>
 <p>Atkreipkite dėmesį: laisvės laipsnių skaičius lygus porų skaičiui minus vienas (čia 196 − 1 = 195). Jei kai kurie respondentai neturi vieno iš matavimų, jie į analizę neįtraukiami.</p>
 </section>
-<section id="dažnos-klaidos" class="level2 page-columns page-full">
+<section id="dažnos-klaidos" class="level2">
 <h2 class="anchored" data-anchor-id="dažnos-klaidos">Dažnos klaidos</h2>
 <ul>
 <li><strong>Naudoti nepriklausomų imčių testą poriniams duomenims.</strong> Toks testas ignoruoja, kad matavimai susiję, ir dažniausiai „nemato“ realaus pokyčio.</li>
@@ -1007,14 +1007,14 @@ Prielaidos
 </ul>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -1070,7 +1070,7 @@ Rinkitės Spirmeno ρ, kai
 <p><a href="../../analize/">Nemokamame analizės įrankyje</a> pasirinkite <strong>„Spirmeno koreliacija“</strong> ir du kintamuosius. Jei reikia daug porų iš karto, rinkitės <strong>„Koreliacijų matrica“</strong> ir koeficientą „Spirmeno ρ“ – gausite visą <a href="../../posts/koreliaciju-matrica-apa/koreliaciju-matrica-apa.html">APA koreliacijų lentelę</a>.</p>
 <p><a href="../../analize/?demo=apklausa&amp;test=spearman" class="btn-blue">Išbandyti su pavyzdiniais duomenimis →</a></p>
 </section>
-<section id="kaip-aprašyti-rezultatus" class="level2 page-columns page-full">
+<section id="kaip-aprašyti-rezultatus" class="level2">
 <h2 class="anchored" data-anchor-id="kaip-aprašyti-rezultatus">Kaip aprašyti rezultatus</h2>
 <blockquote class="blockquote">
 <p>Tarp nuovargio dėl studijų ir pasitenkinimo studijų programa nustatytas silpnas neigiamas statistiškai reikšmingas ryšys: Spirmeno ρ = −0,24, p &lt; 0,001, n = 200.</p>
@@ -1078,14 +1078,14 @@ Rinkitės Spirmeno ρ, kai
 <p>p reikšmė apskaičiuojama naudojant t aproksimaciją su n − 2 laisvės laipsniais – tai įprastas būdas, kai yra daug susietųjų rangų (Likerto duomenyse jų beveik visada daug).</p>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -1153,19 +1153,19 @@ Rinkitės Wilcoxono testą, kai
 </blockquote>
 <p>Kaip šiame pavyzdyje, naudinga paminėti ir kryptį: kiek respondentų rezultatas pagerėjo, kiek pablogėjo ir kiek nepakito.</p>
 </section>
-<section id="wilcoxono-ar-t-testas" class="level2 page-columns page-full">
+<section id="wilcoxono-ar-t-testas" class="level2">
 <h2 class="anchored" data-anchor-id="wilcoxono-ar-t-testas">Wilcoxono ar t testas?</h2>
 <p>Jei skirtumai pasiskirstę apytiksliai normaliai, t testas yra šiek tiek galingesnis ir jo rezultatus (vidurkių skirtumą) lengviau interpretuoti. Jei abejojate, galite atlikti abu – kai išvados sutampa, rezultatai patikimi. Svarbu tik testą pasirinkti iš anksto pagal duomenų pobūdį, o ne pagal tai, kuris duoda „geresnę“ p reikšmę.</p>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -1843,19 +1843,19 @@ Robinson, David. 2014. <span>„How to interpret a p-value histogram“</span>. 
 <p>Antra, AI įrankiai yra labai linkę įtikti. Išskyrus Claude, kiti įrankiai nestabdys tavęs atlikti netinkamą statistinį testą, užsiimti “cherry-pick’inimu” ar selektyviai pasirintki rezultatus. Jeigu paprašysi t-test’o, jie duos t-testą, nors galbūt reikėjo tiesinės regresijos arba Mann-Whitney testo. Galbūt iš viso reikėjo kitaip pažiūrėti į patį tyrimą ir gal net susikurti išvestinį stulpelį arba apsitvarkyti duomenis. AI nėra linkęs sustoti ir sakyti “žinai, tavo duomenys nėra labai tvarkingi, gal pirma paskirkim laiko susitvarkyti?”.</p>
 <p>Galiausiai, yra paprasčiausias argumentas - o kur išsiunčiame savo surinktus duomenis? Ar turime bioetikos leidimą dalintis duomenimis už ES ribų? Ar mūsų duomenys yra anonimizuoti, jog galėtume jais dalintis?</p>
 </section>
-<section id="kita-monetos-pusė" class="level2 page-columns page-full">
+<section id="kita-monetos-pusė" class="level2">
 <h2 class="anchored" data-anchor-id="kita-monetos-pusė">Kita monetos pusė</h2>
 <p>Aš pats matau pagrindinį iššūkį statistikoje ne technologijoje, o procese. Didžiausias butelio kaklelis, kurį aš pats patyriau, yra fragmentuotuose įrankiuose. Mano darbas yra Word’e, mano statistika visai kitur - tai toli gražu nėra patogu, kai reikia kopijuoti iš vienos vietos į kitą ir tai kartoti N kartų. Įrankiai kaip <code>Quarto</code> tai išsprendžia, bet reikia jaustis patogiai dirbti su <em>kodo</em> redaktoriumi.</p>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -3609,7 +3609,7 @@ Statistiniai palyginimai grafike
 </tbody>
 </table>
 </section>
-<section id="išvados" class="level2 page-columns page-full">
+<section id="išvados" class="level2">
 <h2 class="anchored" data-anchor-id="išvados">Išvados</h2>
 <ul>
 <li><strong>Eksploracijai</strong> – naudokite <strong>base R</strong> <code>boxplot()</code>, jei norite greitai peržiūrėti duomenis.</li>
@@ -3620,14 +3620,14 @@ Statistiniai palyginimai grafike
 <p>Nepriklausomai nuo to, kurį būdą pasirinksite, svarbiausia, kad boxplot būtų aiškus, informatyvus ir tinkamai pavaizduotų jūsų duomenis. 🎯</p>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -3732,7 +3732,7 @@ P value adjustment method: BH </code></pre>
 </div>
 </div>
 </section>
-<section id="kaip-vizualizuoti-kruskal-wallis-testą" class="level2 page-columns page-full">
+<section id="kaip-vizualizuoti-kruskal-wallis-testą" class="level2">
 <h2 class="anchored" data-anchor-id="kaip-vizualizuoti-kruskal-wallis-testą">Kaip vizualizuoti Kruskal-Wallis testą?</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
@@ -3796,14 +3796,14 @@ font-style: inherit;">"none"</span>)</span></code></pre></div>
 </div>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -3976,7 +3976,7 @@ odds ratio
 </div>
 </div>
 </section>
-<section id="vizualizacija" class="level2 page-columns page-full">
+<section id="vizualizacija" class="level2">
 <h2 class="anchored" data-anchor-id="vizualizacija">Vizualizacija</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
@@ -4051,14 +4051,14 @@ font-style: inherit;">theme_minimal</span>()</span></code></pre></div>
 </div>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -4241,19 +4241,19 @@ sample estimates:
 <p>“Atlikus nepriklausomų imčių t-testą, nustatyta, kad setosa rūšies taurėlapių ilgis buvo statistiškai reikšmingai mažesnis (M = 5.01, SD = 0.35) nei versicolor rūšies (M = 5.94, SD = 0.52); t(86.54) = -10.52, p &lt; 0.001.”</p>
 </blockquote>
 </section>
-<section id="jeigu-negaliu-taikyti-t-testo" class="level2 page-columns page-full">
+<section id="jeigu-negaliu-taikyti-t-testo" class="level2">
 <h2 class="anchored" data-anchor-id="jeigu-negaliu-taikyti-t-testo">Jeigu negaliu taikyti t-testo?</h2>
 <p>Jeigu Stjudento t-testas nėra tinkamas, tokiu atveju reikėtų taikyti Mann-Whitney U testą. Aprašą apie testą galima rasti <a href="../../posts/kada-rinktis-mann-whitney/kada-rinktis-mann-whitney.html">čia</a>.</p>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -4408,7 +4408,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 </div>
 </section>
-<section id="vizualizacija" class="level2 page-columns page-full">
+<section id="vizualizacija" class="level2">
 <h2 class="anchored" data-anchor-id="vizualizacija">Vizualizacija</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">iris_subset <span class="ot" style="color: #003B4F;
@@ -4491,14 +4491,14 @@ font-style: inherit;">"none"</span>)</span></code></pre></div>
 </div>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -4773,7 +4773,7 @@ Dėmesio
 </div>
 </section>
 </section>
-<section id="kaip-pavaizduoti-anova-rezultatą" class="level2 page-columns page-full">
+<section id="kaip-pavaizduoti-anova-rezultatą" class="level2">
 <h2 class="anchored" data-anchor-id="kaip-pavaizduoti-anova-rezultatą">Kaip pavaizduoti ANOVA rezultatą?</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="fu" style="color: #4758AB;
@@ -4828,14 +4828,14 @@ font-style: inherit;">theme_minimal</span>()</span></code></pre></div>
 </div>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -5071,7 +5071,7 @@ font-style: inherit;">"Taurėlapių ilgio histograma su tankio kreive"</span>)</
 </div>
 </div>
 </section>
-<section id="santrauka" class="level2 page-columns page-full">
+<section id="santrauka" class="level2">
 <h2 class="anchored" data-anchor-id="santrauka">Santrauka</h2>
 <table class="caption-top table">
 <thead>
@@ -5106,14 +5106,14 @@ font-style: inherit;">"Taurėlapių ilgio histograma su tankio kreive"</span>)</
 </table>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
@@ -5368,7 +5368,7 @@ Ko vengti?
 </div>
 </div>
 </section>
-<section id="praktinis-pavyzdys" class="level2 page-columns page-full">
+<section id="praktinis-pavyzdys" class="level2">
 <h2 class="anchored" data-anchor-id="praktinis-pavyzdys">Praktinis pavyzdys</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
@@ -5518,14 +5518,14 @@ font-style: inherit;">1</span>))</span></code></pre></div>
 </div>
 
 
-<aside class="post-cta">
+<div class="post-cta" aria-label="Pagalba su duomenimis">
   <p class="post-cta-title">Reikia pagalbos su savo duomenimis?</p>
   <p>Padėsiu pasirinkti tinkamą metodą, atlikti analizę ir aiškiai pateikti rezultatus — verslo sprendimui ar publikacijai. Pirmas pokalbis nemokamas.</p>
   <p class="post-cta-actions">
     <a class="btn-blue" href="../../kontaktai.html">Susisiekti</a>
     <a class="text-link" href="../../analize/">Išbandyti nemokamą analizę</a>
   </p>
-</aside>
+</div>
 
 </section>
 
