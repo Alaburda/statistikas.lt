@@ -13,7 +13,7 @@ statistikas.lt/
 ├── paslaugos.qmd       # Paslaugos ir kainos
 ├── straipsniai.qmd     # Straipsnių sąrašas (listing)
 ├── about.qmd           # Apie mane
-├── kontaktai.qmd       # Kontaktų forma (Formspree)
+├── kontaktai.qmd       # Kontaktų forma (Formspark)
 ├── posts/              # Straipsniai (po vieną aplanką kiekvienam)
 │   └── <slug>/<slug>.qmd
 ├── theme/              # custom.scss, styles.css, main.js

@@ -199,10 +199,10 @@ function initTopicFromUrl() {
 }
 
 // ============================================
-// Formspree submission with inline feedback
+// Contact form (Formspark) with inline feedback
 // ============================================
 function initFormHandling() {
-  const forms = document.querySelectorAll('form[action*="formspree"]');
+  const forms = document.querySelectorAll('form[action*="submit-form.com"]');
 
   forms.forEach(form => {
     form.addEventListener('submit', async function(e) {
@@ -217,13 +217,21 @@ function initFormHandling() {
       const data = new FormData(form);
       const topicLabel = form.querySelector('input[name="tema"]:checked')?.dataset.label;
       const fromTool = (data.get('saltinis') || '').toString().includes('analize');
-      if (topicLabel) data.set('_subject', `Statistikas.lt užklausa: ${topicLabel}${fromTool ? ' (iš Analizės įrankio)' : ''}`);
+      // Formspark takes JSON from scripts. The email settings (_email.*) must be nested
+      // there, and empty fields would only clutter the message.
+      const body = { _email: {} };
+      data.forEach((value, name) => {
+        if (value === '') return;
+        if (name.startsWith('_email.')) body._email[name.slice(7)] = value;
+        else body[name] = value;
+      });
+      if (topicLabel) body._email.subject = `Statistikas.lt užklausa: ${topicLabel}${fromTool ? ' (iš Analizės įrankio)' : ''}`;
 
       try {
         const response = await fetch(form.action, {
           method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
+          body: JSON.stringify(body),
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
         });
 
         if (!response.ok) throw new Error('Form submission failed');

@@ -18,8 +18,11 @@ section-divs: false
 <div class="wrap">
   <div class="contact-layout">
 
-    <form action="https://formspree.io/f/xpzgodgn" method="POST">
+    <form action="https://submit-form.com/BtuZjjSE3" method="POST">
       <input type="hidden" name="saltinis" value="">
+      <input type="hidden" name="_email.subject" value="Statistikas.lt užklausa">
+      <input type="hidden" name="_email.from" value="Statistikas.lt">
+      <input type="checkbox" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <fieldset class="form-step">
         <legend><span class="step-num">01</span>Dėl ko kreipiatės?</legend>
         <div class="topic-grid">
@@ -71,7 +74,7 @@ section-divs: false
 
       <div class="form-actions">
         <button type="submit" class="btn-blue">Siųsti žinutę →</button>
-        <span class="form-hint">Jūsų žinutę naudoju tik atsakyti į šią užklausą. Ją man perduoda „Formspree“, o atsakymui parengti galiu naudoti DI įrankį – be jūsų vardo ir kontaktų.</span>
+        <span class="form-hint">Jūsų žinutę naudoju tik atsakyti į šią užklausą. Ją man perduoda „Formspark“, o atsakymui parengti galiu naudoti DI įrankį – be jūsų vardo ir kontaktų.</span>
       </div>
     </form>
 
